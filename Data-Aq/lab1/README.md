@@ -241,7 +241,7 @@ Repos on kaustas `data-acquisition/lab1/`: `src/` püsivara ja logijaga, `data/`
 * Andmehõive L3: sama loogika, mis kolib tööriistaplaadile.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag:
+* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`data-acquisition-lab1`)
 * Numbrid, mille see labor andis, ühikutega:
 * Mida me teeksime teisiti:
 * Mida järgmine labor peaks enne alustamist teadma:

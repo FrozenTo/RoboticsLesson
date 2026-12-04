@@ -197,7 +197,7 @@ Repos on kaustas `3d-print/lab1/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
 * 3D printimine L2, L3, L4: lõtk ja paindumise numbrid iga hilisema detaili jaoks.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag:
+* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`3d-print-lab1`)
 * Numbrid, mille see labor andis, ühikutega:
 * Mida me teeksime teisiti:
 * Mida järgmine labor peaks enne alustamist teadma:

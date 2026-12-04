@@ -302,7 +302,7 @@ Repos on kaustas `smart-solutions/lab2/`:
 * Nutikad Lahendused L3: droplet, mille külge tuleb VPN, ja kaks kaamerapilti, mis lähevad sealt läbi. Postkontor on valmis; otsetee tuleb järgmisena.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag:
+* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`smart-solutions-lab2`)
 * Numbrid, mille see labor andis, ühikutega:
 * Mida me teeksime teisiti:
 * Mida järgmine labor peaks enne alustamist teadma:

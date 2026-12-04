@@ -323,7 +323,7 @@ Omadussõnad ei ole tulemused. "Andur oli mürane" ei ole midagi; "±14 LSB rahu
 * Andmehõive L3: aste, mille peale filter ja tuletis ehitatakse.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag:
+* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`data-acquisition-lab2`)
 * Numbrid, mille see labor andis, ühikutega:
 * Mida me teeksime teisiti:
 * Mida järgmine labor peaks enne alustamist teadma:

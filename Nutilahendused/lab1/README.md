@@ -253,7 +253,7 @@ Repos on kaustas `smart-solutions/lab1/`:
 * Nutikad Lahendused L2 saab siit: Atomi leht, kuhu tööriistaplaadi seaded ja testid juurde tulevad; jaam, mille külge tööriistaplaat käib.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag:
+* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`smart-solutions-lab1`)
 * Numbrid, mille see labor andis, ühikutega:
 * Mida me teeksime teisiti:
 * Mida järgmine labor peaks enne alustamist teadma:

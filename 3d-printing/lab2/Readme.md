@@ -329,7 +329,7 @@ Repos on kaustas `3d-print/lab2/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
 * 3D printimine L3: hoidiku standard (Gridfinity jalg ja lõtk), mille peale järgmised moodulid käivad, ja korduvtäpsuse number.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag:
+* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`3d-print-lab2`)
 * Numbrid, mille see labor andis, ühikutega:
 * Mida me teeksime teisiti:
 * Mida järgmine labor peaks enne alustamist teadma:
