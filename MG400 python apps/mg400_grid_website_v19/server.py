@@ -1,5 +1,5 @@
 """MG400 Studio v1.9 HTTP API. Robot commands run in a single cancellable worker."""
-import os,hmac,time,socket
+import os,hmac,time,socket,logging,re
 from flask import Flask,Response,jsonify,render_template,request
 from workspace import store,grid,assembly
 from robot import connection,motion,tools,recovery
@@ -10,6 +10,13 @@ from cameras import wifi
 import requests
 app=Flask(__name__)
 app.config['MAX_CONTENT_LENGTH']=128*1024
+
+class QuietStatePolls(logging.Filter):
+    def filter(self,record):
+        # Keep errors and other requests visible; hide successful status polling only.
+        return not re.search(r'"GET /api/state HTTP/[^" ]+" 200(?:\s|$)',record.getMessage())
+
+logging.getLogger('werkzeug').addFilter(QuietStatePolls())
 
 @app.before_request
 def access():
@@ -154,7 +161,7 @@ def camera_snapshot():
 if __name__=='__main__':
     feedback.start()
     host='0.0.0.0' if os.environ.get('MG400_LAN_PASSWORD') else '127.0.0.1'
-    print(f'MG400 Studio v1.9 | http://localhost:8765 | robot {store.config["robot_ip"]} | bind {host}')
+    print(f'MG400 Studio v1.9.2 | http://localhost:8765 | robot {store.config["robot_ip"]} | bind {host}')
     try: app.run(host=host,port=8765,threaded=True,debug=False,use_reloader=False)
     finally:
         if tasks.snapshot()['busy']:

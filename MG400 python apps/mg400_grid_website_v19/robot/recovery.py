@@ -1,4 +1,4 @@
-"""Explicit enable/recovery with fresh MG400 mode and velocity verification."""
+"""Explicit enable/recovery with fresh MG400 mode and position verification."""
 import time
 from .feedback import feedback,idle,can_recover
 from .tasks import tasks
@@ -30,4 +30,4 @@ def enable():
         elif not s.get('online'): stable=None
         tasks.pause(.05)
     s=feedback.snapshot()
-    raise RuntimeError(f"Enable / idle not confirmed: mode={s.get('mode')}, velocity={s.get('joint_velocity')}, raw flags={s.get('raw_cr_flags')}, feedback={s.get('error')}")
+    raise RuntimeError(f"Enable / idle not confirmed: mode={s.get('mode')}, position_stable={s.get('position_stable')}, reported_velocity={s.get('joint_velocity')}, raw flags={s.get('raw_cr_flags')}, feedback={s.get('error')}")

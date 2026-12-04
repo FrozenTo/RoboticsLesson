@@ -6,7 +6,7 @@ from robot import feedback as fb,motion,connection,tools,recovery
 from robot.tasks import Tasks,Busy,tasks
 
 def state(pose=None,mode=5,**kwargs):
-    return dict(online=True,mode=mode,mode_label='Idle' if mode==5 else 'Moving',fault=False,running=False,queued=False,enabled=True,pose=pose or [350,0,-50,0],joints=[0]*4,joint_velocity=[0]*4,stamp=time.monotonic(),outputs=0,**{})|kwargs
+    return dict(online=True,mode=mode,mode_label='Idle' if mode==5 else 'Moving',fault=False,running=False,queued=False,enabled=True,pose=pose or [350,0,-50,0],joints=[0]*4,joint_velocity=[0]*4,position_stable=True,stamp=time.monotonic(),outputs=0,**{})|kwargs
 
 def wait_task(t):
     until=time.monotonic()+3
@@ -40,16 +40,43 @@ class Tests(unittest.TestCase):
     def test_mg400_ignores_undocumented_cr_flags(self):
         p=bytearray(1440);struct.pack_into('<H',p,0,1440);struct.pack_into('<Q',p,48,0x123456789abcdef);struct.pack_into('<Q',p,24,5)
         p[1014]=1;p[1028]=1;p[1029]=255
-        s=fb.decode(p)|{'online':True}
+        s=fb.decode(p)|{'online':True,'position_stable':True}
         self.assertTrue(fb.idle(s));self.assertTrue(fb.can_recover(s));self.assertFalse(s['fault']);self.assertEqual(s['raw_cr_flags']['error'],255)
         t=Tasks()
         with patch.object(fb.feedback,'snapshot',return_value=s):
             t.start('test',[],lambda:lambda:None);self.assertEqual(wait_task(t)['status'],'completed')
-    def test_mode_and_velocity_still_gate_motion(self):
-        for s in [state(mode=7),state(mode=9),state(mode=10),state(joint_velocity=[0,0,2,0]),{'online':False}]:
+    def test_mode_and_position_still_gate_motion(self):
+        for s in [state(mode=7),state(mode=9),state(mode=10),state(position_stable=False),{'online':False}]:
             self.assertFalse(fb.idle(s))
             with patch.object(fb.feedback,'snapshot',return_value=s):
                 with self.assertRaises(ValueError):Tasks().start('move',[],lambda:lambda:None)
+    def test_user_feedback_nonzero_velocity(self):
+        tracker=fb.Standstill()
+        pose=[275.19113337410727,186.80773855507638,-49.99919891357422,19.9644775390625]
+        joints=[34.16980031219357,38.76279726513736,49.355004411966,-14.205322265625]
+        for i in range(40):
+            s=state(pose,joints=joints,joint_velocity=[-2.94134,0,-1.45539,-22.07153],stamp=i*.01)
+            s['position_stable']=tracker.update(s)
+            self.assertEqual(fb.idle(s),i>=25)
+        t=Tasks()
+        with patch.object(fb.feedback,'snapshot',return_value=s):
+            t.start('test',[],lambda:lambda:None);self.assertEqual(wait_task(t)['status'],'completed')
+    def test_position_motion_and_gaps_reject_standstill(self):
+        tracker=fb.Standstill()
+        for i in range(50):
+            s=state([350+i*.03,0,-50,0],stamp=i*.01)
+            self.assertFalse(tracker.update(s))
+        for i in range(50,90):
+            s=state([351.5,0,-50,0],stamp=i*.01)
+            stable=tracker.update(s)
+        self.assertTrue(stable)
+        self.assertFalse(tracker.update(state([351.5,0,-50,0],stamp=2)))
+        self.assertFalse(tracker.update(state([351.5,0,-50,0],mode=7,stamp=2.01)))
+        self.assertFalse(tracker.update(state([351.5,0,-50,0],stamp=2.02)))
+    def test_joint_motion_even_with_constant_xyz_rejected(self):
+        tracker=fb.Standstill()
+        for i in range(50):
+            self.assertFalse(tracker.update(state(joints=[0,0,0,i*.02],stamp=i*.01)))
     def test_recover_already_enabled(self):
         tasks.cancel.clear();log=[]
         with patch.object(fb.feedback,'snapshot',side_effect=lambda:state(queued=True,running=True)),patch.object(tasks,'send',side_effect=lambda c,x:log.append(x)):
