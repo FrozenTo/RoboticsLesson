@@ -1,0 +1,3 @@
+import {$} from './shared.js';
+let running=false;
+export function initCameras(){const feeds=[['usbFeed','/camera/usb/stream'],['wifiFeed','/camera/stream']];function set(on){running=on;$('cameraToggle').textContent=on?'Pause feeds':'Start feeds';for(const [id,url] of feeds){const img=$(id),msg=img.parentElement.querySelector('.camera-message');img.classList.remove('live');img.onload=()=>{if(running)img.classList.add('live');};img.onerror=()=>{img.classList.remove('live');msg.textContent=running?'Feed unavailable · reload':'Feed paused';};msg.textContent=on?'Connecting…':'Feed paused';if(on)img.src=url+'?t='+Date.now();else img.removeAttribute('src');}}$('cameraToggle').onclick=()=>set(!running);$('cameraReload').onclick=()=>set(true);set(true);}
