@@ -10,7 +10,7 @@ class Busy(RuntimeError): pass
 class Tasks:
     def __init__(self):
         self.lock=threading.RLock(); self.command_lock=threading.Lock(); self.cancel=threading.Event()
-        self.state=dict(busy=False,phase='Idle',status='idle',id=None,steps=[],step=0,target=None,error='',stop_error='',holding='Unknown',last_command='',recovery=False,stopping=False)
+        self.state=dict(busy=False,phase='Idle',status='idle',id=None,steps=[],step=0,target=None,error='',stop_error='',holding='Unknown',last_command='',recovery=False,stopping=False,speed_applying=False,applied_speed=None,speed_reply=None,movement=None,diagnostic=None)
         self.history=deque(maxlen=150)
     def snapshot(self):
         with self.lock: return dict(self.state,history=list(self.history))
@@ -26,14 +26,14 @@ class Tasks:
             return getattr(connection,channel)(cmd)
     def start(self,label,steps,prepare,requires_ready=True,recover=False):
         with store_lock,self.lock:
-            if self.state['busy'] or self.state['stopping']: raise Busy('An operation is already active; no command queued')
+            if self.state['busy'] or self.state['stopping'] or self.state['speed_applying']: raise Busy('An operation is already active; no command queued')
             if requires_ready:
                 s=feedback.snapshot()
                 if self.state['recovery']: raise ValueError('Recover / enable after STOP or failed operation')
                 if not idle(s): raise ValueError('Robot feedback must show enabled / idle (mode 5)')
             fn=prepare() # validate every step before starting
             self.cancel.clear(); task_id=uuid.uuid4().hex[:8]
-            self.state.update(busy=True,id=task_id,phase=label,status='running',steps=steps,step=0,target=None,error='',stop_error='')
+            self.state.update(busy=True,id=task_id,phase=label,status='running',steps=steps,step=0,target=None,error='',stop_error='',movement=None,diagnostic=None)
             def run():
                 status='completed'; error=''
                 try:
@@ -41,15 +41,22 @@ class Tasks:
                 except Exception as exc:
                     status='cancelled' if self.cancel.is_set() else 'failed'; error=str(exc)
                     if status=='failed':
+                        failed_mode=feedback.snapshot().get('mode')
                         try: self.stop_robot()
                         except Exception as stop_error: error+=f'; stop not confirmed: {stop_error}'
+                        # Read alarm information only after the stop attempt; never delay cancellation.
+                        if failed_mode==9:
+                            try:
+                                with self.command_lock: alarm=connection.dashboard('GetErrorID()')
+                            except Exception as alarm_error: alarm=str(alarm_error)
+                            self.update(diagnostic=dict(self.snapshot().get('diagnostic') or {},alarm_reply=alarm))
                 finally:
                     with self.lock:
                         if self.cancel.is_set() and status=='completed': status='cancelled'; error='Operation cancelled'
                         if status!='completed': self.state['recovery']=True
                         elif recover: self.state['recovery']=False
                         self.state.update(busy=False,status=status,error=error,target=None,phase=label)
-                        self.history.appendleft(dict(time=time.strftime('%Y-%m-%d %H:%M:%S'),task=label,status=status,error=error))
+                        self.history.appendleft(dict(time=time.strftime('%Y-%m-%d %H:%M:%S'),task=label,status=status,error=error,diagnostic=self.state.get('diagnostic') if status!='completed' else None))
             threading.Thread(target=run,daemon=True,name='robot-task').start()
             return task_id
     def step(self,index):

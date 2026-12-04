@@ -10,6 +10,7 @@ from cameras import wifi
 import requests
 app=Flask(__name__)
 app.config['MAX_CONTENT_LENGTH']=128*1024
+app.config['SEND_FILE_MAX_AGE_DEFAULT']=0
 
 class QuietStatePolls(logging.Filter):
     def filter(self,record):
@@ -39,7 +40,7 @@ def accepted(id): return jsonify(ok=True,id=id),202
 
 def edit(fn):
     with store.lock,tasks.lock:
-        if tasks.state['busy'] or tasks.state['stopping']: raise Busy('Finish or stop the active operation before editing')
+        if tasks.state['busy'] or tasks.state['stopping'] or tasks.state['speed_applying']: raise Busy('Finish or stop the active operation before editing')
         return fn()
 
 @app.get('/')
@@ -48,7 +49,7 @@ def index(): return render_template('index.html')
 def state():
     s=feedback.snapshot(); s.pop('stamp',None); s.pop('address',None)
     r=tasks.snapshot()
-    reason=('No fresh robot feedback' if not s.get('online') else 'Operation active' if r['busy'] or r['stopping'] else 'Recovery required — click Enable / recover' if r['recovery'] else 'Ready' if idle(s) else s.get('mode_label','Robot not ready'))
+    reason=('No fresh robot feedback' if not s.get('online') else 'Operation active' if r['busy'] or r['stopping'] else 'Applying speed' if r['speed_applying'] else 'Recovery required — click Enable / recover' if r['recovery'] else 'Ready' if idle(s) else s.get('mode_label','Robot not ready'))
     return jsonify(**s,idle_verified=idle(s),recover_available=can_recover(s),readiness_reason=reason,runtime=r)
 @app.get('/api/config')
 def get_config():
@@ -57,6 +58,10 @@ def get_config():
 def get_grid(): return jsonify(grid.grid())
 @app.post('/api/settings')
 def settings(): return jsonify(ok=True,config=edit(lambda:store.update_config(body())))
+@app.post('/api/robot/speed')
+def set_speed():
+    cfg=motion.apply_requested_speed(body()['speed'])
+    return jsonify(ok=True,config=cfg,applied_speed=int(cfg['speed_factor']))
 @app.post('/api/cell/<name>')
 def cell(name):
     edit(lambda:grid.update_cells([name.upper()],body())); return jsonify(ok=True)
@@ -163,7 +168,7 @@ def camera_snapshot():
 if __name__=='__main__':
     feedback.start()
     host='0.0.0.0' if os.environ.get('MG400_LAN_PASSWORD') else '127.0.0.1'
-    print(f'MG400 Studio v1.9.3 | http://localhost:8765 | robot {store.config["robot_ip"]} | bind {host}')
+    print(f'MG400 Studio v1.9.4 | http://localhost:8765 | robot {store.config["robot_ip"]} | bind {host}')
     try: app.run(host=host,port=8765,threaded=True,debug=False,use_reloader=False)
     finally:
         if tasks.snapshot()['busy']:

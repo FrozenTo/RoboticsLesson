@@ -28,13 +28,17 @@
     "label": "",
     "role": "",
     "pick_z": -140.59,
-    "place_z": null
+    "place_z": -140.59,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
   },
   "F2": {
     "blocked": false,
     "label": "",
     "role": "",
-    "pick_z": null,
+    "pick_z": -122.92,
     "place_z": -125.52,
     "dx": 0.0,
     "dy": 0.0,
@@ -61,5 +65,137 @@
     "role": "",
     "pick_z": null,
     "place_z": -150.21
+  },
+  "J2": {
+    "blocked": false,
+    "label": "",
+    "role": "Glass input",
+    "pick_z": -150.21,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "A2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -150.21,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "A5": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -150.21,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "J5": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -150.21,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "G2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -140.59,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "E2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": null,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "D2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -126.5,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "B4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "C4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "H3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -140.59,
+    "place_z": -140.59,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "G3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -140.59,
+    "place_z": -140.59,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "F3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
   }
 }

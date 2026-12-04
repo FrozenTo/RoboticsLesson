@@ -3,7 +3,7 @@ export const app={cells:[],config:{},state:{online:false,runtime:{}},selected:nu
 let noticeTimer;
 export function notice(text,bad=false){const n=$('notice');n.textContent=text;n.className=bad?'bad':'';n.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.hidden=true,bad?10000:4000);}
 export async function api(url,body){const r=await fetch(url,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok||d.ok===false)throw Error(d.error||JSON.stringify(d));return d;}
-export function ready(){const s=app.state,r=s.runtime;return s.idle_verified===true&&!r.busy&&!r.stopping&&!r.recovery&&!app.pending;}
+export function ready(){const s=app.state,r=s.runtime;return s.idle_verified===true&&!r.busy&&!r.stopping&&!r.speed_applying&&!r.recovery&&!app.pending&&!app.speedPending;}
 export function findCell(n){return app.cells.find(c=>c.name===n);}
 export function valid(n,k){const c=findCell(n);return !!c&&!c.blocked&&(!k||c[k]!=null&&c[k]<=app.config.safe_z);}
 export function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}

@@ -1,1 +1,26 @@
-{}
+{
+  "Full": [
+    {
+      "source": "G2",
+      "destination": "H2"
+    },
+    {
+      "source": "H2",
+      "destination": "F2"
+    }
+  ],
+  "Full sequence": [
+    {
+      "source": "I2",
+      "destination": "H3"
+    },
+    {
+      "source": "H2",
+      "destination": "F2"
+    },
+    {
+      "source": "F2",
+      "destination": "F3"
+    }
+  ]
+}

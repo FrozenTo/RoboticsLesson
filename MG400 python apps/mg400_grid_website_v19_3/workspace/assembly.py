@@ -9,7 +9,7 @@ def transfer_plan(source,dest):
     return pick_plan(a)+place_plan(b)
 
 def pick_plan(t):
-    return [(f"Above {t['name']}",lambda:motion.above(t)),('Lower to pickup',lambda:motion.lower(dict(t,press=False))),('Suction on',lambda:(tools.suction(True),tasks.pause(config['pick_settle_seconds']))),('Lift part',motion.lift)]
+    return [(f"Above {t['name']}",lambda:motion.above(t)),('Lower to pickup',lambda:motion.lower(dict(t,press=False),kind='pick')),('Suction on',lambda:(tools.suction(True),tasks.pause(config['pick_settle_seconds']))),('Lift part',motion.lift)]
 
 def place_plan(t):
     return [(f"Above {t['name']}",lambda:motion.above(t)),('Lower to placement',lambda:motion.lower(t)),('Release and blow',lambda:(tools.suction(False),tasks.pause(config['place_settle_seconds']),tools.blow())),('Return to safe Z',motion.lift)]

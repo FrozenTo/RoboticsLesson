@@ -2,7 +2,7 @@
   "robot_ip": "192.168.1.6",
   "dashboard_port": 29999,
   "motion_port": 30003,
-  "speed_factor": 40.0,
+  "speed_factor": 5.0,
   "safe_z": -50.0,
   "grid_pitch": 42.0,
   "grid_x_row1": 401.19125,
@@ -31,5 +31,7 @@
   "jog_speed_factor": 10,
   "rotation_tolerance_deg": 2,
   "stop_command": "ResetRobot()",
-  "grid_calibration": null
+  "grid_calibration": null,
+  "pickup_speed_factor": 100,
+  "placement_speed_factor": 100
 }
