@@ -19,3 +19,12 @@ Single unified web page served by AtomS3R on port `80` (HTTP Basic Auth: usernam
 ## 3. Pressure Sensor (Lab 2) & Post Office / WiFi (Lab 2)
 - Preserved on the same page: live ADC / mV / kPa readout (`GET /api/sensor/test`), ambient zero calibration (`POST /api/sensor/calibrate`), Post Office HTTPS URL + API key + poll test (`POST /api/post/test`), and WiFi settings.
 - Post Office (`narva3.roboarena.org`) **never** accepts `uv` or `dispense` commands.
+
+## 4. Real Hardware Verification on AtomS3R (`COM4`, 05.12.2026)
+Flashed `Nutilahendused/lab3/firmware` (`esptool v5.7.0`, hash verified, 8 MB Lab 2 backup saved locally) and tested over USB CDC (`115200 baud`, before wiring physical valve/UV load):
+- `GET_CHAR` → `CHAR=A` (Lab 1 protocol preserved).
+- `{"cmd":"dispense","ms":400}` → `VALVE_PULSE ms=400 pin=2` (`{"ok":true}`), hardware timer returned `valve=0` automatically.
+- `{"cmd":"uv","ms":1000}` → `UV_BURN ms=1000 pin=1 (auto-off armed)`: `STATUS` showed `uv=1` during burn and automatically returned to `uv=0` after 1.2 s with **no off command sent** (proving Atom-side auto-shutoff independent of browser/host).
+- `{"cmd":"uv","ms":99999}` → rejected (`{"ok":false,"error":"UV burn must be 50..15000 ms"}`).
+- `{"cmd":"uv","ms":5000}` followed immediately by `{"cmd":"clear"}` → `{"ok":true,"cmd":"clear"}`, `STATUS` confirmed immediate `uv=0`.
+- *Still pending:* oscilloscope pin/coil timing measurement once the M5Stack Mini 3A Relay Unit, 3/2 solenoid valve (with flyback diode), and 405 nm UV LED driver are wired.

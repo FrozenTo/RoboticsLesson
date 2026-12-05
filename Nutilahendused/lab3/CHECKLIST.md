@@ -16,7 +16,7 @@
 - [ ] Ühenduse katkemine keset liigutust: kood [`src/disconnect_watchdog.py`](src/disconnect_watchdog.py) valmis ja ühiktestitud; 3× päriskatse `NK-009` peal ootel.
 - [ ] Tunneli logi 48 tundi dropleti poolt (`tunnel-logger.service` jookseb alates `2026-12-05T09:05:31Z`; `NK-009` une/väljalülituse tõttu tekkis katkestus — lõplik 48 h mõõtmine teha pidevalt ärkvel jaama/ruuteriga).
 - [x] Labori 2 ohutuskokkulepe otsejuhtimise jaoks täiendatud: [`docs/safety_agreement.md`](docs/safety_agreement.md).
-- [ ] Klapi ja UV LED-i seaded ja testinupud Atomi lehel: püsivara [`firmware/`](firmware/) kompileeritud ja [`docs/atom_page.md`](docs/atom_page.md) kirjutatud; füüsiline üleslaadimine ja riistvaratest ootel.
+- [x] Klapi ja UV LED-i seaded ja testinupud Atomi lehel: püsivara [`firmware/`](firmware/) üles laetud AtomS3R-ile (`05.12.2026`), riistvarataimeri automaatne väljalülitus (`uv=1 → uv=0`), ülempiiri keeld (`99999 ms`) ja `clear` kiirpeatus päris Atomil testitud ([`docs/atom_page.md`](docs/atom_page.md)). *(Füüsilise klapi/relee ja UV LED-i ühendamine + ostsilloskoobi mõõtmine veel ootel.)*
 - [x] `docs/bom.md` olemas: [`docs/bom.md`](docs/bom.md).
 - [x] `AGENTS.md` uuendatud (`Nutilahendused/AGENTS.md`).
 - [ ] Repo täielikult täidetud ja tag `smart-solutions-lab3` loodud.
