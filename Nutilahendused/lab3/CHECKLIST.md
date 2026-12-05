@@ -1,0 +1,22 @@
+# Nutikad Lahendused — Labor 3 Kontrollnimekiri (`CHECKLIST.md`)
+
+> Reegel: linnuke `[x]` on ainult ridadel, mille kohta on repos konkreetne tõend (fail, number või ekraanipilt).
+
+- [x] Aadressiplaan tabelina ja `draw.io` skeemina (+ PNG pilt): [`docs/address_plan.md`](docs/address_plan.md), [`docs/network_tunnel.drawio`](docs/network_tunnel.drawio), [`docs/network_tunnel.png`](docs/network_tunnel.png).
+- [ ] Ruuter seadistatud (robot, jaam, Atom, kaameramoodul staatiliste DHCP aadressidega; ruuteri vaikimisi parool vahetatud).
+- [ ] Labori 1 ja 2 asjad kontrollitud uues ruuterivõrgus.
+- [ ] Ruutimistabel loetud jaamas ja ruuteris (dropleti tabel + 2/3 `tracert` mõõtmist olemas failis [`docs/routing.md`](docs/routing.md); `NK-009` `route print`, roboti `tracert` ja ruuteri tabel ootel).
+- [x] NAT nähtud ja selgitatud (`193.40.211.66` / topelt-NAT Atomile): [`docs/routing.md`](docs/routing.md).
+- [x] WireGuard tunnel üleval dropleti (`10.66.66.1`) ja jaama (`10.66.66.2`) vahel: [`docs/vpn_setup.md`](docs/vpn_setup.md). *(Automaatne taastumine pärast ruuteri taaskäivitust veel mõõtmata.)*
+- [x] Telefon tunnelis (`10.66.66.3`, WiFi väljas, 4G+ sees): jaama leht `http://10.66.66.2:8765` avanes — tõend [`docs/screenshots/phone_vpn_mobile_data.jpg`](docs/screenshots/phone_vpn_mobile_data.jpg). *(Reaalne roboti liigutamine üle VPN-i ja ohutuspeatus veel testimata.)*
+- [x] Väljast test (VPN väljas + suletud pordid `8765/30003/8080` dropletil filtreeritud): [`docs/vpn_setup.md`](docs/vpn_setup.md).
+- [ ] Üks marsruut meelega katki tehtud (ennustus vs tulemus).
+- [ ] Latentsus mõõdetud: 30 vajutust labori võrgus ja 30 läbi tunneli (skript [`src/measure_latency.py`](src/measure_latency.py) valmis).
+- [ ] Mõlemad kaamerad läbi tunneli: viide, kaadrisagedus, ribalaius (skript [`src/measure_cameras.py`](src/measure_cameras.py) valmis ja ühiktestitud).
+- [ ] Ühenduse katkemine keset liigutust: kood [`src/disconnect_watchdog.py`](src/disconnect_watchdog.py) valmis ja ühiktestitud; 3× päriskatse `NK-009` peal ootel.
+- [ ] Tunneli logi 48 tundi dropleti poolt (`tunnel-logger.service` jookseb alates `2026-12-05T09:05:31Z`; `NK-009` une/väljalülituse tõttu tekkis katkestus — lõplik 48 h mõõtmine teha pidevalt ärkvel jaama/ruuteriga).
+- [x] Labori 2 ohutuskokkulepe otsejuhtimise jaoks täiendatud: [`docs/safety_agreement.md`](docs/safety_agreement.md).
+- [ ] Klapi ja UV LED-i seaded ja testinupud Atomi lehel: püsivara [`firmware/`](firmware/) kompileeritud ja [`docs/atom_page.md`](docs/atom_page.md) kirjutatud; füüsiline üleslaadimine ja riistvaratest ootel.
+- [x] `docs/bom.md` olemas: [`docs/bom.md`](docs/bom.md).
+- [x] `AGENTS.md` uuendatud (`Nutilahendused/AGENTS.md`).
+- [ ] Repo täielikult täidetud ja tag `smart-solutions-lab3` loodud.

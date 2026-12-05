@@ -33,10 +33,39 @@ default via 174.138.0.1 dev eth0 proto static
 
 ---
 
-## 3. Station (`NK-009`) & Router Routing Tables + 3 Traceroutes (To Fill On Lab Station)
+## 3. Traceroute Measurements (Campus Network — 05.12.2026)
 
-- [ ] Paste `route print` from `NK-009` and routing table from the lab router with a one-sentence explanation per row.
-- [ ] Record prediction vs measured `tracert` output for:
-  1. `NK-009` → Robot (`192.168.1.6`)
-  2. `NK-009` → Droplet (`narva3.roboarena.org`)
-  3. `NK-009` → Public internet (`1.1.1.1`)
+Measured from a laptop on the Narva College campus network (`172.26.4.x`, behind the same `193.40.211.65` / `.66` edge router as `NK-009`).
+
+### Route A: Campus PC → Droplet (`narva3.roboarena.org` / `174.138.3.104`)
+- **Prediction:** ~8–12 hops via local campus gateway → UT/EENet → European transit → DigitalOcean (~30 ms).
+- **Measured (`tracert -d -h 15 -w 1000 narva3.roboarena.org`):** **12 hops, 28–29 ms** (matches prediction; hops 9–11 are DigitalOcean internal routers that drop ICMP TTL-exceeded):
+  ```text
+   1     1 ms     1 ms     1 ms  172.26.4.1       (local campus gateway)
+   2     2 ms     2 ms     2 ms  193.40.211.65    (Narva College / UT edge gateway)
+   3     5 ms     5 ms     5 ms  193.40.133.101   (EENet / UT backbone)
+   4     8 ms     7 ms     7 ms  216.66.93.141    (transit)
+   5    32 ms    31 ms    32 ms  184.105.80.36    (transit)
+   6    30 ms    30 ms    30 ms  184.104.198.146  (transit)
+   7    31 ms    30 ms    28 ms  184.104.198.56   (transit)
+   8    28 ms    27 ms    27 ms  185.1.240.126    (IXP / DigitalOcean edge)
+   9     *        *        *     Request timed out.
+  10     *        *        *     Request timed out.
+  11     *        *        *     Request timed out.
+  12    29 ms    29 ms    28 ms  174.138.3.104    (Narva-VPN3 droplet)
+  ```
+
+### Route B: Campus PC → Public Internet (`1.1.1.1`)
+- **Prediction:** ~6–10 hops via campus gateway → EENet → ISP → Cloudflare (~10–20 ms).
+- **Measured (`tracert -d -h 15 -w 1000 1.1.1.1`):** **5 hops, 4–5 ms** (shorter and faster than predicted because Cloudflare `1.1.1.1` is anycast-peered locally near EENet):
+  ```text
+   1     1 ms     1 ms     1 ms  172.26.4.1
+   2     2 ms     2 ms     2 ms  193.40.211.65
+   3     5 ms     5 ms     5 ms  193.40.133.101
+   4    23 ms     5 ms     4 ms  213.184.52.32
+   5     5 ms     4 ms     4 ms  1.1.1.1
+  ```
+
+### Route C: Station (`NK-009`) → Robot (`192.168.1.6`) + Station & Router Routing Tables (Pending `NK-009` Access)
+- **Prediction for `NK-009` → `192.168.1.6`:** **1 hop** (`< 1 ms`), directly on the `192.168.1.0/24` Ethernet link without passing through any router.
+- [ ] Run `route print` and `tracert -d 192.168.1.6` on `NK-009` (see `docs/nk009_runbook.md`), plus capture the dedicated lab router's routing table once deployed.
