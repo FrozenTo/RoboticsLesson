@@ -27,3 +27,28 @@
 Blokeeritud: A1, B1, I1, J1. Ainult J2 on rolliga Glass input. [Salvestatud jadad](../../../MG400%20python%20apps/mg400_grid_website_v19_3/data/sequences.json): Full: G2→H2, H2→F2; Full sequence: I2→H3, H2→F2, F2→F3. Jada Full sequence teise sammu lähtelahter H2 ei ole esimese sammu siht H3: kas vajalik osa oli juba H2-s, ei ole kinnitatud. Jadasid ega koordinaate ei muudetud; neid ei lubata selle dokumendi põhjal automaatselt käivitada.
 
 Miks kalibreerimisnihe, kauge ruudu viga ja Z mõõtmata: päris laua rist-/referentsmõõte ei ole logitud. Mida näitaks: füüsilise rakise ja tarkvara vastavust, korratavust. Mida teame: eeltoodud arvutus, plaan ja salvestatud seadistus. Enne liikumist tuleb laual määrata üheselt ühised viitepunktid, kontrollida telgi ja piiranguid ning mõõta Z. Ärge kandke plaani koordinaate otse robotisse.
+
+
+## Tegelik nelja punkti kalibreerimine — 05.12.2026
+
+Operaatori edastatud MG400 Studio kalibreerimisvaate andmed (XY roboti koordinaatides):
+
+| Ruut (rakenduse tähistus) | X (mm) | Y (mm) | Fit residual (mm, ekraanilt) |
+| --- | ---: | ---: | ---: |
+| A2 | 356,046 | −189,863 | 0,58 |
+| J2 | 354,724 | 188,651 | 0,58 |
+| A5 | 231,083 | −190,808 | 0,58 |
+| J5 | 229,551 | 190,016 | 0,58 |
+
+Rakenduse kuvatud samm: 42,19 × 41,69 mm (nominaal 42 mm). Residuaal näitab sobitatud mudeli ja nelja sisendpunkti erinevust, mitte sõltumatu kauge ruudu mõõteviga.
+
+Koodi `workspace/grid.py` valemiga arvutatud afiinse mudeli parameetrid (mm; veeru indeks A=0, rea indeks 1=0):
+- origin = (397,787833; −190,510500)
+- column = (−0,158556; 42,185444)
+- row = (−41,689333; 0,070000)
+- Nihe võrreldes varasema tarkvara ideaalmudeli A1 alguspunktiga (401,19125; −191,1925): **ΔX = −3,403 mm, ΔY = +0,682 mm**. See on arvutatud võrdlus, mitte õpetaja B-2 ruudus eraldi mõõdetud nihe.
+- I3 arvutuslik XY = (313,141; 147,113); J3 = (312,982; 189,299). Individuaalseid ruuduparandusi ega tegelikke liikumiste trajektoore pole siin arvestatud.
+
+Esialgne klaasi üleviimine ebaõnnestus sihtimisel. Pärast kalibreerimist ja klaasi Z seadistamist väärtusele **−151,1 mm** õnnestusid kõik 10 üleviimiskatset I3 ja J3 vahel (operaatori kinnitus; [L1 katsetabel](../../../Nutilahendused/lab1/docs/pick_test.csv)). Katse täpset suunda, R-i, liikumiskiirust ja lähenemis-Z ei logitud. Edukas üleviimine ei ole veel 20 klaasi refit-katse ega sõltumatu asendivea mõõtmine.
+
+Veel mõõtmata: sõltumatu kauge ruudu XY viga, ruudustiku pealispinna Z referents ning tegelike ruutude vastavus õpetaja B-2/E+3 tähistusele. Põhjus: neid eraldi mõõtmisi ei edastatud; eesmärk: kontrollida interpoleerimise täpsust ja ühist koordinaatsüsteemi; olemas: neli mõõtepunkti, sobitus ja edukas üleviimine. Klaasi Z −151,1 mm on tööseadistus, mitte ruudustiku Z referents. Roboti konfiguratsioonifaile selle dokumentatsiooniga ei muudetud; kohalik töötav config tuleb operaatoril salvestada.
