@@ -46,6 +46,8 @@
 - [ ] Recheck all six submission tags after subsequent fixes; do not silently move them during an audit.
 - [ ] Notify Kaspar about the updated tags.
 
+- [x] Prepare measurement CSV templates and offline calculation utility; 7 synthetic tests passed (no hardware evidence).
+
 **Ready-to-fill records:** [LAB12_MEASUREMENTS.md](LAB12_MEASUREMENTS.md), including the calibration archive, measurement templates and safety/evidence rules. Empty CSVs are preparation only. A written explanation of a missing measurement addresses the feedback format, not completion of the physical experiment.
 
 ---

@@ -35,3 +35,23 @@ Enne ühendamist mõõda multimeetriga toore ja võimendatud väljundi kogu kava
 ## 4. Esitamine
 
 Iga mõõtmata arvu juurde õpetaja kolm rida: miks, mida näitaks, mida teame selle asemel (arvutus märgitud). README, CSV, pilt, päevik ja checklist viitavad samale tõendile. Ära märgi mallide loomist füüsilise katsena. Kuus tagi kontrollida pärast parandusi ning teavitada õppejõudu. 
+
+## 5. Andmeanalüüs arvutis (ilma riistvarata)
+
+[tools/lab12_metrics.py](tools/lab12_metrics.py) loeb CSV-d, ei ühendu robotiga ega muuda algandmeid. Python 3 standardteek. Käivita repo juurkaustas pärast päris andmete kogumist:
+
+```powershell
+python tools/lab12_metrics.py timing Data-Aq/lab2/data/raw_10s.csv
+python tools/lab12_metrics.py pulse Data-Aq/lab2/data/paired_pulses.csv --windows Data-Aq/lab2/data/pulse_windows.csv
+python tools/lab12_metrics.py resolution Data-Aq/lab2/data/resolution_5hz.csv --windows Data-Aq/lab2/data/resolution_windows.csv
+python tools/lab12_metrics.py pump Data-Aq/lab1/data/smart_box_01.csv
+python tools/lab12_metrics.py latency Nutilahendused/lab1/docs/latency.csv
+python tools/lab12_metrics.py remote Nutilahendused/lab2/docs/remote_latency.csv
+python tools/lab12_metrics.py refit 3d-printing/lab2/docs/refit_test.csv
+```
+
+Näidisfailinimed raw_10s, paired_pulses, resolution_5hz ja smart_box_01 **ei ole veel olemasolevad mõõtmised**. Kopeeri mall vajadusel uue katsenime alla. Pulse vajab `capture_100hz.py` CSV formaati, unikaalset trial_id iga füüsilise impulsi kohta ja sama seq/t_ms mõlemal kanalil. Akna lõpuaeg ei kuulu aknasse. Resolutsioon vajab 5 Hz mõõtmisi veergudega `trial_id,config,t_ms,adc`; 100 Hz püsivara ei ole siin muudetud 5 Hz püsivaraks. Vajadusel eraldi logija või dokumenteeritud tegelike proovide valik; skript ei genereeri aegu. Kogu katseseeria ühes CSV-s sama päise all. Võrdle ainult ühesuguse rõhureferentsi (gauge/absolute) ja kindla katseseadistusega andmeid.
+
+Tulemused JSON kujul stdout-i; `null` tähendab arvutamata väärtust, mitte 0. Tühjast failist ei arvutata statistikat. `refit` annab ka pooleli oleva 20-realise malli puhul lõpetatud/mõõtmata katsete arvu. Kontrolli arvutus ja sisend graafikul enne hindamise tõendina kasutamist. 100 Hz ajastuse 9–11 ms piir on skripti konservatiivne kvaliteedikontroll, mitte täiendav õpetaja hindamiskriteerium. Spektrid/FFT, müratippude allikakontroll, osalise haarde eristamiskriteerium ja kaamera füüsiline viide vajavad jätkuvalt tegelikke katseid ning eraldi analüüsi.
+
+Offline testid: `python -m unittest discover -s tools -p test_lab12_metrics.py -v`. 05.12.2026 käivitati 7 sünteetilist unit-testi, kõik läbisid; lähtekoodi Git blob kontrolliti testitud koopia vastu. Need ei ole laboritulemused, Flask testid ega MG400/Atom riistvaratest.
