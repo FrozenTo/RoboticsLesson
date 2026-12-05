@@ -13,6 +13,8 @@ Alus: õppejõu 04.12 mudelikontroll ja repo failinimed. Fusioni arhiive siin uu
 | L_front_pos | [f3d](../models/L_front_pos.f3d) | [STL](../models/L_front_pos.stl) | 33 min bgcode |
 | C920 proov | [f3d](../models/C920%20Holder%20Only%20-%20Fit%20Test.f3d) | eraldi STL puudub | [taastatud ajalooline bgcode](../models/camera_upperholder_TEST_0.4n_0.2mm_PLA_COREONE_45m.bgcode) — sama Git blob kui 04.12 juurkaustas |
 | Kamera holder | f3z sees, prooviversioon / peidetud tühi keha | [STL](../models/Kamera%20holder.stl) | 3MF puudub; ei tõenda XIAO lõplikku kinnitust |
-| XIAO tööriistakaamera kinnitus | lõplikku mudelit ei leitud | puudub | print ja sobivus tõendamata |
+| XIAO tööriistakaamera kinnitus | meeskonnalt saadud `Kamera holder.f3d`; vt failide register | `Kamera holder.stl` olemas; täpne vastavus kinnitamata | füüsiline kinnitus valmis (meeskonna kinnitus); foto ja 3MF seos kinnitamata |
 
 F3Z koost lab2_2x2_grid vol2Toomas sisaldab 6 disaini: klaasi sisend, 1×1 jalad, Kamera holder, kolm 2×2 iteratsiooni. Õppejõu järgi big_cameraholder_alumine_copy ja L_front_pos on direct mudelid (parameetriajalugu puudub); algset ajalugu ei saa automaatselt taastada. Mudelid ja varasemad versioonid jäid muutmata. Fotod ning füüsilised mõõtmised: [refit](refit_test.md), [kaamera](camera_holder.md).
+
+05.12 saime lisaks eraldi `Kamera holder.f3d`, `C920 Holder Only - Fit Test 2.f3d` ja uue `camera_holder_upper_complite.f3d`. [Saadud failide register](../../received_models_2026-12-05.md) — sihtteed, kontrollsummad ja lisamise seis. C920 vana sobivusproov ja varasem ülemine kinnitus säilivad. Eelvaadete kontroll ei asenda Fusioni parameetrite ega STL/3MF vastavuse kontrolli.

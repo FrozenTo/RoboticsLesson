@@ -345,3 +345,9 @@ git push origin 3d-print-lab1
 ## Tõendite kontroll 05.12.2026
 
 Märgitud ainult failide või dokumenteeritud vaatlustega toetatud tegevused; vanad märgid ei olnud mõõtetulemuste tõend. [Mudelid ja versioonid](docs/models.md), [kuubi vaatlus](cubes/readme.md), [painduv detail](PAINDLIKT.md), [BOM](docs/bom.md), [arenduspäevik](../development-log.md), [joonistamise päevik 03.10](../../Nutilahendused/development-log.md). Füüsilise sobivuse, vabalt pöörleva kuubi, painde- ja Z-piiri kohta puudub mõõtetõend: ruudud jäid lahti; see ei väida, et neid kunagi ei proovitud.
+
+### 05.12 täpsustus
+- [x] Kuubikatse füüsiliselt tehtud (meeskonna kinnitus; 0,1/0,2/0,3 mm meenutused [registris](cubes/readme.md)).
+- [x] Täiendavad Fusioni kuubimudelid saadud (vt [failide register](../../received_models_2026-12-05.md)).
+- [ ] 0,2/0,3 mm konkreetne CAD/STL/3MF seos ja täpne minimaalne lõtk sõltumatult kinnitatud.
+Vanad kontrollruudud täpse mõõtmise kohta ei tähenda, et kuubikatset ei toimunud.

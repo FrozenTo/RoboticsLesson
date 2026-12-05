@@ -35,3 +35,10 @@
 
 ### 05.12.2026 — faili taastamine Git ajaloost (ChatGPT)
 Õppejõu viidatud C920 prooviprindi bgcode oli 04.12 commit'is `1a37c0a` juurkaustas, kuid uuemas puus puudus. Taastatud `lab2/models/camera_upperholder_TEST_0.4n_0.2mm_PLA_COREONE_45m.bgcode` sama blobi SHA-ga `9f2a6fb701690632a153d9271f3e45600d67dab0`. Uut slicing'ut ega printi ei tehtud.
+
+## 05.12.2026 — Sergei, täiendavate Fusioni mudelite üleandmine (dokumenteeris ChatGPT)
+
+- **Tegime:** Sergei kinnitas Cube ülesande ja XIAO füüsilise kinnituse tegemist ning saatis 6 Fusioni arhiivi (3 kuubimudelit, 3 kaamerakinnitust). Kontrollisime ZIP-struktuuri, sisseehitatud eelvaateid, baidimahte ja Git blob SHA-1. [Saadud failide register](received_models_2026-12-05.md).
+- **Juhtus:** kaks samanimelist arhiivi erinevad repos olevatest baitidest; säilitame uued eraldi versioonid. Varasem päeviku meenutus 0,2 mm pärast lahtimurdmist ja 0,3 mm vabalt jääb meeskonna tähelepanekuks, mitte uueks mõõtmiseks. XIAO kinnitus ei ole enam tegemata füüsiline töö.
+- **Otsustasime:** varasemaid päevikukirjeid ei muudeta, aktiivsed README, mudeliregistrid ja TODO täpsustatakse. Faile ei muudeta ega kirjutata üle. Binaarfailid on ette valmistatud repo kaustadesse, käesoleva dokumentatsioonikommiti ajal ootavad eraldi Git'i lisamist (otsene binaarülekanne ei olnud võimalik).
+- **Lahti:** kontrollida arhiivide lisamine kontrollsummade järgi; täpne lõtkuparameetrite ja eksportide vastavus, painde/Z mõõtmised, foto, kaamera toide/kaal ja refit-katsed jäävad kinnitamata. Uusi füüsilisi katseid ei tehtud.

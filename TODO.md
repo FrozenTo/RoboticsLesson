@@ -17,10 +17,12 @@
 - [x] Recover historical C920 bgcode into `3d-printing/lab2/models/` without changing bytes.
 - [x] Archive the supplied 05.12 calibration screenshot and transcribed measurement JSON ([grid reconciliation](3d-printing/lab2/docs/grid_reconciliation.md)); screenshot re-encoded as WebP, same dimensions, no content edits.
 - [ ] Add **photos** of printed parts and the pen/camera holder mounted on the MG400 robot; back up `NK-009`'s calibrated `config.json` (without passwords).
-- [ ] **L1 (physical):** Print **0.2 mm cube** and measure clearance; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder Z-travel.
+- [x] **L1 cube experiment:** team confirms completion; 0.2/0.3 mm retrospective observations in the development log. Exact CAD parameters and matching print files/photos still unverified.
+- [ ] **L1 measurements (if needed):** confirm clearance file linkage; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder Z-travel.
 - [ ] **L2 (physical/CAD):**
   - [ ] Verify/increase camera tube `socketClearance` (currently `0.2 mm` diameter = `0.1 mm/side`).
-  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`) and finalize XIAO tool-camera mount.
+  - [x] XIAO tool-camera mount physically made (team confirmation).
+  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`); confirm XIAO mounting photo, source/STL/3MF correspondence, power and measurements.
   - [ ] Run remaining physical tests: 20-glass `refit_test.csv` (5 rounds × 4 glasses), **42 mm moved-holder test without re-teaching**, independent far-cell XY error + grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
   - [ ] Verify actual physical holder layout and correspondence of teacher/app cell names; complete missing STL/3MF/Fusion exports for printed parts and confirm work/output/reject fixtures.
 
@@ -62,3 +64,7 @@
 - [ ] **VPN tests:** Measure auto-reconnect time after router/`NK-009` reboot; break one route on purpose (prediction vs actual).
 - [ ] **Run physical remote tests on `NK-009`:** Run `measure_latency.py` (30 LAN + 30 VPN CSVs), `measure_cameras.py` (LAN + VPN), and test `disconnect_watchdog.py` **3×** by toggling VPN off mid-move (with someone at E-stop).
 - [ ] **Tag:** Create `smart-solutions-lab3` once measurements & 48 h CSV are added.
+
+### CAD files received 2026-12-05
+- [x] Six Fusion archives received from team; correct repository paths and exact blob hashes recorded in [received_models_2026-12-05.md](3d-printing/received_models_2026-12-05.md).
+- [ ] Copy six binary files from prepared archive into repo, commit and verify hashes; do not overwrite existing versions.

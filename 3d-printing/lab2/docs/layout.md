@@ -27,7 +27,7 @@ Mõõdetud nihikuga, ühikud mm. AtomS3 ja Atomi mannekeen on kursuse standard
 
 ### Pesade lõtk (Labor 1 põhjal)
 
-Labor 1 kuubi tulemus: **0,1 mm külje kohta** oli kinni / liikus suure jõuga. Vähemalt 0,2 mm külje kohta on esialgne soovitus, mitte eraldi 0,2 mm kuubiga kinnitatud mõõtetulemus.
+Labor 1 kuubi tulemus: **0,1 mm külje kohta** oli kinni / liikus suure jõuga. Meeskonna päeviku meenutuse järgi 0,2 mm/külg liikus pärast lahtimurdmist ja 0,3 mm/külg vabalt; kuubikatse tegemine kinnitatud 05.12, kuid konkreetsete mudelite/parameetrite ja mõõtetulemuste seos ei ole kinnitatud. Vt [kuubid](../../lab1/cubes/readme.md).
 Lõtk ei pea olema kõigil pesadel sama — mida täpsem koht, seda väiksem lõtk ja seda suurem kaldserv.
 
 | Pesa | Kasutatud lõtk (mm) | Labor 1 number, millelt tuli | Põhjendus |

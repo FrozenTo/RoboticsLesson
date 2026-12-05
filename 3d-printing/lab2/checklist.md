@@ -300,7 +300,7 @@ Iga töösessiooni kohta uus sissekanne:
 - [ ] 20 klaasi test tehtud.
 - [ ] `refit_test.csv` täidetud.
 - [ ] Hoidikud pärast eemaldamist tagasi pannes töötavad.
-- [ ] Tööriista kaamera kinnitus valmis.
+- [x] Tööriista kaamera kinnitus valmis (05.12 meeskonna kinnitus; foto ja mõõtmised eraldi).
 - [ ] Tööriista kaamera saab toidet.
 - [ ] Kaamera + juhe läbivad roboti liikumise testi.
 - [ ] Laua kohal olev veebikaamera näeb kogu lauda.
@@ -331,3 +331,5 @@ Iga töösessiooni kohta uus sissekanne:
 ## 05.12.2026 — tõendid
 
 Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja päevik: [README](Readme.md), [AGENTS](../AGENTS.md), [päevik](../development-log.md), [mudelid](docs/models.md). Muud füüsilised testid jäävad lahti; [refit](docs/refit_test.md), [koordinaatide võrdlus](docs/grid_reconciliation.md), [kaamera](docs/camera_holder.md) selgitavad puuduvad näidud. Klaasi 24 mm nominaal ei ole 05.12 mõõdetud detail.
+
+05.12: eraldi kaamerakinnituste F3D arhiivid saadud; [failide register](../../received_models_2026-12-05.md). Tehtud kinnitust ei loeta puuduolevaks prototüübiks; tõendamata mõõtmiste ruute ei muudeta.
