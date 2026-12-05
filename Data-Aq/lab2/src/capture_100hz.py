@@ -71,9 +71,20 @@ def main() -> int:
     start = time.monotonic()
     print("WARNING: Ensure 0..3.3 V on ADC pin; pump OFF during calibration.")
     print("WARNING: Phase and trial-id are user-entered, not sensor measurements.")
+    print(f"Selecting {args.expect_config.upper()} and recalibrating; keep pump OFF at atmospheric pressure.")
 
     try:
         with serial.Serial(args.port, args.baud, timeout=2) as port:
+            # Opening the USB serial port may reboot the AtomS3R into RAW mode.
+            # The operator must confirm the physical wiring and keep the pump OFF
+            # at atmospheric pressure while CONFIG triggers calibration.
+            time.sleep(3)
+            port.reset_input_buffer()
+            port.write(f"CONFIG {args.expect_config.upper()}\n".encode("ascii"))
+            port.flush()
+            time.sleep(2)
+            port.reset_input_buffer()
+            start = time.monotonic()
             with args.output.open("w", newline="", encoding="utf-8") as fh:
                 writer = csv.DictWriter(fh, fieldnames=HEADER)
                 writer.writeheader()
