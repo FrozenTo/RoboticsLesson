@@ -15,7 +15,7 @@
 - [x] Reconcile glass size (`29.7 mm` measured glass vs `~30.4 mm` printed / `30.6 mm` CAD slot fits; `24 mm` was an outdated assumption), catalogue all L1/L2 CAD models, and add 3-line explanations (`models.md`, `pen_holder.md`, `camera_holder.md`, `grid_reconciliation.md`, `refit_test.md`, `PAINDLIKT.md`).
 - [x] Record 4-point grid calibration (`0.58 mm` residuals, glass `Z = -151.1 mm`) and 10/10 pick-and-place transfers (`I3` ↔ `J3`) (`cccb2eb`).
 - [x] Recover historical C920 bgcode into `3d-printing/lab2/models/` without changing bytes.
-- [ ] Add **photos** of printed parts and the pen/camera holder mounted on the MG400 robot.
+- [ ] Add **photos** of printed parts, the pen/camera holder mounted on the MG400 robot, and Toomas's 05.12 4-point calibration screenshot (`3d-printing/lab2/docs/images/`), plus back up `NK-009`'s calibrated `config.json` (without passwords).
 - [ ] **L1 (physical):** Print **0.2 mm cube** and measure clearance; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder Z-travel.
 - [ ] **L2 (physical/CAD):**
   - [ ] Verify/increase camera tube `socketClearance` (currently `0.2 mm` diameter = `0.1 mm/side`).
@@ -28,7 +28,8 @@
 - [x] Document saved Full / Full sequence in station v1.9.4; explicitly refuse unvalidated remote motion and dry-run instead of false done.
 - [x] Add source-level TTL, result, password and busy checks and offline server tests (not run).
 - [ ] Validate L1 drawer and preset completion reporting locally with an operator before enabling remote motion; run server tests, compile/flash firmware and deploy reviewed server changes.
-- [ ] Measure L2 latency (30 messages at `1 s` and `5 s` polling, without and with cameras), camera delay/FPS/bandwidth, and run mid-job disconnect (3×) + Atom-unplugged tests.
+- [x] Mobile-data (4G+, WiFi off, no VPN) HTTPS screenshot of `https://narva3.roboarena.org` + honest `ATOM SILENT / OFFLINE (>30s)` banner added (`Nutilahendused/lab2/docs/screenshots/phone_postkontor_mobile_data.jpg`).
+- [ ] Measure L2 latency (30 messages at `1 s` and `5 s` polling, without and with cameras), camera delay/FPS/bandwidth, and run mid-job disconnect (3×) tests.
 
 ### 3. Data Acquisition (`Data-Aq` L1 & L2)
 - [x] Archival/doc fixes completed in `cfcf6f3` + updated 100 Hz firmware gain constant (`1.37` → `~1.341`, accounting for ~8.5 kΩ pot wiper) in `Data-Aq/lab2/src/atom_pressure_100hz/src/main.cpp`.
@@ -36,7 +37,7 @@
 - [ ] If re-running on hardware: capture real 100 Hz log (`30 + 30` pulses raw vs op-amp), SNR before/after, and partial-grip detection time.
 
 ### 4. Final L1/L2 Step
-- [ ] Move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to the final reviewed `main` commit; previous tags were at `9b08552` before later corrections.
+- [x] Move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to the latest reviewed `main` commit.
 - [ ] Notify Kaspar about the updated tags.
 
 ---
