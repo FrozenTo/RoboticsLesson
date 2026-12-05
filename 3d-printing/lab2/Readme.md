@@ -2,6 +2,10 @@
 
 **Töömaht:** 30 tundi | **Hindamine:** 20 punkti | **Meeskond:** 3 tudengit | **Välja antud:** 06.10.26 | **Tellimise kuupäev:** 16.10.26 | **Esimene kaitsmine:** 27.10.26, veebis
 
+### Meeskonna mõõtmistulemused — 05.12.2026
+
+Õppejõu tagasiside järel mõõtsime tegelikud detailid nihikuga: klaas 1 — 29,67 × 29,67 mm; klaas 2 — 29,58 × 29,67 mm; mõõdetud klaasipaksus 1,55 mm; AtomS3R — 24,10 × 24,10 × 13,05 mm; akumoodul — 24,10 × 24,06 × 18,00 mm. Klaasi projekteerimismõõt on 29,7 × 29,7 × 1,55 mm. Allpool säilitatud tööjuhendi 24 × 24 × 2 mm on varasem nominaal, mitte meie klaasi tegelik mõõt. Õppejõu kirjeldatud 30,6 mm CAD-pesa arvutuslik lõtk on 0,45 mm külje kohta; prinditud pesa mõõt ja sobivus on veel kontrollimata. Vt [docs/layout.md](docs/layout.md) ja [docs/print_todo.md](docs/print_todo.md). CAD-mudeleid selle dokumentatsiooniparandusega ei muudetud.
+
 ### Kuidas see dokument töötab
 
 * Repo ja töökord on Laborist 1 olemas ja samad.
