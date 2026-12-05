@@ -149,3 +149,7 @@ mitte hoidik vale. Kõik hilisemad õpetused kirjuta kujul **ruut + nihe**, mitt
 - Gridfinity ruudustik ja koordinaadid: [`../MG 400 rakis.md`](../MG%20400%20rakis.md) §4–§5
 - Kalibreerimise protseduur: [`../MG 400 rakis.md`](../MG%20400%20rakis.md) §7
 - Labor 1 lõtk ja painde numbrid: [`../../lab1/README.md`](../../lab1/README.md)
+
+## 7. Tarkvara tegelik konfiguratsioon ja plaani piirang (05.12.2026)
+
+Ülal olev B-2 jt on algne projekteerimisplaan, mitte tõend lõplikust füüsilisest asukohast. MG400 Studio v1.9.4 kasutab A1…J5; selle salvestatud XY lähteväärtused, Z ja jadad on tabelis [grid_reconciliation.md](grid_reconciliation.md). X lähteväärtuste vahe 401,19125−391,5 = 9,69125 mm. Tegelikku ruutude vastavust ei ole kalibreeritud; ühtlustamine ei tähenda roboti seadistuse muutmist arvutuse põhjal. Mõõtmata väljade põhjus/eesmärk/asendusteave: [refit_test.md](refit_test.md).

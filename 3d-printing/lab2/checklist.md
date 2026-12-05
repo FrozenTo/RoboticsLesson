@@ -2,13 +2,13 @@
 
 ## 1. Projekti algus ja repo
 
-- [O] Repo on olemas ja Labor 1 struktuur säilib.
-- [O] Loo kaust `3d-print/lab2/`.
-- [O] Lisa/uuenda `README.md`.
-- [O] Kontrolli, et `AGENTS.md` on repo juurkaustas.
-- [O] Loo `docs/` kaust.
-- [O] Pane paika arenduspäeviku formaat.
-- [O] Lisa projekti lähtefailid.
+- [x] Repo on olemas ja Labor 1 struktuur säilib.
+- [x] Loo kaust `3d-printing/lab2/`.
+- [x] Lisa/uuenda `README.md`.
+- [x] Kontrolli, et `AGENTS.md` on `3d-printing/` kaustas.
+- [x] Loo `docs/` kaust.
+- [x] Pane paika arenduspäeviku formaat.
+- [x] Lisa projekti lähtefailid.
 
 ## 2. Detailide mõõtmine
 
@@ -326,3 +326,8 @@ Iga töösessiooni kohta uus sissekanne:
 - **Esimene kaitsmine:** 27.10.26
 - **Kaitsmine:** 15 minutit, suuline
 - **Git tag:** `3d-print-lab2`
+
+
+## 05.12.2026 — tõendid
+
+Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja päevik: [README](Readme.md), [AGENTS](../AGENTS.md), [päevik](../development-log.md), [mudelid](docs/models.md). Muud füüsilised testid jäävad lahti; [refit](docs/refit_test.md), [koordinaatide võrdlus](docs/grid_reconciliation.md), [kaamera](docs/camera_holder.md) selgitavad puuduvad näidud. Klaasi 24 mm nominaal ei ole 05.12 mõõdetud detail.

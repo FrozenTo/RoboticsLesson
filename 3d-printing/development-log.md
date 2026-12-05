@@ -17,3 +17,10 @@
 ## 05.12.2026 — kohal: Daniel (õppejõu tagasiside dokumentatsiooni parandused)
 * **Tegime:** Lõime `3d-printing/development-log.md`, lisasime `lab1/docs/bom.md`, märkisime `PAINDLIKT.md`-s selgelt, mis on plaan vs prinditud `1,5 mm` tala, ning täitsime `lab1/README.md` ja `lab2/Readme.md` „KAARDISTA ISE” osad koos failide inventuuri, lahknevuste ausa selgituse ja 3-realiste selgitustega mõõtmata numbritele.
 * **Lahti järgmiseks korraks:** Füüsilised mõõtmised, fotod, 0,2 mm kuup ja parandatud 24 mm klaasihoidiku uuesti printimine.
+
+## 05.12.2026 — Sergei / ChatGPT, dokumentide järelkontroll
+
+- **Parandus varasemale kirjele:** 24 mm klaas oli õppejõu esialgne eeldus. Toomase mõõtmised 29,67×29,67 ja 29,58×29,67 mm, paksus 1,55 mm on [layout](lab2/docs/layout.md). Töömõõt 29,7 mm; 30,6 mm pesa arvutuslik lõtk 0,45 mm/külg. 24 mm peale ei muudeta. Varasem päevikusissekanne säilitatud ajalooliselt.
+- **Tegime:** dokumentide ja mudelifailide register, v3 failinime parandus (samad blobid), kontrollnimekirja tõendite audit, ruudustiku võrdlus ja kaamera/refit selgitused. [L1 mudelid](lab1/docs/models.md), [L2 mudelid](lab2/docs/models.md), [koordinaadid](lab2/docs/grid_reconciliation.md). 03.10 K ja M joonistamise tõend Nutilahenduste päevikus; hoidiku versiooni ei kinnita.
+- **Juhtus:** X lähteväärtuste arvutuslik vahe 9,69125 mm; sama kuubi ja toru läbimõõdulõtk 0,2 mm = 0,1 mm/külg. Uusi mõõtmisi, CAD ümbermodelleerimist ega printeri/roboti katseid ei tehtud.
+- **Lahti:** füüsilised fotod, 0,2 mm kuup, painde/Z-piir, kalibreerimine, kaamera ja 20 haaret; õppejõu nimetatud C920 bgcode ei leitud praegusest puust. Mudelit ega robotikoordinaate ei muudetud.

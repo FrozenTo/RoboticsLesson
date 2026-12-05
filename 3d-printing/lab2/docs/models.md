@@ -1,0 +1,18 @@
+# Labor 2 — CAD/STL/3MF inventuur
+
+Alus: õppejõu 04.12 mudelikontroll ja repo failinimed. Fusioni arhiive siin uuesti ei avatud; füüsilist printi ei loeta tõendatuks üksnes sliceri failist.
+
+| Detail | CAD | STL | 3MF/bgcode / piirang |
+| --- | --- | --- | --- |
+| Klaasi sisend | [lab2_models.f3z](../models/f3z/lab2_models.f3z) | [STL](../models/Lab2_Glass_Input_Holder.stl) | eraldi 3MF puudub; 30,6 mm pesa, 29,7 mm tegelik klaas |
+| 1×1 kalibreerimiskast 41,2×41,2×20 | f3d puudub | [STL](../models/Lab2_kast_Gridfinity_Calibration_1x1.stl) | [3MF](../models/Lab2_kast_Gridfinity_Calibration_1x1.3mf); keskristi füüsiline test puudub |
+| 1×1 jalad | f3z, lab2_bin_1x1_gridify | [STL](../models/lab2_bin_1x1_legs.stl) | 3MF puudub |
+| Atom/aku 2×2 | f3z: aku ja atom; (~recovered) (Copy); vol2Toomas | eraldi STL puudub | 3MF/print kinnitamata |
+| Tööjaam, väljund, praak | eraldi kinnitatud failid puuduvad | puudub | pole kinnitatud printi; projektiplaan olemas |
+| Lauakaamera alus v2/v3 | [f3d](../models/big_cameraholder_alumine_copy.f3d) | [STL](../models/big_cameraholder_alumine_copy.stl) | [v3 3MF](../models/3ver_big_cameraholder_alumine_copy.3mf), v2/v3 bgcode; [versioonid](camera_holder.md) |
+| L_front_pos | [f3d](../models/L_front_pos.f3d) | [STL](../models/L_front_pos.stl) | 33 min bgcode |
+| C920 proov | [f3d](../models/C920%20Holder%20Only%20-%20Fit%20Test.f3d) | eraldi STL puudub | õppejõu nimetatud camera_upperholder_TEST bgcode ei leidu praeguses puus |
+| Kamera holder | f3z sees, prooviversioon / peidetud tühi keha | [STL](../models/Kamera%20holder.stl) | 3MF puudub; ei tõenda XIAO lõplikku kinnitust |
+| XIAO tööriistakaamera kinnitus | lõplikku mudelit ei leitud | puudub | print ja sobivus tõendamata |
+
+F3Z koost lab2_2x2_grid vol2Toomas sisaldab 6 disaini: klaasi sisend, 1×1 jalad, Kamera holder, kolm 2×2 iteratsiooni. Õppejõu järgi big_cameraholder_alumine_copy ja L_front_pos on direct mudelid (parameetriajalugu puudub); algset ajalugu ei saa automaatselt taastada. Mudelid ja varasemad versioonid jäid muutmata. Fotod ning füüsilised mõõtmised: [refit](refit_test.md), [kaamera](camera_holder.md).

@@ -2,13 +2,13 @@
 
 ## Projekti algus
 
-- [O] Loo meeskonnale üks Git repo.
-- [O] Loo kaust `3d-print/lab1/`.
-- [O] Kopeeri labori ülesanne faili `3d-print/lab1/README.md`.
-- [O] Veendu, et repo juurkaustas on `AGENTS.md`.
-- [O] Pane README-sse kirja meeskonnaliikmed.
-- [O] Lisa esimene arenduspäeviku sissekanne.
-- [O] Pane kirja, milliseid printereid, materjale ja tööriistu tegelikult kasutate.
+- [x] Loo meeskonnale üks Git repo.
+- [x] Loo kaust `3d-print/lab1/`.
+- [x] Kopeeri labori ülesanne faili `3d-print/lab1/README.md`.
+- [x] Veendu, et repo juurkaustas on `AGENTS.md`.
+- [x] Pane README-sse kirja meeskonnaliikmed.
+- [x] Lisa esimene arenduspäeviku sissekanne.
+- [x] Pane kirja, milliseid printereid, materjale ja tööriistu tegelikult kasutate.
 
 Esimene kuup, mis oli välja prinditud, oli silindriga kinni jäänud ja jäi üks tervikuks.
 
@@ -16,30 +16,30 @@ Esimene kuup, mis oli välja prinditud, oli silindriga kinni jäänud ja jäi ü
 
 ## 1. Kuup — printeri lõtku test
 
-- [O] Tee Fusion 360-s 50 × 50 × 50 mm kuup.
-- [O] Tee kuubi sisse silinder raadiusega 20 mm.
-- [O] Tee silindri ja ümbritseva osa vaheline lõtk Fusionis parameetriks. (tehtud 0.1 mm) Oli vaja 0.2mm
-- [O] Salvesta Fusioni lähtefail.
-- [O] Ekspordi STL.
-- [O] Tee PrusaSliceris `.3mf`.
-- [O] Prindi esimene lõtkuvariant.
-- [O] Kontrolli, kas silinder:
-  - [O] on täiesti kinni;
-  - [O] liigub suure jõuga;
-  - [O] liigub normaalselt;
-  - [O] pöörleb vabalt.
-- [O] Vajadusel muuda lõtku ja prindi uus variant.
-- [O] Leia väikseim lõtk, millega silinder liigub.
-- [O] Leia lõtk, mille juures detail veel kinni sulab.
-- [O] Pane kõik testitud lõtkuväärtused README-sse mm-des.
-- [O] Pane kirja kasutatud printer.
-- [O] Pane kirja kasutatud materjal.
-- [O] Pane kirja olulised sliceri seaded.
-- [O] Salvesta iga prinditud variandi STL ja `.3mf`.
+- [ ] Tee Fusion 360-s 50 × 50 × 50 mm kuup.
+- [ ] Tee kuubi sisse silinder raadiusega 20 mm.
+- [x] Tee silindri ja ümbritseva osa vaheline lõtk Fusionis parameetriks. (tehtud 0.1 mm) Oli vaja 0.2mm
+- [x] Salvesta Fusioni lähtefail.
+- [x] Ekspordi STL.
+- [x] Tee PrusaSliceris `.3mf`.
+- [x] Prindi esimene lõtkuvariant.
+- [ ] Kontrolli, kas silinder:
+  - [x] on täiesti kinni;
+  - [ ] liigub suure jõuga;
+  - [ ] liigub normaalselt;
+  - [ ] pöörleb vabalt.
+- [ ] Vajadusel muuda lõtku ja prindi uus variant.
+- [ ] Leia väikseim lõtk, millega silinder liigub.
+- [x] Leia lõtk, mille juures detail veel kinni sulab.
+- [ ] Pane kõik testitud lõtkuväärtused README-sse mm-des.
+- [x] Pane kirja kasutatud printer.
+- [x] Pane kirja kasutatud materjal.
+- [ ] Pane kirja olulised sliceri seaded.
+- [ ] Salvesta iga prinditud variandi STL ja `.3mf`.
 
 ### Kuubi tulemus
 
-- [O] Sobiv lõtk on teada.
+- [ ] Sobiv lõtk on teada.
 - [0] Kinni sulamise piir on teada.
 - [0] Mõlemad väärtused on README-s koos ühikutega.
 
@@ -47,50 +47,50 @@ Esimene kuup, mis oli välja prinditud, oli silindriga kinni jäänud ja jäi ü
 
 ## 2. Paindlik tükk
 
-- [O] Mõtle välja lihtne painduv testdetail.
-- [O] Pane kirja detaili mõõdud:
-  - [O] pikkus;
-  - [O] laius;
-  - [O] paksus.
-- [O] Salvesta CAD lähtefail.
-- [O] Ekspordi STL.
-- [O] Tee `.3mf`.
-- [O] Prindi detail.
-- [O] Testi, kui palju saab detaili painutada nii, et see tuleb tagasi.
-- [O] Pane kirja elastse painde piir.
-- [O] Painuta rohkem ja leia koht, kus detail jääb kõveraks.
-- [O] Pane kirja plastilise painde piir.
-- [O] Painuta kuni murdumiseni.
-- [O] Pane kirja, kus ja kuidas detail murdus.
-- [O] Märgi paine mm-des ja/või kraadides.
-- [O] Tee vajadusel uus versioon.
-- [O] Salvesta kõik versioonid eraldi failidena.
-- [O] Kirjuta README-sse, mida igas versioonis muutsid ja miks.
+- [x] Mõtle välja lihtne painduv testdetail.
+- [ ] Pane kirja detaili mõõdud:
+  - [ ] pikkus;
+  - [ ] laius;
+  - [ ] paksus.
+- [x] Salvesta CAD lähtefail.
+- [x] Ekspordi STL.
+- [x] Tee `.3mf`.
+- [x] Prindi detail.
+- [ ] Testi, kui palju saab detaili painutada nii, et see tuleb tagasi.
+- [ ] Pane kirja elastse painde piir.
+- [ ] Painuta rohkem ja leia koht, kus detail jääb kõveraks.
+- [ ] Pane kirja plastilise painde piir.
+- [ ] Painuta kuni murdumiseni.
+- [ ] Pane kirja, kus ja kuidas detail murdus.
+- [ ] Märgi paine mm-des ja/või kraadides.
+- [ ] Tee vajadusel uus versioon.
+- [ ] Salvesta kõik versioonid eraldi failidena.
+- [ ] Kirjuta README-sse, mida igas versioonis muutsid ja miks.
 
 ### Paindliku tüki tulemus
 
-- [O] Elastse painde piir on teada.
-- [O] Plastilise painde piir on teada.
-- [O] Murdumise koht/piir on teada.
-- [O] Kõik tulemused on README-s koos ühikutega.
+- [ ] Elastse painde piir on teada.
+- [ ] Plastilise painde piir on teada.
+- [ ] Murdumise koht/piir on teada.
+- [ ] Kõik tulemused on README-s koos ühikutega.
 
 ---
 
 ## 3. Pastakahoidiku planeerimine
 
-- [O] Vaata üle MG400 kinnitus/flants.
-- [O] Ava antud MG400 mount Fusion 360 fail.
-- [O] Mõõda kuulpastakas nihikuga.
-- [O] Mõõda:
-  - [O] pastaka läbimõõt;
-  - [O] kinnituseks vajalik pikkus;
-  - [O] pastaka otsa asukoht;
-  - [O] MG400 kinnituse vajalikud mõõdud.
-- [O] Otsusta, kuidas pastakas hoidikusse kinnitub.
-- [O] Otsusta, kuidas hoidik Z-suunas järele annab.
-- [O] Kasuta kuubi testist saadud lõtku.
-- [O] Kasuta painduva detaili testist saadud tulemusi.
-- [O] Tee esimene CAD-versioon.
+- [ ] Vaata üle MG400 kinnitus/flants.
+- [ ] Ava antud MG400 mount Fusion 360 fail.
+- [ ] Mõõda kuulpastakas nihikuga.
+- [ ] Mõõda:
+  - [ ] pastaka läbimõõt;
+  - [ ] kinnituseks vajalik pikkus;
+  - [ ] pastaka otsa asukoht;
+  - [ ] MG400 kinnituse vajalikud mõõdud.
+- [ ] Otsusta, kuidas pastakas hoidikusse kinnitub.
+- [ ] Otsusta, kuidas hoidik Z-suunas järele annab.
+- [ ] Kasuta kuubi testist saadud lõtku.
+- [ ] Kasuta painduva detaili testist saadud tulemusi.
+- [x] Tee esimene CAD-versioon.
 
 ---
 
@@ -98,51 +98,51 @@ Esimene kuup, mis oli välja prinditud, oli silindriga kinni jäänud ja jäi ü
 
 ### v01
 
-- [O] Salvesta fail nimega näiteks `pen_holder_v01`.
-- [O] Ekspordi STL.
-- [O] Tee `.3mf`.
-- [O] Prindi.
-- [O] Kontrolli, kas pastakas mahub hoidikusse.
-- [O] Kontrolli, kas hoidik sobib MG400 külge.
-- [O] Kontrolli, kas painduv osa annab Z-suunas järele.
-- [O] Kontrolli, kas hoidik tuleb pärast vajutamist tagasi algasendisse.
-- [O] Pane kirja probleemid.
-- [O] Pane kirja, mida järgmises versioonis muuta.
+- [ ] Salvesta fail nimega näiteks `pen_holder_v01`.
+- [x] Ekspordi STL.
+- [x] Tee `.3mf`.
+- [ ] Prindi.
+- [ ] Kontrolli, kas pastakas mahub hoidikusse.
+- [ ] Kontrolli, kas hoidik sobib MG400 külge.
+- [ ] Kontrolli, kas painduv osa annab Z-suunas järele.
+- [ ] Kontrolli, kas hoidik tuleb pärast vajutamist tagasi algasendisse.
+- [ ] Pane kirja probleemid.
+- [ ] Pane kirja, mida järgmises versioonis muuta.
 
 ### Järgmised versioonid
 
-- [O] Tee `v02`.
-- [O] Dokumenteeri, mis muutus ja miks.
-- [O] Tee vajadusel `v03`, `v04` jne.
-- [O] Ära kirjuta vanu versioone üle.
-- [O] Säilita iga versiooni lähtefail.
-- [O] Säilita iga prinditud versiooni STL.
-- [O] Säilita iga prinditud versiooni `.3mf`.
-- [O] Testi umbes mõnemillimeetrist Z-viga.
-- [O] Veendu, et pastakas jääb terveks.
-- [O] Veendu, et joon jääb paberile.
+- [x] Tee `v02`.
+- [ ] Dokumenteeri, mis muutus ja miks.
+- [x] Tee vajadusel `v03`, `v04` jne.
+- [x] Ära kirjuta vanu versioone üle.
+- [ ] Säilita iga versiooni lähtefail.
+- [x] Säilita iga prinditud versiooni STL.
+- [ ] Säilita iga prinditud versiooni `.3mf`.
+- [ ] Testi umbes mõnemillimeetrist Z-viga.
+- [ ] Veendu, et pastakas jääb terveks.
+- [ ] Veendu, et joon jääb paberile.
 
 ### Pastakahoidiku lõpptulemus
 
-- [O] Pastakas püsib kindlalt hoidikus.
-- [O] Hoidik kinnitub kindlalt MG400 külge.
-- [O] Hoidik annab Z-suunas järele.
-- [O] Hoidik taastab pärast vajutamist oma asendi.
-- [O] Väike Z-kõrguse viga ei riku pastakat ega joonistamist.
+- [ ] Pastakas püsib kindlalt hoidikus.
+- [ ] Hoidik kinnitub kindlalt MG400 külge.
+- [ ] Hoidik annab Z-suunas järele.
+- [ ] Hoidik taastab pärast vajutamist oma asendi.
+- [ ] Väike Z-kõrguse viga ei riku pastakat ega joonistamist.
 
 ---
 
 ## 5. MG400 test
 
-- [O] Kinnita hoidik MG400 külge.
-- [O] Pane paber tööalale.
-- [O] Kinnita paber vajadusel maalriteibiga.
-- [O] Hoia hädastopp käeulatuses.
-- [O] Tee esimene robotijooks väikese kiirusega.
-- [O] Õpeta/kinnita kirjutamise Z-kõrgus.
-- [O] Kontrolli, et hoidiku painduv osa kompenseeriks väikest Z-viga.
-- [O] Kontrolli, et pastakale ei tuleks liiga suurt survet.
-- [O] Pane robot joonistama üks lihtne täht.
+- [ ] Kinnita hoidik MG400 külge.
+- [ ] Pane paber tööalale.
+- [ ] Kinnita paber vajadusel maalriteibiga.
+- [ ] Hoia hädastopp käeulatuses.
+- [ ] Tee esimene robotijooks väikese kiirusega.
+- [ ] Õpeta/kinnita kirjutamise Z-kõrgus.
+- [ ] Kontrolli, et hoidiku painduv osa kompenseeriks väikest Z-viga.
+- [ ] Kontrolli, et pastakale ei tuleks liiga suurt survet.
+- [x] Pane robot joonistama üks lihtne täht.
 
 ---
 
@@ -177,15 +177,15 @@ Esimene kuup, mis oli välja prinditud, oli silindriga kinni jäänud ja jäi ü
 
 Iga töösessiooni järel:
 
-- [O] Lisa kuupäev.
-- [O] Lisa kohal olnud meeskonnaliikmed.
-- [O] Kirjuta, mida tegite.
-- [O] Kirjuta mõõdetud numbrid koos ühikutega.
-- [O] Kirjuta, mis juhtus.
-- [O] Kirjuta, mida otsustasite.
-- [O] Kirjuta, miks nii otsustasite.
-- [O] Kirjuta, mis jäi järgmiseks korraks.
-- [O] Ära muuda vanu päevikusissekandeid — lisa uus sissekanne.
+- [ ] Lisa kuupäev.
+- [x] Lisa kohal olnud meeskonnaliikmed.
+- [ ] Kirjuta, mida tegite.
+- [ ] Kirjuta mõõdetud numbrid koos ühikutega.
+- [ ] Kirjuta, mis juhtus.
+- [ ] Kirjuta, mida otsustasite.
+- [ ] Kirjuta, miks nii otsustasite.
+- [ ] Kirjuta, mis jäi järgmiseks korraks.
+- [x] Ära muuda vanu päevikusissekandeid — lisa uus sissekanne.
 
 Soovituslik vorm:
 
@@ -341,3 +341,7 @@ git push origin 3d-print-lab1
 - [ ] Tellimus on tehtud.
 - [ ] Git tag on tehtud.
 - [ ] Oleme kaitsmiseks valmis.
+
+## Tõendite kontroll 05.12.2026
+
+Märgitud ainult failide või dokumenteeritud vaatlustega toetatud tegevused; vanad märgid ei olnud mõõtetulemuste tõend. [Mudelid ja versioonid](docs/models.md), [kuubi vaatlus](cubes/readme.md), [painduv detail](PAINDLIKT.md), [BOM](docs/bom.md), [arenduspäevik](../development-log.md), [joonistamise päevik 03.10](../../Nutilahendused/development-log.md). Füüsilise sobivuse, vabalt pöörleva kuubi, painde- ja Z-piiri kohta puudub mõõtetõend: ruudud jäid lahti; see ei väida, et neid kunagi ei proovitud.

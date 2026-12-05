@@ -201,12 +201,19 @@ Repos on kaustas `3d-print/lab1/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
 * **Failide inventuur ja parandused (05.12.2026):**
   * Arenduspäevik: [`../development-log.md`](../development-log.md) | BOM: [`docs/bom.md`](docs/bom.md) | Paindliku tüki märkmed: [`PAINDLIKT.md`](PAINDLIKT.md)
   * **Kuubid:** `kuub.stl`, `Cube5x5.stl` ja `Cube5x52.stl` on `0 mm` lõtkuga varased variandid; `cubefinalfinalmaybev3.f3d` / `cubefinalfinalmaybev3GAP1.3mf` on `0,1 mm` lõtkuga külje kohta (sulas printimisel kinni).
-  * **Pastakahoidik:** `pastakahoidja2.stl` on v2 (`108 mm`, Fusioni fail puudub); `pastakahoidja2.f3d` ja `pastakahoidja2.3mf` sisaldavad tegelikult v3 (`82 mm`) kuju (`pastakahoidja3.stl`) — failinimed vajavad ümbernimetamist v3-ks.
+  * **Pastakahoidik:** `pastakahoidja2.stl` on v2 (`108 mm`, Fusioni fail puudub); õppejõu kontrolli järgi sisaldasid `pastakahoidja2.f3d` ja `pastakahoidja2.3mf` tegelikult v3 (82 mm) kuju; failid on ümber nimetatud `pastakahoidja3.f3d` ja `pastakahoidja3.3mf`. Sisu jäi bititäpselt samaks; v2 STL (108 mm) on alles.
 * **Numbrid, mille see labor andis, ühikutega (ja 3-realised selgitused mõõtmata numbritele):**
   * *Kuubi lõtk (`0,2 mm` kuup printimata):* **Miks mõõtmata:** `0,1 mm`/külg sulas kinni, kuid `0,2 mm` varianti ei jõutud veel välja printida. **Mida näitaks:** väikseimat liikuvat lõtku meie printeri + PLA jaoks. **Mida selle asemel teame:** `0,1 mm` külje kohta on kindlasti liiga väike; praktiline alumine piir on vähemalt `0,2 mm`/külg (oletus/hinnang, kuni 0,2 mm kuup on prinditud).
   * *Paindlik tükk (`1,5 mm` PLA):* **Miks mõõtmata:** prinditud `paindliktükk1` paindepiire ei mõõdetud joonlauaga üles (`PAINDLIKT.md` numbrid on plaani näited). **Mida näitaks:** elastset liikumisulatust enne püsipainet ja murdumist. **Mida selle asemel teame:** paksuse suhe `(1,5/2,0)^3 = 0,42` annab 2,4× pehmema tala võrreldes 2 mm plaaniga (arvutus).
   * *Pastakahoidiku ülesandmine (mm) ja fotod:* **Miks mõõtmata:** pastaka vedrutamise ulatust mm-ites ja fotosid robotil ei salvestatud L1 jooksul reposse. **Mida näitaks:** kui suure Z-vea hoidik paberi peal andestab. **Mida selle asemel teame:** tähe joonistamise kood ja alguspunkt (`Z = -188 mm`, kontakt `-198 mm`) on dokumenteeritud `Nutilahendused/development-log.md`-s.
 * **Mida me teeksime teisiti:** Nimetaksime `.f3d`/`.stl`/`.3mf` failid ühtse versiooninumbriga, pildistaksime iga prindi kohe ära ja prindiksime `0,2 mm` lõtkuproovi kohe pärast `0,1 mm` kinnisulamist.
 * **Mida järgmine labor peaks enne alustamist teadma:** `0,1 mm` lõtk külje kohta sulab kinni — L2 hoidikute ja kaamerakinnituste avad peavad olema suurema lõtkuga kui `0,1 mm`/külg.
+
+## Meeskonna vastused (05.12.2026)
+
+- Eesmärk ja tulemus: lõtku kontroll, elastne proov ning pastakahoidik; 0,1 mm/külg sulas kinni. 0,2 mm on kavandatud, mitte testitud. 1,5 mm tala tegelik paindepiir jäi mõõtmata.
+- Vahendid ja allikad: [BOM](docs/bom.md), [mudelite register](docs/models.md), [kuubid](cubes/readme.md), [PAINDLIKT](PAINDLIKT.md), [õppejõu tööleht](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/3D%20Printing%20%5BLab%201%5D%20EST.md).
+- Kuupäevad ja otsused: [arenduspäevik](../development-log.md), 03.10.2026 [Nutilahenduste päevik](../../Nutilahendused/development-log.md) dokumenteerib MG400-l K ja M joonistamise (20 mm sihtmõõt). See on tõend joonistamise kohta, mitte kinnitatud foto konkreetsest v3 hoidikust või mõõdetud vedrukäigust. [Hoidiku versioonid ja piirangud](docs/pen_holder.md).
+- Fotod, painde piirid ning Z-järeleandmine jäävad kinnitamata. Mõõtude puudumise põhjus, tähendus ja olemasolev info on ülal ning viidatud dokumentides.
 
 ### Tagasiside

@@ -8,9 +8,9 @@ Iga rea juures on üks lause, **milline osa seda küsib**.
 | # | Osa | Kogus | Küsib (osa) | Põhjendus |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | PLA filament | | kõik prindid | Hoidikud + kalibreerimisprint + paar ümbertegemist |
-| 2 | Atomi mannekeen (prinditud 24 × 24 × 13 mm) | | Töökoha hoidik | Töökohal istub mannekeen, päris Atomi ei kulutata |
+| 2 | Atomi mannekeen (nominaal 24 × 24 × 13 mm; päris Atom 24,10 × 24,10 × 13,05 mm) | | Töökoha hoidik | Töökohal istub mannekeen, päris Atomi ei kulutata |
 | 3 | Akumoodulid | | Sisendhoidik | Vähemalt üks, et pesa päris asja peal proovida |
-| 4 | Polükarbonaatklaasid 24 × 24 × 2 mm | ≥ 4 + varu | Klaasi sisendhoidik, test | Vähemalt üks läheb labori jooksul katki |
+| 4 | Polükarbonaatklaasid: mõõdetud töömõõt 29,7 × 29,7 × 1,55 mm | ≥ 4 + varu | Klaasi sisendhoidik, test | Töölehe kavandatud kogus ≥4 + varu; tegelik tellimus/kogus kinnitamata |
 | 5 | 6 × 2 mm magnetid | | Hoidiku jalg | Kui jala lõtk on liiga suur ja hoidik loksub |
 | 6 | Seeed XIAO ESP32S3 Sense (113991115) | 1 | Tööriista kaamera | Kaameramoodul iminapa kõrvale |
 | 7 | Kaamera toide — USB-C juhe ja/või aku ja/või pingemuundur | | Tööriista kaamera toide | Sõltub valitud lahendusest (vt allpool) |
@@ -26,7 +26,7 @@ Vali üks kolmest (vt [`../Readme.md`](../Readme.md) osa 4) ja kirjuta, miks:
 - [ ] Aku kaamera juures — juhet ei ole, aga aku on kaal käe otsas ja saab tühjaks.
 - [ ] Roboti enda toide käe otsast — mõõda pinge enne ühendamist; vale pinge katkestab mooduli.
 
-**Valik ja põhjendus:**
+**Valik ja põhjendus:** tööriistakaamera tegelikku toitevalikut ega kaabli liikumist ei ole dokumenteeritud. USB-C on võimalik variant, mitte kinnitatud valik. Labori 2 kaamerate kood ja BOM on [Nutilahendused](../../../Nutilahendused/lab2/docs/bom.md).
 
 ## Kasutatud vahendid (kinnituseks)
 
@@ -34,3 +34,6 @@ Vali üks kolmest (vt [`../Readme.md`](../Readme.md) osa 4) ja kirjuta, miks:
 - Materjal: Prusa PLA
 - Viilutaja: PrusaSlicer
 - CAD: Autodesk Fusion 360
+
+
+05.12.2026: [nihikumõõdud](layout.md); klaasi 24 mm oli töölehe nominaal, mitte kasutatud klaas. Tellimuse tegelikke koguseid ega Mouseri koode ei ole leitud; tühjad kogused on kinnitamata, mitte null. Printeri ja materjali kohta vt päevikut; 3D L1 BOM-i u 50 g on hinnang, mitte kaalumine.
