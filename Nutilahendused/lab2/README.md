@@ -314,6 +314,7 @@ Repos on kaustas `smart-solutions/lab2/`:
   * Arenduspäevik: [`../development-log.md`](../development-log.md)
 * **Numbrid, mille see labor andis, ühikutega:**
   * Avalik HTTPS aadress: `https://narva3.roboarena.org` (DNS A `174.138.3.104`, Reserved IP `143.198.250.135`, Let's Encrypt ECDSA sertifikaat kehtib kuni `2027-03-04`, testitud telefonist mobiilse andmesidega, WiFi väljas).
+  * Ekraanipilt telefonist (4G+ mobiilne andmeside, WiFi väljas, VPN väljas — näitab ka ausat `ATOM SILENT / OFFLINE (>30s)` teadet ja sõnumilogi): ![Postkontor telefonis 4G+ üle HTTPS-i](docs/screenshots/phone_postkontor_mobile_data.jpg)
   * Postkontori parameetrid: töö aegumine `120 s`, Atomi vaikuse piir `30 s`, pildi piir `512 KB` → `128×128` baseline JPEG (~`5 KB`), Atomi edukaid HTTPS postilkäike testil `285` (intervall `5 s`).
   * **Mõõtmata / pooleli (3-realised selgitused):**
     * *Latentsus (30 sõnumit `1 s` ja `5 s`/`10 s` intervalliga):* **Miks mõõtmata:** päris MG400 tähejoonistaja ei ole veel `atom_bridge.py` külge ühendatud (sild tagastab live-režiimis ausalt `refused`, et mitte võltsida `"done"`). **Mida näitaks:** Postkontori keskmist ja maksimaalset viidet võrreldes L1-ga. **Mida selle asemel teame:** arvutuslikult on keskmine ooteaeg `N/2 + HTTPS RTT` (`~0,6 s` 1 s intervallil ja `~2,6 s` 5 s intervallil; postilkäike tunnis `3600/h` vs `720/h` — arvutus, mitte mõõtmine).

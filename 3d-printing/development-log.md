@@ -4,7 +4,7 @@
 
 ## Labor 1 — Kuubid, paindlik tükk ja pastakahoidik (arhiivikokkuvõte)
 * **Tegime:** Modelleerisime ja eksportisime lõtkuproovi kuubid (`kuub.stl`, `Cube5x5.stl`, `Cube5x52.stl` 0 mm lõtkuga ja `cubefinalfinalmaybev3.f3d` / `GAP1.3mf` 0,1 mm lõtkuga külje kohta), paindliku konsooltala (`paindliktükk1.f3d`, paksus `1,5 mm`) ning pastakahoidiku versioonid v2 (`108 mm`, ainult `.stl`) ja v3 (`82 mm`, salvestatud ekslikult nimedega `pastakahoidja2.f3d` / `pastakahoidja2.3mf`).
-* **Juhtus (numbrid):** 0,1 mm külje kohta lõtk sulas kuubis kinni; 0,2 mm kuupi ei prinditud veel välja (seega "vähemalt 0,2 mm" on seni oletus, mitte mõõtmine). Paindliku tüki `PAINDLIKT.md` numbrid (`5/10/15/20/30 mm`, 2 mm tala) olid disainiplaani näited, mitte prinditud `1,5 mm` detaili mõõtmised.
+* **Juhtus (numbrid):** 0,1 mm külje kohta lõtk sulas kuubis kinni; varasemates meeskonnavestlustes meenutati, et 0,2 mm hakkas algul kinni ja pärast lahtimurdmist liikus ning 0,3 mm liikus vabalt, kuid repos puuduvad vastavad kontrollitud prindifailid/fotod (säilitatud mälestusena, mitte tõendatud mõõtmisena — enne kindla läve väitmist tuleb 0,2 mm kuup uuesti printida ja pildistada). Paindliku tüki `PAINDLIKT.md` numbrid (`5/10/15/20/30 mm`, 2 mm tala) olid disainiplaani näited, mitte prinditud `1,5 mm` detaili mõõtmised.
 * **Otsustasime, ja miks:** Kasutasime L1-s pastakahoidiku kompaktsemat v3 (`82 mm`) kuju.
 * **Lahti järgmiseks korraks:** Printida 0,2 mm kuup, mõõta `1,5 mm` paindliku tüki elastsus/püsipaine/murdumine, nimetada `pastakahoidja2.*` ümber v3-ks ja lisada fotod prinditud detailidest ning robotil olevast hoidikust.
 
