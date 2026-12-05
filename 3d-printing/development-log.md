@@ -32,3 +32,6 @@
 - Juhtus: pesa ≈30,4 mm (nihikuga raske järjepidevalt mõõta), klaas sobib ja liigub veidi külgsuunas; arvutuslik külglõtk ≈0,35 mm. Kalibreerimise jäägid 0,58 mm, samm 42,19 × 41,69 mm, klaasi Z −151,1 mm. I3 ja J3 vahel 10/10 edukat üleviimist.
 - Otsustasime: klaasipesa ei muudeta 24 mm peale; kasutame mõõdetud XY kalibreerimist. [Mõõdud](lab2/docs/layout.md), [kalibreerimine](lab2/docs/grid_reconciliation.md).
 - Lahti: sõltumatu kauge ruudu viga, ruudustiku Z referents, tegelik paigutus, 20 klaasi katse ja 42 mm nihutamiskatse.
+
+### 05.12.2026 — faili taastamine Git ajaloost (ChatGPT)
+Õppejõu viidatud C920 prooviprindi bgcode oli 04.12 commit'is `1a37c0a` juurkaustas, kuid uuemas puus puudus. Taastatud `lab2/models/camera_upperholder_TEST_0.4n_0.2mm_PLA_COREONE_45m.bgcode` sama blobi SHA-ga `9f2a6fb701690632a153d9271f3e45600d67dab0`. Uut slicing'ut ega printi ei tehtud.

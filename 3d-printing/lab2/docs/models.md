@@ -4,14 +4,14 @@ Alus: õppejõu 04.12 mudelikontroll ja repo failinimed. Fusioni arhiive siin uu
 
 | Detail | CAD | STL | 3MF/bgcode / piirang |
 | --- | --- | --- | --- |
-| Klaasi sisend | [lab2_models.f3z](../models/f3z/lab2_models.f3z) | [STL](../models/Lab2_Glass_Input_Holder.stl) | eraldi 3MF puudub; 30,6 mm pesa, 29,7 mm tegelik klaas |
+| Klaasi sisend | [lab2_models.f3z](../models/f3z/lab2_models.f3z) | [STL](../models/Lab2_Glass_Input_Holder.stl) | eraldi 3MF puudub; 30,6 mm CAD-pesa, ~30,4 mm prinditud pesa, 29,7 mm töömõõt; sobivus kinnitatud 05.12 |
 | 1×1 kalibreerimiskast 41,2×41,2×20 | f3d puudub | [STL](../models/Lab2_kast_Gridfinity_Calibration_1x1.stl) | [3MF](../models/Lab2_kast_Gridfinity_Calibration_1x1.3mf); keskristi füüsiline test puudub |
 | 1×1 jalad | f3z, lab2_bin_1x1_gridify | [STL](../models/lab2_bin_1x1_legs.stl) | 3MF puudub |
 | Atom/aku 2×2 | f3z: aku ja atom; (~recovered) (Copy); vol2Toomas | eraldi STL puudub | 3MF/print kinnitamata |
 | Tööjaam, väljund, praak | eraldi kinnitatud failid puuduvad | puudub | pole kinnitatud printi; projektiplaan olemas |
 | Lauakaamera alus v2/v3 | [f3d](../models/big_cameraholder_alumine_copy.f3d) | [STL](../models/big_cameraholder_alumine_copy.stl) | [v3 3MF](../models/3ver_big_cameraholder_alumine_copy.3mf), v2/v3 bgcode; [versioonid](camera_holder.md) |
 | L_front_pos | [f3d](../models/L_front_pos.f3d) | [STL](../models/L_front_pos.stl) | 33 min bgcode |
-| C920 proov | [f3d](../models/C920%20Holder%20Only%20-%20Fit%20Test.f3d) | eraldi STL puudub | õppejõu nimetatud camera_upperholder_TEST bgcode ei leidu praeguses puus |
+| C920 proov | [f3d](../models/C920%20Holder%20Only%20-%20Fit%20Test.f3d) | eraldi STL puudub | [taastatud ajalooline bgcode](../models/camera_upperholder_TEST_0.4n_0.2mm_PLA_COREONE_45m.bgcode) — sama Git blob kui 04.12 juurkaustas |
 | Kamera holder | f3z sees, prooviversioon / peidetud tühi keha | [STL](../models/Kamera%20holder.stl) | 3MF puudub; ei tõenda XIAO lõplikku kinnitust |
 | XIAO tööriistakaamera kinnitus | lõplikku mudelit ei leitud | puudub | print ja sobivus tõendamata |
 

@@ -1,10 +1,12 @@
 # What's Left to Do — Failed Cube (`RoboticsLesson`)
 
-*Updated: 2026-12-05 (after `cce0d85` & `cccb2eb`; all 6 L1/L2 tags moved to latest `main`)*
+*Updated: 2026-12-05 — L1/L2 archival and source review complete; hardware and deployment checks remain.*
 
 ---
 
 ## A. Remaining from Teacher Feedback (Lab 1 & Lab 2)
+
+[Teacher feedback cross-reference and evidence](TEACHER_FEEDBACK.md).
 
 ### 1. 3D Printing (L1 & L2)
 - [x] Create a 3D printing **development log** (`3d-printing/development-log.md`).
@@ -12,6 +14,7 @@
 - [x] Rename `pastakahoidja2.f3d` / `.3mf` → `pastakahoidja3.f3d` / `.3mf` (`cce0d85`).
 - [x] Reconcile glass size (`29.7 mm` measured glass vs `~30.4 mm` printed / `30.6 mm` CAD slot fits; `24 mm` was an outdated assumption), catalogue all L1/L2 CAD models, and add 3-line explanations (`models.md`, `pen_holder.md`, `camera_holder.md`, `grid_reconciliation.md`, `refit_test.md`, `PAINDLIKT.md`).
 - [x] Record 4-point grid calibration (`0.58 mm` residuals, glass `Z = -151.1 mm`) and 10/10 pick-and-place transfers (`I3` ↔ `J3`) (`cccb2eb`).
+- [x] Recover historical C920 bgcode into `3d-printing/lab2/models/` without changing bytes.
 - [ ] Add **photos** of printed parts and the pen/camera holder mounted on the MG400 robot.
 - [ ] **L1 (physical):** Print **0.2 mm cube** and measure clearance; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder Z-travel.
 - [ ] **L2 (physical/CAD):**
@@ -20,17 +23,20 @@
   - [ ] Run remaining physical tests: 20-glass `refit_test.csv` (5 rounds × 4 glasses), independent far-cell XY error + grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
 
 ### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / Optional Measurements
-- [ ] Redraw L1 `First diagram.drawio` to show USB serial instead of WiFi.
+- [x] Redraw L1 `First diagram.drawio` to show USB serial; add letter/channel/page and measurement-limit docs.
 - [ ] Re-flash AtomS3R with the updated `Nutilahendused/lab2/firmware/src/main.cpp` (HTTP Basic Auth + real `drawPng`/`drawJpg` return check + no hardcoded AP password).
-- [ ] Wire Lab 1 letter drawer (`MG400 python apps/atom_letter.py`) into `Nutilahendused/lab2/src/atom_bridge.py` and populate `data/sequences.json` for `preset` jobs.
+- [x] Document saved Full / Full sequence in station v1.9.4; explicitly refuse unvalidated remote motion and dry-run instead of false done.
+- [x] Add source-level TTL, result, password and busy checks and offline server tests (not run).
+- [ ] Validate L1 drawer and preset completion reporting locally with an operator before enabling remote motion; run server tests, compile/flash firmware and deploy reviewed server changes.
 - [ ] Measure L2 latency (30 messages at `1 s` and `5 s` polling, without and with cameras), camera delay/FPS/bandwidth, and run mid-job disconnect (3×) + Atom-unplugged tests.
 
 ### 3. Data Acquisition (`Data-Aq` L1 & L2)
 - [x] Archival/doc fixes completed in `cfcf6f3` + updated 100 Hz firmware gain constant (`1.37` → `~1.341`, accounting for ~8.5 kΩ pot wiper) in `Data-Aq/lab2/src/atom_pressure_100hz/src/main.cpp`.
+- [x] Execute archive notebook analyses and save outputs (1257 historical rows; no fabricated comparison spectra).
 - [ ] If re-running on hardware: capture real 100 Hz log (`30 + 30` pulses raw vs op-amp), SNR before/after, and partial-grip detection time.
 
 ### 4. Final L1/L2 Step
-- [x] Move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to latest `main` including `cce0d85` & `cccb2eb`.
+- [ ] Move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to the final reviewed `main` commit; previous tags were at `9b08552` before later corrections.
 - [ ] Notify Kaspar about the updated tags.
 
 ---

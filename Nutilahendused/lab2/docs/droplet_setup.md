@@ -23,7 +23,7 @@
 | Tavapärane SSH-kasutaja | `toomas` |
 | SSH-port | TCP 22 |
 
-Õppejõu antud serveri sõrmejälg vastas esimesel ühendusel näidatule. IP-aadresside erinevus kontrolliti DigitalOceani metaandmete abil: Reserved IP oli aktiivne ning selle aadress oli `143.198.250.135`. Domeeninime DNS-vastavust ei ole selles tööetapis veel eraldi kontrollitud.
+Õppejõu antud serveri sõrmejälg vastas esimesel ühendusel näidatule. IP-aadresside erinevus kontrolliti DigitalOceani metaandmete abil: Reserved IP oli aktiivne ning selle aadress oli `143.198.250.135`. 14.11 tööetapis DNS-i eraldi ei kontrollitud; 05.12 seis on punktis 7.
 
 ## 2. Esimene SSH-ühendus
 
@@ -122,7 +122,7 @@ Kontrolli tulemus:
 - UFW `active` ja käivitub automaatselt koos süsteemiga.
 - Vaikimisi keelatakse sissetulevad ühendused ja lubatakse väljaminevad ühendused.
 - Lubatud sissetulev port: **22/tcp**, nii IPv4 kui IPv6 jaoks.
-- SSH-port 22 on vajalik serveri haldamiseks; muid avalikke teenuseporte praegu avatud ei ole.
+- 14.11 oli avatud ainult SSH-port 22. 04.12 lisandusid HTTP/HTTPS pordid 80 ja 443 (vt punkt 7; L3 VPN on eraldi).
 - Teisest PowerShelli aknast tehtud uus SSH-ühendus `toomas` kasutajana õnnestus.
 
 ## 5. SSH turvaseadistus

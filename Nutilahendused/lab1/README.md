@@ -262,7 +262,7 @@ Repos on kaustas `smart-solutions/lab1/`:
   * Arenduspäevik: [`../development-log.md`](../development-log.md)
 * **Numbrid, mille see labor andis, ühikutega:**
   * Paberipiirid ja alguspunkt: `X=261.51 mm, Y=-153.01 mm, Z=-188.00 mm (kontakt -198 mm), R=-162.37°`, ala `260 mm (+Y) × 123 mm (+X)`, samm `20 mm` tähe kohta.
-  * Atomi ja jaama kanal: USB CDC serial `COM4` kiirusel `115200 baud` (`First diagram.drawio` kujutab esialgset WiFi-plaani, kuid tegelik L1 lahendus kasutas USB serialit — diagramm vajab uuendamist).
+  * Atomi ja jaama kanal: USB CDC serial `COM4` kiirusel `115200 baud` (`First diagram.drawio` on 05.12 parandatud tegelikule USB serial ühendusele; varasem PNG kujutab esialgset WiFi-plaani).
   * **Mõõtmata / puuduvad (3-realised selgitused):**
     * *Captive portal:* **Miks tegemata:** L1 ajal jäi Atom USB seriali peale ja WiFi-seadete leht ehitati valmis alles Laboris 2 (`lab2/firmware/`). **Mida näitaks:** kas Atomit saab telefonist ilma kaablita seadistada. **Mida selle asemel teame:** sama ühtne Atomi seadete leht koos AP-ga (`AtomS3R-Setup`) on realiseeritud Laboris 2.
     * *`latency.csv` (30 vajutust):* **Miks mõõtmata:** L1 tähekatsetel ei salvestatud ajatempleid CSV-sse. **Mida näitaks:** L1 baaslatentsust nupuvajutusest roboti liikumiseni (võrdluspunkt L2 Postkontori jaoks). **Mida selle asemel teame:** arvutuslikult on USB serial `115200 baud` + kohalik TCP käsk MG400-le suurusjärgus `~20–80 ms` (hinnang, mitte mõõtmine).

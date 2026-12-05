@@ -20,7 +20,7 @@ Skript proovib vea, katkestuse või lõpu korral pumba välja lülitada (finally
 | --- | --- | --- | --- |
 | Tehase tark kast: ON/OFF rõhud, tööaeg, seisuaeg, käivitused/min | Puudub eraldi 5 min märgistatud logi | Võrdlussiht enda kastile | Vanad rõhulogid ei sisalda pumba olekut, viis numbrit ei ole tuletatavad |
 | Riba, napp klaasil/õhus ja suletud voolik: rõhud, seisuaeg, käivitused/min | Katseolukord ja DO ajalugu pole säilinud | Lekke ja lühitsükli risk, ohutu riba | Koodis −20/−18 kPa arvutuslik piir, mitte mõõdetud; vanad vaakuminäidud olemas |
-| 10 klaasihaaret, töötsükkel | [pick_test.csv](../../../Nutilahendused/lab1/docs/pick_test.csv) tulemuse veerud täitmata | Korratavus, töötsükkel | Neli roboti asendit [positions.json](../../../Nutilahendused/lab1/data/positions.json), edukust ei kinnita |
+| 10 klaasihaaret, töötsükkel | 05.12 meeskond kinnitas [10/10 üleviimist](../../../Nutilahendused/lab1/docs/pick_test.csv); pumba DO ajalugu ja töötsükkel puuduvad | Korratavus, töötsükkel | I3/J3, Z −151,1 mm; 10/10 selles katses. Ei tõenda ON/OFF aega ega käivitusi minutis |
 | USB eemaldamine / 500 ms | Ajatempliga katse puudub | Tõrke korral seiskumine | finally on tarkvaras, 500 ms watchdog puudub |
 | Puhumine automaatselt rõhupiirini | Imemisskript ei rakenda seda, märgistatud katse puudub | Mõlema suuna juhtimine | DO1 ja DO2 tuvastatud; puhumise mõõdetud rõhud README-s |
 

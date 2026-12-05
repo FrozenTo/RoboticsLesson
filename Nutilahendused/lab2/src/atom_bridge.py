@@ -2,8 +2,8 @@
 
 Listens for `JOB=<id>,<job>,<arg>` lines from AtomS3R over USB Serial,
 checks that the MG400 local server (`http://127.0.0.1:8765`) is online & enabled,
-executes the allowed job, and replies `JOB_RESULT=<id>,done` or
-`JOB_RESULT=<id>,refused,<reason>`.
+reports readiness and returns `JOB_RESULT=<id>,refused,<reason>` for
+unvalidated remote movement or dry-run. No live motion integration yet.
 """
 
 import argparse
