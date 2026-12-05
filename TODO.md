@@ -15,7 +15,8 @@
 - [x] Reconcile glass size (`29.7 mm` measured glass vs `~30.4 mm` printed / `30.6 mm` CAD slot fits; `24 mm` was an outdated assumption), catalogue all L1/L2 CAD models, and add 3-line explanations (`models.md`, `pen_holder.md`, `camera_holder.md`, `grid_reconciliation.md`, `refit_test.md`, `PAINDLIKT.md`).
 - [x] Record 4-point grid calibration (`0.58 mm` residuals, glass `Z = -151.1 mm`) and 10/10 pick-and-place transfers (`I3` ↔ `J3`) (`cccb2eb`).
 - [x] Recover historical C920 bgcode into `3d-printing/lab2/models/` without changing bytes.
-- [ ] Add **photos** of printed parts, the pen/camera holder mounted on the MG400 robot, and Toomas's 05.12 4-point calibration screenshot (`3d-printing/lab2/docs/images/`), plus back up `NK-009`'s calibrated `config.json` (without passwords).
+- [x] Archive the supplied 05.12 calibration screenshot and transcribed measurement JSON ([grid reconciliation](3d-printing/lab2/docs/grid_reconciliation.md)); screenshot re-encoded as WebP, same dimensions, no content edits.
+- [ ] Add **photos** of printed parts and the pen/camera holder mounted on the MG400 robot; back up `NK-009`'s calibrated `config.json` (without passwords).
 - [ ] **L1 (physical):** Print **0.2 mm cube** and measure clearance; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder Z-travel.
 - [ ] **L2 (physical/CAD):**
   - [ ] Verify/increase camera tube `socketClearance` (currently `0.2 mm` diameter = `0.1 mm/side`).

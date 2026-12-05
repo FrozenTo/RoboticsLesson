@@ -56,3 +56,7 @@ Veel mõõtmata: sõltumatu kauge ruudu XY viga, ruudustiku pealispinna Z refere
 ## Masinloetav mõõtearhiiv ja järgmine kontroll
 
 [grid_calibration_2026-12-05.json](grid_calibration_2026-12-05.json) säilitab ekraanipildilt loetud neli punkti, kuvatud jäägid/sammu ja sama afiinse sobituse täpsemad arvutused. See **ei ole** NK-009 töötava `config.json` varukoopia. [grid_verification_template.csv](grid_verification_template.csv) on tühi sõltumatu kontrolli tabel, [moved_holder_template.csv](moved_holder_template.csv) 42 mm nihutamiskatse jaoks. Kaugema ruudu mõõteviga tuleb arvutada uuest sõltumatust mõõtmisest, mitte sobitusjäägist. Tööriista/pinna Z tuleb kontrollida eraldi klaasi töö-Z-st.
+
+Operaatori 05.12.2026 saadetud tegelik kalibreerimisvaate ekraanipilt (uuesti WebP-vormingusse kodeeritud faili suuruse vähendamiseks; samad 827 × 265 pikslit, sisu ei muudetud):
+
+![MG400 Studio nelja punkti kalibreerimisvaade](images/grid_calibration_2026-12-05.webp)
