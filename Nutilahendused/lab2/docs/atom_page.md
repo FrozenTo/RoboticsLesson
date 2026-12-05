@@ -1,6 +1,6 @@
 # AtomS3R Settings & Test Page (`docs/atom_page.md`)
 
-Single unified web page served by AtomS3R on port `80` (reachable at its lab WiFi IP, or via setup AP `AtomS3R-Setup` at `http://192.168.4.1`). All settings are stored in ESP32 NVS (`Preferences`) — no secrets are stored in git.
+Single unified web page served by AtomS3R on port `80` (reachable at its lab WiFi IP, or via setup AP `AtomS3R-Setup` at `http://192.168.4.1`). Protected with HTTP Basic Auth (username `atom`, password stored in NVS — initial per-device password derived from eFuse MAC, never hardcoded in git). All settings are stored in ESP32 NVS (`Preferences`) — no secrets are stored in git.
 
 ## 1. Pressure Sensor (Data-Aq Lab 2)
 - **Settings:** Mode (`raw` vs `opamp`), `Vs` (default `5.06 V`), `Rf` (`37.0 kΩ`), `Rg` (`100.0 kΩ`), `Vref` (`0.467 V`), ambient zero baseline.

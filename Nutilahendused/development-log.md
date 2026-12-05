@@ -98,3 +98,37 @@
 - Senised Falstadi märkmed ja mõlema kuvatõmmise lingid säilitati README lõpus.
 - Sama töösessiooni käigus lisati Andmehõive tööjuhend faili `../Data-Aq/lab2/README.md`.
 - Tööjuhendite ülesandeid selles töös ei täidetud; uusi riistvaramõõtmisi ei tehtud.
+
+
+## 04.12.2026 — kohal: Daniel (ja Toomas kaugelt)
+
+### Tegime
+- Paigaldasime `Narva-VPN3` (`143.198.250.135` / `narva3.roboarena.org`) dropletile Labor 2 Postkontori serveri (`Nutilahendused/lab2/server/server.py`, Gunicorn `127.0.0.1:8765`, SQLite, HTTP Basic Auth, `X-Atom-Key`, tööde lubamisnimekiri, 120 s aegumine, 30 s Atomi vaikuse tuvastus).
+- Avasime UFW-s pordid `80/tcp` ja `443/tcp` (lisaks `22/tcp`), seadistasime `nginx` pöördproksi ja võtsime `certbot 2.9.0` abil Let's Encrypt ECDSA HTTPS sertifikaadi (`https://narva3.roboarena.org`, kehtib kuni `2027-03-04`).
+- Varundasime AtomS3R eelmise 8 MB flashi (`esptool v5.7.0`, `atoms3r_backup.bin`), kompileerisime ja laadisime peale Labor 2 püsivara (`Nutilahendused/lab2/firmware/`, ISRG Root X1 TLS kontroll, ühtne seadete/testi leht, rõhuanduri ADC/mV/kPa test, `GET_CHAR`/`CHAR=`/`PRINT=` ühilduvus).
+- Ühendasime AtomS3R `NK-009` 2,4 GHz mobiilse hotspoti (`192.168.137.72`) ja USB pordi `COM5` külge; testisime telefonist mobiilse andmesidega (WiFi väljas) `https://narva3.roboarena.org` lehte, pildi saatmist ja `atom_bridge.py --dry-run` käivitust.
+
+### Juhtus (numbrid)
+- `narva3.roboarena.org` A-kirje viitas `174.138.3.104` (sama masina `eth0` avalik IP, Reserved IP `143.198.250.135`).
+- Esimese pilditesti (töö `#3`, `1921×2048` progressiivne JPEG, `223 KB`) ajal vastas Atom `"done"`, kuid ekraanil pilti ei ilmunud — põhjus: `M5GFX` `tjpgd` dekooder ei toeta progressiivset JPEG-i ega nii suurt faili. Lisasime serverisse `Pillow` teisenduse `128×128` baseline JPEG-iks (~5 KB); töö `#4` ja `#7` kuvasid pildi AtomS3R ekraanil korrektselt.
+- AtomS3R tegi üle 285 eduka HTTPS postilkäigu (`poll_count: 285`, 5 s intervall, `online: true`).
+- Kuivtest (`--dry-run`) töötas töödega `#5` (`letter K`) ja `#6` (`letter P`), kuid päris MG400 tähejoonistamist silla kaudu veel ei käivitatud.
+
+### Otsustasime, ja miks
+- Hoidsime kaamerad ja `mg400_grid_website_v19` ainult labori arvutis `NK-009` (mitte dropletis), vastavalt Labor 2 ohutusreeglile.
+- Hoidsime paroolid ja `X-Atom-Key` ainult dropleti `.env` failis (`chmod 600`) ja Atomi NVS-is, mitte GitHubis.
+
+### Lahti järgmiseks korraks
+- Ühendada L1 tähejoonistaja `atom_bridge.py` külge, täita `data/sequences.json`, mõõta latentsused (1 s ja 5 s) ja kaamerate viide/FPS/ribalaius, teha katkestustestid.
+
+## 05.12.2026 — kohal: Daniel (õppejõu tagasiside parandused)
+
+### Tegime
+- Parandasime õppejõu tagasiside (`teacher notes/Kiired parandused, Labor 1 ja 2.pdf`) põhjal `Nutilahendused` L1 ja L2 puudused:
+  - `atom_bridge.py` ei vasta enam `letter` tööle võltsilt `"done"` ilma robotit liigutamata (tagastab live-režiimis ausalt `"refused"`).
+  - AtomS3R püsivaras kontrollitakse `drawPng`/`drawJpg` tegelikku tagastusväärtust, lisati Atomi lehele HTTP Basic Auth parool ja eemaldati koodist kõvakodeeritud AP parool `atoms3r123` (asendati eFuse MAC-põhise seadmepõhise vaikeparooliga).
+  - Uuendati `droplet_setup.md` (Nginx, HTTPS, avatud pordid `22/80/443`, ühtne DNS `narva3.roboarena.org`), parandati L1 arvuti IP lahknevus (`192.168.1.1` → `192.168.1.50`), lisati `bom.md` (L1 ja L2), L2 `safety_agreement.md`, `postkontor_chain.drawio`, ning täideti L1/L2 README-de „KAARDISTA ISE” ja mõõtmata numbrite 3-realised selgitused.
+  - Eemaldati vana ühildumatu haru `smart-lab2-postoffice`.
+
+### Märkus Labor 1 kohta
+- Labor 1 captive portal, `latency.csv` ja `pick_test.csv` tulemused jäid Labor 1 ajal mõõtmata/tegemata; nende 3-realised selgitused lisati `Nutilahendused/lab1/README.md` faili ning `First diagram.drawio` lahknevus (WiFi vs USB serial) dokumenteeriti ausalt.

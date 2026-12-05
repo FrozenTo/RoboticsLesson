@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T09:20:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="lab2-postkontor" name="Lab 2 Postkontor Chain">
+    <mxGraphModel dx="1150" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="phone" value="User Phone (Mobile Data, WiFi OFF)&#xa;HTTPS Basic Auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="droplet" value="Narva-VPN3 Droplet&#xa;https://narva3.roboarena.org&#xa;Nginx 443 -&gt; Gunicorn 127.0.0.1:8765&#xa;Postkontor (SQLite, Allowlist, 120s TTL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="120" width="280" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="atom" value="M5Stack AtomS3R&#xa;Hotspot IP: 192.168.137.72&#xa;Polls HTTPS /api/atom/poll (X-Atom-Key)&#xa;Displays image jobs + local settings page" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="120" width="280" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="nk009" value="Lab Station NK-009&#xa;LAN: 192.168.1.10 | USB: COM5&#xa;atom_bridge.py + mg400_grid_website_v19&#xa;(Cameras stay in lab network only)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="290" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="mg400" value="Dobot MG400&#xa;192.168.1.6&#xa;(29999 / 30003 / 30004)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="450" y="440" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cams" value="2 Cameras (Lab LAN only)&#xa;1. Overhead USB Webcam&#xa;2. ESP32 Tool Camera" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="740" y="440" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="POST /api/jobs (HTTPS)" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#0066CC;" edge="1" parent="1" source="phone" target="droplet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Atom polls outbound (HTTPS + X-Atom-Key)" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#2D7600;" edge="1" parent="1" source="atom" target="droplet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="USB Serial COM5 (JOB= / JOB_RESULT=)" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="atom" target="nk009">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Ethernet 192.168.1.x" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="nk009" target="mg400">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="USB / Lab WiFi" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="nk009" target="cams">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -16,7 +16,7 @@ Roboti aadress: `192.168.1.6`
 
 Arvuti Ethernet-adapter:
 
-IP: `192.168.1.1`
+IP: `192.168.1.50` (ühtlustatud `CHECKLIST.md` ja töölehe juhisega; varasem `192.168.1.1` oli trükiviga)
 
 Mask: `255.255.255.0`
 
@@ -253,9 +253,21 @@ Repos on kaustas `smart-solutions/lab1/`:
 * Nutikad Lahendused L2 saab siit: Atomi leht, kuhu tööriistaplaadi seaded ja testid juurde tulevad; jaam, mille külge tööriistaplaat käib.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`smart-solutions-lab1`)
-* Numbrid, mille see labor andis, ühikutega:
-* Mida me teeksime teisiti:
-* Mida järgmine labor peaks enne alustamist teadma:
+* **Git repo ja tag:** https://github.com/FrozenTo/RoboticsLesson (`smart-solutions-lab1`)
+* **Kus päris failid asuvad:**
+  * AtomS3R püsivara (`GET_CHAR` / `CHAR=` / `PRINT=` + rõhuandur GPIO5): [`sketch_sep12a/`](sketch_sep12a/)
+  * Tähtede SVG-joonistaja ja serial-kuulaja: [`../../MG400 python apps/atom_letter.py`](../../MG400%20python%20apps/atom_letter.py)
+  * Positsioonid ja pick-testi mall: [`data/positions.json`](data/positions.json), [`docs/pick_test.csv`](docs/pick_test.csv)
+  * Komponentide nimekiri: [`docs/bom.md`](docs/bom.md)
+  * Arenduspäevik: [`../development-log.md`](../development-log.md)
+* **Numbrid, mille see labor andis, ühikutega:**
+  * Paberipiirid ja alguspunkt: `X=261.51 mm, Y=-153.01 mm, Z=-188.00 mm (kontakt -198 mm), R=-162.37°`, ala `260 mm (+Y) × 123 mm (+X)`, samm `20 mm` tähe kohta.
+  * Atomi ja jaama kanal: USB CDC serial `COM4` kiirusel `115200 baud` (`First diagram.drawio` kujutab esialgset WiFi-plaani, kuid tegelik L1 lahendus kasutas USB serialit — diagramm vajab uuendamist).
+  * **Mõõtmata / puuduvad (3-realised selgitused):**
+    * *Captive portal:* **Miks tegemata:** L1 ajal jäi Atom USB seriali peale ja WiFi-seadete leht ehitati valmis alles Laboris 2 (`lab2/firmware/`). **Mida näitaks:** kas Atomit saab telefonist ilma kaablita seadistada. **Mida selle asemel teame:** sama ühtne Atomi seadete leht koos AP-ga (`AtomS3R-Setup`) on realiseeritud Laboris 2.
+    * *`latency.csv` (30 vajutust):* **Miks mõõtmata:** L1 tähekatsetel ei salvestatud ajatempleid CSV-sse. **Mida näitaks:** L1 baaslatentsust nupuvajutusest roboti liikumiseni (võrdluspunkt L2 Postkontori jaoks). **Mida selle asemel teame:** arvutuslikult on USB serial `115200 baud` + kohalik TCP käsk MG400-le suurusjärgus `~20–80 ms` (hinnang, mitte mõõtmine).
+    * *`pick_test.csv` (`picked_up` / `placed_correctly` tühjad):* **Miks mõõtmata:** L1-s jäi haardetestide tabeli täitmine pooleli. **Mida näitaks:** iminapa haarde töökindlust protsentides. **Mida selle asemel teame:** pumba vaakumi ja rõhu mõõtmised dokumenteeriti `sketch_sep12a/logs/` ja `Data-Aq/lab1/` all.
+* **Mida me teeksime teisiti:** Salvestaksime latentsuse ja pick-testi CSV-d kohe katse ajal ning hoiaksime diagrammid ja IP-aadressid (`.50`) sünkroonis koodiga.
+* **Mida järgmine labor peaks enne alustamist teadma:** MG400 IP on `192.168.1.6`, jaam `192.168.1.50`, Atom räägib USB serialis `115200 baud` (`GET_CHAR`, `CHAR=`, `PRINT=`).
 
 ### Tagasiside

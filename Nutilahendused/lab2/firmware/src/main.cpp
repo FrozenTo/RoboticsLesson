@@ -69,10 +69,11 @@ char currentDigit = '0';
 bool numericMode = false;
 bool longPressHandled = false;
 
-// Settings stored in NVS (Preferences)
+// Settings stored in NVS (Preferences) — no passwords hardcoded in repo
 String wifiSsid = "";
 String wifiPass = "";
-String apPass = "atoms3r123";
+String apPass = "";
+String webPass = "";
 String serverUrl = "https://narva3.roboarena.org";
 String atomApiKey = "";
 String deviceName = "team-atom";
@@ -150,6 +151,13 @@ void calibrateBaseline() {
   }
 }
 
+String deviceDefaultPassword() {
+  uint64_t mac = ESP.getEfuseMac();
+  char buf[20];
+  snprintf(buf, sizeof(buf), "atom-%06llx", (unsigned long long)(mac & 0xFFFFFFULL));
+  return String(buf);
+}
+
 void loadSettings() {
   Preferences p1;
   if (p1.begin("atom-screen", true)) {
@@ -162,11 +170,13 @@ void loadSettings() {
   }
   currentCharacter = numericMode ? currentDigit : currentLetter;
 
+  const String defPass = deviceDefaultPassword();
   Preferences p2;
   if (p2.begin("atom-lab2", true)) {
     wifiSsid = p2.getString("ssid", "");
     wifiPass = p2.getString("wpass", "");
-    apPass = p2.getString("appass", "atoms3r123");
+    apPass = p2.getString("appass", defPass);
+    webPass = p2.getString("webpass", defPass);
     serverUrl = p2.getString("url", "https://narva3.roboarena.org");
     atomApiKey = p2.getString("apikey", "");
     deviceName = p2.getString("dev", "team-atom");
@@ -178,7 +188,12 @@ void loadSettings() {
     opampVref = p2.getFloat("vref", 0.467f);
     ambientBaselineKpa = p2.getFloat("ambient", 101.3f);
     p2.end();
+  } else {
+    apPass = defPass;
+    webPass = defPass;
   }
+  if (apPass.length() < 8) apPass = defPass;
+  if (webPass.length() < 4) webPass = defPass;
   if (pollIntervalSec < 1) pollIntervalSec = 1;
   if (pollIntervalSec > 60) pollIntervalSec = 60;
 }
@@ -189,6 +204,7 @@ void saveSettings() {
     p2.putString("ssid", wifiSsid);
     p2.putString("wpass", wifiPass);
     p2.putString("appass", apPass);
+    p2.putString("webpass", webPass);
     p2.putString("url", serverUrl);
     p2.putString("apikey", atomApiKey);
     p2.putString("dev", deviceName);
@@ -255,7 +271,7 @@ void drawStatusScreen(const String &banner = "") {
 
 void connectWifi() {
   WiFi.mode(WIFI_AP_STA);
-  if (apPass.length() < 8) apPass = "atoms3r123";
+  if (apPass.length() < 8) apPass = deviceDefaultPassword();
   WiFi.softAP("AtomS3R-Setup", apPass.c_str());
 
   if (wifiSsid.length() > 0) {
@@ -333,15 +349,15 @@ bool handleImageJob(const String &filename) {
   int len = http.getSize();
   if (len <= 0 || static_cast<uint32_t>(len) > kMaxImageDownloadBytes) {
     http.end();
-    drawStatusScreen("IMG OK");
-    return true;
+    drawStatusScreen("IMG ERR");
+    return false;
   }
   uint8_t *buf = static_cast<uint8_t *>(ps_malloc(len));
   if (!buf) buf = static_cast<uint8_t *>(malloc(len));
   if (!buf) {
     http.end();
     drawStatusScreen("IMG OOM");
-    return true;
+    return false;
   }
   WiFiClient *stream = http.getStreamPtr();
   int got = 0;
@@ -357,16 +373,25 @@ bool handleImageJob(const String &filename) {
   }
   http.end();
 
+  if (got < len) {
+    free(buf);
+    drawStatusScreen("IMG INC");
+    return false;
+  }
+
   M5.Display.fillScreen(TFT_BLACK);
+  bool drawn = false;
   if (filename.endsWith(".png")) {
-    M5.Display.drawPng(buf, got, 0, 0, M5.Display.width(), M5.Display.height());
+    drawn = M5.Display.drawPng(buf, got, 0, 0, M5.Display.width(), M5.Display.height());
   } else if (filename.endsWith(".jpg")) {
-    M5.Display.drawJpg(buf, got, 0, 0, M5.Display.width(), M5.Display.height());
-  } else {
-    drawStatusScreen("IMG");
+    drawn = M5.Display.drawJpg(buf, got, 0, 0, M5.Display.width(), M5.Display.height());
+  }
+  free(buf);
+  if (!drawn) {
+    drawStatusScreen("DEC ERR");
+    return false;
   }
   showingImage = true;
-  free(buf);
   return true;
 }
 
@@ -596,10 +621,22 @@ loadCfg(); testSensor();
 </html>
 )HTML";
 
+bool requireWebAuth() {
+  if (!webServer.authenticate("atom", webPass.c_str())) {
+    webServer.requestAuthentication(BASIC_AUTH, "AtomS3R Settings");
+    return false;
+  }
+  return true;
+}
+
 void setupWebRoutes() {
-  webServer.on("/", HTTP_GET, []() { webServer.send_P(200, "text/html", kAtomPageHtml); });
+  webServer.on("/", HTTP_GET, []() {
+    if (!requireWebAuth()) return;
+    webServer.send_P(200, "text/html", kAtomPageHtml);
+  });
 
   webServer.on("/api/config", HTTP_GET, []() {
+    if (!requireWebAuth()) return;
     JsonDocument doc;
     doc["ip"] = (WiFi.status() == WL_CONNECTED) ? WiFi.localIP().toString()
                                                 : WiFi.softAPIP().toString();
@@ -623,6 +660,7 @@ void setupWebRoutes() {
   });
 
   webServer.on("/api/config", HTTP_POST, []() {
+    if (!requireWebAuth()) return;
     JsonDocument doc;
     if (deserializeJson(doc, webServer.arg("plain"))) {
       webServer.send(400, "application/json", "{\"ok\":false}");
@@ -661,6 +699,7 @@ void setupWebRoutes() {
   });
 
   webServer.on("/api/sensor/test", HTTP_GET, []() {
+    if (!requireWebAuth()) return;
     const SensorReading r = readSensorNow();
     JsonDocument doc;
     doc["raw_adc"] = r.rawAdc;
@@ -674,11 +713,13 @@ void setupWebRoutes() {
   });
 
   webServer.on("/api/sensor/calibrate", HTTP_POST, []() {
+    if (!requireWebAuth()) return;
     calibrateBaseline();
     webServer.send(200, "application/json", "{\"ok\":true}");
   });
 
   webServer.on("/api/post/test", HTTP_POST, []() {
+    if (!requireWebAuth()) return;
     String res = performOnePoll(true);
     webServer.send(200, "application/json", res);
   });

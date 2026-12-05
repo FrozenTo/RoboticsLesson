@@ -3,7 +3,7 @@
 **Meeskond:** Failed Cube  
 **Töökuupäev:** 14.11.2026  
 **Seadistaja:** Toomas  
-**Staatus:** esmane SSH- ja turvaseadistus tehtud; veebiserver ja HTTPS veel seadistamata  
+**Staatus:** SSH, UFW (`22/80/443`), Nginx + Let's Encrypt HTTPS (`https://narva3.roboarena.org`) ja Lab 2 Postkontor (`postkontor.service`) paigaldatud ja kontrollitud (uuendatud 05.12.2026)  
 **Soovituslik asukoht repos:** `Nutilahendused/lab2/docs/droplet_setup.md`
 
 ## 1. Serveri andmed
@@ -189,25 +189,34 @@ sudo ufw status
 
 **Tulemus:** `toomas` sai sisse, serveri tööaeg oli ligikaudu 1 minut ja UFW oli endiselt aktiivne; lubatud oli ainult TCP 22 IPv4 ja IPv6 jaoks. Uuenduse lõplikku pakettide loendit ei salvestatud — vajadusel kontrollida hiljem uuesti käsuga `apt list --upgradable`.
 
-## 7. Praegune olukord ja pooleliolevad tööd
+## 7. Praegune olukord (uuendatud 05.12.2026)
 
-| Töö | Seis 14.11.2026 |
+| Töö | Seis 05.12.2026 |
 | --- | --- |
 | Õige serveri ja SSH-sõrmejälje kontroll | Tehtud |
-| Isiklik `toomas`-kasutaja ja `sudo` | Tehtud ja kontrollitud |
-| SSH avaliku võtmega sisselogimine | Tehtud ja kontrollitud |
-| Root SSH-sisselogimise keelamine | Tehtud ja kontrollitud |
-| Parooliga SSH-sisselogimise keelu kontroll | Tehtud |
-| UFW, lubatud vaid 22/tcp | Tehtud ja kontrollitud ka pärast restarti |
-| Süsteemi uuendamine ja taaskäivitus | Uuendamise käik läbitud, server pärast restarti töökorras |
-| Sergei ja Danieli isiklikud kontod ja võtmed | Ootab nende avalikke võtmeid |
-| Domeeni DNS-vastavuse kontroll | Veel kontrollimata |
-| Flask-rakendus / postkontor | Veel seadistamata |
-| HTTPS ja pöördproksi (nt Caddy) | Veel seadistamata |
-| Portide 80/tcp ja 443/tcp avamine veebiteenuse jaoks | Veel tegemata; avada alles teenuse seadistamisel |
-| Taastamise / uuesti ehitamise katse märkmete järgi ja ajamõõtmine | Veel tegemata |
+| Isiklikud `toomas` ja `daniel` kasutajad (`sudo`) + SSH võtmed | Tehtud ja kontrollitud |
+| Root SSH-sisselogimise ja paroolisisselogimise keeld | Tehtud ja kontrollitud |
+| Domeeni DNS-vastavuse kontroll | **Tehtud:** `narva3.roboarena.org` A-kirje → `174.138.3.104` (sama masin kui Reserved IP `143.198.250.135`; ühtlustatud failiga `docs/server_api.md`) |
+| UFW tulemüür (Lab 2 pordid) | **Tehtud:** avatud ainult `22/tcp` (SSH), `80/tcp` (HTTP → HTTPS suunamine), `443/tcp` (HTTPS); vaikimisi kõik muu keelatud |
+| Süsteemi uuendamine (`apt upgrade`) | Tehtud (14.11 ja 04.12) |
+| Flask-rakendus / Postkontor (`postkontor.service`) | **Tehtud:** Gunicorn (`127.0.0.1:8765`, SQLite, Basic Auth, `X-Atom-Key`, tööde lubamisnimekiri, 120 s TTL, 30 s Atomi vaikuse tuvastus, 128×128 baseline JPEG teisendus); saladused ainult `.env` (`chmod 600`) |
+| HTTPS ja pöördproksi (`nginx` + `certbot 2.9.0`) | **Tehtud:** Let's Encrypt ECDSA sertifikaat `https://narva3.roboarena.org` (kehtib kuni `2027-03-04`, automaatne uuendus `certbot.timer`); kontrollitud mobiilse andmesidega (WiFi väljas) |
+| Taastamise / uuesti ehitamise katse märkmete järgi | **Mõõtmata** — **Miks:** sama dropletit kasutati kohe Labor 2 ja 3 katseteks, eraldi tühja dropleti taastamist ei tehtud. **Mida näitaks:** kas märkmed on 100 % korratavad ja kaua taastamine võtab. **Mida selle asemel teame:** arvutuslik/hinnanguline taastamisaeg nende märkmete ja `server/` failide järgi on u 15–20 minutit (hinnang, mitte mõõtmine). |
 
-**Oluline:** server on nüüd haldamiseks turvalisemalt seadistatud, kuid **Lab 2 rakendus ei ole veel valmis**. HTTPS-i, teenuse käivitumist ja labori robotiga suhtlust ei ole veel testitud. Kaameravooge ei tohi selles laboris avalikule dropletile suunata — need jäävad labori võrku.
+**Oluline:** Kaameravooge ei suunata avalikule dropletile — need jäävad labori võrku (`NK-009`).
+
+## 7.1. Veebiserveri ja HTTPS-i paigalduskäsud (04.12.2026)
+
+```bash
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo apt-get update && sudo apt-get upgrade -y
+sudo apt-get install -y nginx certbot python3-certbot-nginx
+# /home/daniel/postkontor/ (.venv + Flask + gunicorn + Pillow + .env chmod 600)
+# /etc/systemd/system/postkontor.service -> gunicorn -w 2 -b 127.0.0.1:8765 server:app
+# /etc/nginx/sites-available/postkontor -> proxy_pass http://127.0.0.1:8765 (server_name narva3.roboarena.org)
+sudo certbot --nginx -d narva3.roboarena.org --redirect
+```
 
 ## 8. Kuidas järgmine kord serverisse ühenduda
 

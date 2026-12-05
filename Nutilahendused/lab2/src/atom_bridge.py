@@ -63,10 +63,9 @@ def run_job(station_url: str, job: str, arg: str, dry_run: bool) -> tuple[str, s
             return "refused", str(exc)[:120]
 
     if job == "letter":
-        # Hook into your Lab 1 letter-drawing routine here (e.g. atom_letter.py)
-        print(f"[LETTER] Drawing letter '{arg}' (connect Lab 1 drawer here)")
-        time.sleep(1.5)
-        return "done", f"letter {arg} drawn"
+        # Lab 1 letter-drawing script (MG400 python apps/atom_letter.py) is not
+        # wired into this bridge yet — refuse honestly instead of faking "done".
+        return "refused", "letter drawer not integrated in bridge yet (no robot motion)"
 
     return "refused", f"unknown job {job}"
 
