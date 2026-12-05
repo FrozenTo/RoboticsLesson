@@ -132,20 +132,20 @@ Seejärel:
 
 Robot peab tõstma detaili allikast valmis pessa 10 korda järjest.
 
-- [ ] Test 1
-- [ ] Test 2
-- [ ] Test 3
-- [ ] Test 4
-- [ ] Test 5
-- [ ] Test 6
-- [ ] Test 7
-- [ ] Test 8
-- [ ] Test 9
-- [ ] Test 10
-- [ ] Salvesta tulemused faili `docs/pick_test.csv`
-- [ ] Märgi iga testi juurde, kas detail tõsteti
-- [ ] Märgi iga testi juurde, kas detail asetati õigesti
-- [ ] Lisa vajadusel märkus
+- [x] Test 1
+- [x] Test 2
+- [x] Test 3
+- [x] Test 4
+- [x] Test 5
+- [x] Test 6
+- [x] Test 7
+- [x] Test 8
+- [x] Test 9
+- [x] Test 10
+- [x] Salvesta tulemused faili `docs/pick_test.csv`
+- [x] Märgi iga testi juurde, kas detail tõsteti
+- [x] Märgi iga testi juurde, kas detail asetati õigesti
+- [x] Lisa vajadusel märkus
 
 ---
 
@@ -435,7 +435,7 @@ Kontrolli, et repos on olemas:
 - [ ] `docs/atom_page.md`
 - [ ] `docs/letter_channel.md`
 - [ ] `docs/letters.md`
-- [ ] `docs/pick_test.csv`
+- [x] `docs/pick_test.csv`
 - [ ] `docs/latency.csv`
 - [ ] draw.io skeem
 - [ ] skeemi pilt
@@ -518,7 +518,7 @@ AtomS3:
 - [ ] Imemine töötab käsurealt
 - [ ] Puhumine töötab käsurealt
 - [ ] Neli positsiooni on salvestatud
-- [ ] 10 järjestikust pick-and-place testi on tehtud
+- [x] 10 järjestikust pick-and-place testi on tehtud
 
 ---
 
@@ -600,3 +600,6 @@ git push origin smart-solutions-lab1
 - [ ] Vähemalt kolm tähte töötavad
 - [ ] Arenduspäevik on näitamiseks valmis
 - [ ] Oskame selgitada, kuidas Atom → jaam → MG400 ahel töötab
+
+
+05.12.2026: 10/10 õnnestunud üleviimist I3 ja J3 vahel. [Tulemused](docs/pick_test.csv). Täpne kiirus (sh 20% nõue) ei ole logitud.
