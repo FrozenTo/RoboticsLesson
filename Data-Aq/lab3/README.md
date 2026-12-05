@@ -1,5 +1,9 @@
 # Andmehõive: Labor 3 — Tilk ja IRQ
 
+
+> **Uuem seis 05.12.2026:** Lab 2 100 Hz firmware laaditi AtomS3R-ile, RAW/OPAMP rõhusignaalid mõõdeti FNIRSI-1013D-ga ning salvestati kuus CSV-d (18 007 rida, 0 seq lünka). [Katsepäevik](../lab2/docs/session_2026-12-05.md), [andmed](../lab2/data/), [analüüs](../lab2/notebooks/session_2026-12-05.ipynb). See annab Lab 3 filtrite arenduseks päris pingekõverad; dP/dt kPa/s vajab kehtivat kalibratsiooni (ainult 6002 rida on cal_ok=1). Klapi, tilga, LED-i, komparaatori ja IRQ füüsilisi katseid ei tehtud. Allpool olev 14.11 seis on ajalooline.
+
+
 **Töömaht:** 30 tundi · **Hindamine:** 20 punkti · **Meeskond:** 3 tudengit  
 **Ülesanne väljastatud:** 28.10.2026 · **Tellimistähtaeg:** 06.11.2026 · **Esimene kaitsmine:** 19.11.2026 veebis
 
