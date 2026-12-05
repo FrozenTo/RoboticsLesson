@@ -65,6 +65,67 @@
 - [ ] **Run physical remote tests on `NK-009`:** Run `measure_latency.py` (30 LAN + 30 VPN CSVs), `measure_cameras.py` (LAN + VPN), and test `disconnect_watchdog.py` **3×** by toggling VPN off mid-move (with someone at E-stop).
 - [ ] **Tag:** Create `smart-solutions-lab3` once measurements & 48 h CSV are added.
 
+---
+
+## C. Remaining for 3D Printing Lab 3 (`3d-print-lab3`) — Tool: Suction Cup, Syringe & UV Lamp
+
+### 1. Measure & Plan (`docs/tool_layout.md`)
+- [ ] Caliper-measure and weigh all parts and model them as bodies in Fusion: 3/2 solenoid valve + mount, 10 cc Metcal 910-B syringe + tips, 405 nm UV LED on heatsink, suction cup, XIAO tool camera.
+- [ ] Draw pneumatic routing schematic (with pressure sensor position & hose lengths) and build worst-case weight budget (< **500 g** total with tool + full syringe + glass simultaneously).
+- [ ] Decide and justify whether the solenoid valve lives on the robot arm or on the table.
+
+### 2. Valve Mount
+- [ ] Print and assemble `Solenoidklapi kinnitus.f3z` (bolts compressing layers, hose locked with toothpick + sealed with silicone, no kinks).
+- [ ] Mount to system (Gridfinity table holder or tool head) and measure valve coil temperature after 10 minutes powered on.
+
+### 3. Combined Tool Head (`docs/tool_offsets.md`)
+- [ ] Design parametric tool mount in Fusion holding suction cup, syringe, UV LED, and camera together; run joint motion study across all workstations/holders.
+- [ ] Verify total mass **< 500 g** under worst-case load (full syringe + glass on suction cup).
+- [ ] One-hand, tool-free syringe swap: test **20 swaps in a row** (clip intact, tip returns to same position).
+- [ ] Verify UV LED light cone hits the glue spot and misses the syringe nozzle (in Fusion + white paper on table); add black light shield so UV does not leak out (verify with white paper; wear 405 nm glasses).
+- [ ] Measure and document all 4 tool offsets relative to flange in `docs/tool_offsets.md`.
+
+### 4. Pressurized Syringe Head & Leak Test (`docs/leak_test.csv`)
+- [ ] Finish `Süstla päis poolik.f3z` with calculated O-ring groove (O-ring from kit); verify printer clearance and withstands full pump pressure.
+- [ ] Run **5-minute pressure hold & soap-water leak test** on every joint before and after 100 valve cycles → save `docs/leak_test.csv`.
+
+### 5. Grid Additions & Dry Cycle Test (`docs/cycle_test.csv`)
+- [ ] Print Gridfinity **purge/waste cup** holder and **nozzle parking station**.
+- [ ] Run **20 dry cycles** (dispense pose → pick glass → cure pose → place glass, no resin) without snagging, plus verify offsets after removing & remounting tool → save `docs/cycle_test.csv`.
+
+### 6. Deliverables & Tag
+- [ ] Export every Fusion design as `.f3d` / `.f3z` + `.stl` + `.3mf` (with pause heights in `.3mf`), add photos, `docs/bom.md` (with Mouser part numbers for UV LED & driver), `README.md`, development log, update `AGENTS.md`, and create tag `3d-print-lab3`.
+
+---
+
+## D. Remaining for Data Acquisition Lab 3 (`data-acquisition-lab3`) — Drop & IRQ
+
+### 1. Valve & Hardware-Timer Pulse
+- [ ] Wire 3/2 solenoid valve via M5Stack Mini 3A Relay Unit with **flyback diode** across coil; measure & verify unpowered state vents syringe to air and disconnects pump.
+- [ ] Capture oscilloscope plots of coil turn-off spike **without vs with flyback diode** (10× probe).
+- [ ] Verify hardware-timer pulse on Atom (`esp_timer`): compare commanded vs oscilloscope-measured pulse width on GPIO pin and valve coil across **5 pulse lengths**; measure relay on/off delay, bounce, and calculate contact lifetime in days from datasheet.
+- [ ] Verify UV LED switches on Atom command and **always turns off automatically** via hardware timer (test on oscilloscope pin if LED hasn't arrived yet).
+- [ ] Choose and justify pressure sensor placement in the pneumatic line.
+
+### 2. Drop Size & Recipe (`data/drops.csv`, `data/placement.csv`, `docs/recipe.md`)
+- [ ] Print light-colored PLA drop plate with scale grid + glass spacers; dispense **≥ 5 pulse lengths × 10 drops each** (keep pulses > 100 ms), cure, photograph with tool camera, measure area/volume from pixels, and save each drop's 100 Hz pressure curve → `data/drops.csv`.
+- [ ] Test a **second variable** (second nozzle size OR second pressure) across 3 pulse lengths.
+- [ ] Print AtomS3 screen-side dummy models, dispense drop + place glass, measure spot size and offset from screen center with tool camera → `data/placement.csv`.
+- [ ] Document final **recipe** in `docs/recipe.md` (nozzle, pressure, pulse ms, cure time, tested with glass).
+
+### 3. Filter & Pressure Derivative (`dP/dt`)
+- [ ] In `notebooks/`, compute raw vs filtered `dP/dt` (`kPa/s`) and FFT spectra on saved curves; compare **≥ 2 filters** (noise vs delay) and pick one with numbers.
+- [ ] Apply the chosen `dP/dt` filter to Lab 2 partial-grip logs and compare 3 dispensing curves side by side (normal drop, clogged nozzle, empty syringe) to choose the IRQ trigger feature.
+
+### 4. Hardware Comparator & IRQ (`docs/latency.csv`)
+- [ ] Simulate comparator with hysteresis in **Falstad** (triggers on clogged nozzle, ignores normal drop & noise) and export circuit file + screenshot.
+- [ ] Build comparator on breadboard using the second half of **LM358N** → wire output to Atom IRQ pin; ISR immediately closes valve, latches alarm, and emits event (next dispense blocked until `{"cmd":"clear"}`).
+- [ ] Measure reaction time on oscilloscope **10× with IRQ vs 10× without IRQ** → save `docs/latency.csv`.
+- [ ] Fault detection test: **10× clogged nozzle** (intentionally cured tip), **10× empty syringe**, **30× normal drop** (record hit rate & false alarms).
+
+### 5. Deliverables & Tag
+- [ ] Add `src/` firmware/logger, `docs/` (breadboard photo, scope screenshots, Falstad export, `recipe.md`, `latency.csv`, updated `pump_control.md`, `bom.md`), filled `README.md` + development log, update `AGENTS.md`, and create tag `data-acquisition-lab3`.
+
 ### CAD files received 2026-12-05
 - [x] Six Fusion archives received from team; correct repository paths and exact blob hashes recorded in [received_models_2026-12-05.md](3d-printing/received_models_2026-12-05.md).
 - [ ] Copy six binary files from prepared archive into repo, commit and verify hashes; do not overwrite existing versions.
