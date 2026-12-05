@@ -24,3 +24,11 @@
 - **Tegime:** dokumentide ja mudelifailide register, v3 failinime parandus (samad blobid), kontrollnimekirja tõendite audit, ruudustiku võrdlus ja kaamera/refit selgitused. [L1 mudelid](lab1/docs/models.md), [L2 mudelid](lab2/docs/models.md), [koordinaadid](lab2/docs/grid_reconciliation.md). 03.10 K ja M joonistamise tõend Nutilahenduste päevikus; hoidiku versiooni ei kinnita.
 - **Juhtus:** X lähteväärtuste arvutuslik vahe 9,69125 mm; sama kuubi ja toru läbimõõdulõtk 0,2 mm = 0,1 mm/külg. Uusi mõõtmisi, CAD ümbermodelleerimist ega printeri/roboti katseid ei tehtud.
 - **Lahti:** füüsilised fotod, 0,2 mm kuup, painde/Z-piir, kalibreerimine, kaamera ja 20 haaret; õppejõu nimetatud C920 bgcode ei leitud praegusest puust. Mudelit ega robotikoordinaate ei muudetud.
+
+
+## 05.12.2026 — kohal: Toomas (teised kohalolijad kinnitamata)
+
+- Tegime: mõõtsime prinditud klaasipesa, proovisime klaasi sobivust ning kalibreerisime ruudustiku nelja punktiga pärast esialgset ebatäpset liikumist.
+- Juhtus: pesa ≈30,4 mm (nihikuga raske järjepidevalt mõõta), klaas sobib ja liigub veidi külgsuunas; arvutuslik külglõtk ≈0,35 mm. Kalibreerimise jäägid 0,58 mm, samm 42,19 × 41,69 mm, klaasi Z −151,1 mm. I3 ja J3 vahel 10/10 edukat üleviimist.
+- Otsustasime: klaasipesa ei muudeta 24 mm peale; kasutame mõõdetud XY kalibreerimist. [Mõõdud](lab2/docs/layout.md), [kalibreerimine](lab2/docs/grid_reconciliation.md).
+- Lahti: sõltumatu kauge ruudu viga, ruudustiku Z referents, tegelik paigutus, 20 klaasi katse ja 42 mm nihutamiskatse.
