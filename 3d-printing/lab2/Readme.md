@@ -333,9 +333,19 @@ Repos on kaustas `3d-print/lab2/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
 * 3D printimine L3: hoidiku standard (Gridfinity jalg ja lõtk), mille peale järgmised moodulid käivad, ja korduvtäpsuse number.
 
 **KAARDISTA ISE, lõpus.**
-* Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`3d-print-lab2`)
-* Numbrid, mille see labor andis, ühikutega:
-* Mida me teeksime teisiti:
-* Mida järgmine labor peaks enne alustamist teadma:
+* **Git repo ja tag:** https://github.com/FrozenTo/RoboticsLesson (`3d-print-lab2`)
+* **Failide inventuur ja teadaolevad lahknevused (05.12.2026):**
+  * Arenduspäevik: [`../development-log.md`](../development-log.md) | Paigutus ja mõõdetud komponendid: [`docs/layout.md`](docs/layout.md) | BOM: [`docs/bom.md`](docs/bom.md) | Prindinimekiri: [`docs/print_todo.md`](docs/print_todo.md)
+  * **`models/f3z/lab2_models.f3z` (koost `lab2_2x2_grid vol2Toomas`, 6 disaini):** (1) klaasi sisendhoidik (`Lab2_Glass_Input_Holder`), (2) `lab2_bin_1x1_gridify` (`lab2_bin_1x1_legs.stl`), (3) `Kamera holder` (`Kamera holder.stl`, mudelis peidetud tühi keha — prooviversioon), (4–6) kolm 2×2 Atomi/aku hoidiku iteratsiooni (`aku ja atom`, `(~recovered) (Copy)`, `vol2Toomas`, veel printimata).
+  * **Ilma ajaloota (direct) mudelid:** `big_cameraholder_alumine_copy` ja `L_front_pos` on eksportitud ilma parameetrilise ajalooota.
+  * **Teadaolevad lahknevused (vajavad parandamist/uuesti printimist):**
+    1. *Klaasihoidiku pesa:* Fusioni mudelis ja `Lab2_Glass_Input_Holder.stl`-is on `glass_width = 30 mm` (pesa `30,6 mm`), kuigi tegelik labori klaas on `24 mm` (`layout.md` nõuab `24,4 mm`) — parameeter tuleb muuta `24 mm` peale ja detail uuesti printida.
+    2. *Ruudustik `layout.md` vs `config.json`/`cells.json`:* `layout.md` ja roboti tarkvara kasutavad erinevaid ruute ning Rida 1 `X = 401,19 mm` erineb valemist `391,5 mm` — vaja ühtlustada ühiseks tõeks labori laual.
+    3. *Kaameratoru lõtk:* `socketClearance = 0,2 mm` läbimõõdule (`0,1 mm`/külg) on sama lõtk, mis L1 kuubis kinni sulas — vajab kontrolli/suurendamist.
+* **Mõõtmata asjad (3-realised selgitused):**
+  * *`refit_test.csv` (5 ringi × 4 klaasi):* **Miks mõõtmata:** klaasihoidik vajab enne 24 mm klaasile ümberprintimist ning tööjaam/väljund/praak on veel printimata. **Mida näitaks:** klaaside korduvtõstmise töökindlust. **Mida selle asemel teame:** mall [`docs/refit_test.csv`](docs/refit_test.csv) ja komponendi nihikumõõdud on valmis.
+  * *Kalibreerimiskasti nihe/Z, tööriista kaal enne/pärast kaamerat, veebikaamera kõrgus ja värisemine pikslites, XIAO tööriistakaamera kinnitus, fotod:* **Miks mõõtmata:** 04.–05.12 fookus oli komponentide mõõtmisel ja Nutilahendused L2/L3 süsteemil; XIAO kinnitus ja fotod ei ole veel valmis/lisatud. **Mida näitaksid:** positsioneerimistäpsust, roboti kandevõime varu ja kaamera stabiilsust. **Mida selle asemel teame:** MG400 kandevõime on `500 g` (XIAO Sense + kaabel on ~`15–25 g`, arvutuslikult < 5 % varust); laua veebikaamera torn v2 → v3 suurenes `+10 g` ja `+1 h 23 min` stabiilsuse parandamiseks.
+* **Mida me teeksime teisiti:** Kontrolliksime kõik parameetrid (`glass_width = 24 mm`, `socketClearance > 0,2 mm`) vastu `layout.md`-d enne eksporti ja lisaksime iga prindi kohta foto kohe pärast printimist.
+* **Mida järgmine labor peaks enne alustamist teadma:** Enne L3 tööriistakinnituse printimist tuleb lõtk (`≥ 0,2 mm`/külg) ja `layout.md` ↔ `config.json` ruudud ühtlustada.
 
 ### Tagasiside

@@ -7,22 +7,19 @@
 ## A. Remaining from Teacher Feedback (Lab 1 & Lab 2)
 
 ### 1. 3D Printing (L1 & L2)
-- [ ] Create a 3D printing **development log** (currently missing for both L1 and L2).
+- [x] Create a 3D printing **development log** (`3d-printing/development-log.md`).
+- [x] Add `bom.md` for L1 (`3d-printing/lab1/docs/bom.md`; L2 already has `3d-printing/lab2/docs/bom.md`).
+- [x] Document L1/L2 file inventory, mismatches, and 3-line explanations in `3d-printing/lab1/README.md`, `3d-printing/lab2/Readme.md`, and `3d-printing/lab1/PAINDLIKT.md`.
 - [ ] Add **photos** of printed parts and the pen/camera holder mounted on the MG400 robot.
-- [ ] Add `bom.md` for L1 and L2 (or state explicitly if nothing was ordered).
-- [ ] **L1:**
-  - [ ] Clarify 0 mm vs 0.1 mm cube STLs (`kuub`, `Cube5x5`, `Cube5x52`); print or explain missing **0.2 mm cube**.
-  - [ ] Fix `pastakahoidja2.f3d` / `.3mf` naming (currently contain v3 82 mm instead of v2 108 mm).
-  - [ ] Update `PAINDLIKT.md`: mark 5/10/30 mm & 2 mm beam as plan, add measured numbers for the printed 1.5 mm beam.
-  - [ ] Add L1 numbers: cube clearance (mm/side or diameter), flexible piece deflection/yield/break, pen-holder travel + proof it drew a letter on the robot.
-- [ ] **L2:**
-  - [ ] Fix glass holder model (`glass_width = 30 mm` / `30.6 mm` slot vs **24 mm** lab glass) and reprint, or explain.
+- [ ] **L1 (physical/CAD):**
+  - [ ] Print **0.2 mm cube** and measure actual clearance; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder travel.
+  - [ ] Rename `pastakahoidja2.f3d` / `.3mf` to v3 (82 mm).
+- [ ] **L2 (physical/CAD):**
+  - [ ] Fix glass holder model (`glass_width = 30 mm` → **24 mm** lab glass) and reprint.
   - [ ] Reconcile `layout.md` vs `config.json`/`cells.json` grid cells and Row 1 `X = 401.19` vs formula `391.5`.
-  - [ ] Fix or explain camera tube `socketClearance = 0.2 mm` (0.1 mm/side fused in cube test).
-  - [ ] Move `camera_upperholder_TEST_0.4n_0.2mm_PLA_COREONE_45m.bgcode` from repo root into `3d-printing/lab2/`.
-  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`).
-  - [ ] Document what is inside `lab2_models.f3z` (6 designs, 3 versions of 2×2 holder, `Kamera holder.stl`, direct models without history) and explain unprinted workstation/output/reject + missing XIAO tool-camera mount.
-  - [ ] Measure or explain (3-line rule): `refit_test.csv` (5 rounds × 4 glasses), calibration cross + error/Z, tool weight before/after camera, webcam height & vibration in pixels.
+  - [ ] Increase/verify camera tube `socketClearance = 0.2 mm`.
+  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`) and design/print XIAO tool-camera mount.
+  - [ ] Run physical measurements: `refit_test.csv` (5 rounds × 4 glasses), calibration cross + error/Z, tool weight before/after camera, webcam height & vibration in pixels.
 
 ### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / Optional Measurements
 - [ ] Redraw L1 `First diagram.drawio` to show USB serial instead of WiFi.
@@ -31,7 +28,8 @@
 - [ ] Measure L2 latency (30 messages at `1 s` and `5 s` polling, without and with cameras), camera delay/FPS/bandwidth, and run mid-job disconnect (3×) + Atom-unplugged tests.
 
 ### 3. Data Acquisition (`Data-Aq` L1 & L2)
-- [ ] Archival/doc fixes completed in `cfcf6f3`. If re-running on hardware: capture real 100 Hz log (`30 + 30` pulses raw vs op-amp), SNR before/after, partial-grip detection time, and update gain constant (`1.37` → `~1.34`) in 100 Hz firmware.
+- [x] Archival/doc fixes completed in `cfcf6f3` + updated 100 Hz firmware gain constant (`1.37` → `~1.341`, accounting for ~8.5 kΩ pot wiper) in `Data-Aq/lab2/src/atom_pressure_100hz/src/main.cpp`.
+- [ ] If re-running on hardware: capture real 100 Hz log (`30 + 30` pulses raw vs op-amp), SNR before/after, and partial-grip detection time.
 
 ### 4. Final L1/L2 Step
 - [ ] After 3D printing pushes its fixes, move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to the final commit and notify Kaspar.

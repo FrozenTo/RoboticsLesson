@@ -1,0 +1,19 @@
+# 3D Printimine — Arenduspäevik (`3d-printing/development-log.md`)
+
+> Märkus: Esialgsed L1 ja L2 töösessioonid dokumenteeriti ainult CAD/STL/3mf failide ja `layout.md` kaudu. Allolev päevik koondab olemasolevatest failidest ja commit'idest kontrollitud faktid ning märgib ausalt, mis jäi mõõtmata või vajab uuesti printimist.
+
+## Labor 1 — Kuubid, paindlik tükk ja pastakahoidik (arhiivikokkuvõte)
+* **Tegime:** Modelleerisime ja eksportisime lõtkuproovi kuubid (`kuub.stl`, `Cube5x5.stl`, `Cube5x52.stl` 0 mm lõtkuga ja `cubefinalfinalmaybev3.f3d` / `GAP1.3mf` 0,1 mm lõtkuga külje kohta), paindliku konsooltala (`paindliktükk1.f3d`, paksus `1,5 mm`) ning pastakahoidiku versioonid v2 (`108 mm`, ainult `.stl`) ja v3 (`82 mm`, salvestatud ekslikult nimedega `pastakahoidja2.f3d` / `pastakahoidja2.3mf`).
+* **Juhtus (numbrid):** 0,1 mm külje kohta lõtk sulas kuubis kinni; 0,2 mm kuupi ei prinditud veel välja (seega "vähemalt 0,2 mm" on seni oletus, mitte mõõtmine). Paindliku tüki `PAINDLIKT.md` numbrid (`5/10/15/20/30 mm`, 2 mm tala) olid disainiplaani näited, mitte prinditud `1,5 mm` detaili mõõtmised.
+* **Otsustasime, ja miks:** Kasutasime L1-s pastakahoidiku kompaktsemat v3 (`82 mm`) kuju.
+* **Lahti järgmiseks korraks:** Printida 0,2 mm kuup, mõõta `1,5 mm` paindliku tüki elastsus/püsipaine/murdumine, nimetada `pastakahoidja2.*` ümber v3-ks ja lisada fotod prinditud detailidest ning robotil olevast hoidikust.
+
+## Labor 2 — Gridfinity hoidikud ja kaamerakinnitused (arhiivikokkuvõte)
+* **Tegime:** Koostasime Gridfinity hoidikute koosti `lab2_models.f3z` (6 disaini: klaasi sisendhoidik `Lab2_Glass_Input_Holder`, `lab2_bin_1x1_gridify`, `Kamera holder`, kolm 2×2 Atomi/aku hoidiku versiooni), 1×1 kalibreerimiskasti (`41,2 × 41,2 × 20 mm`), veebikaamera torni v2 → v3 (`2h28m` → `3h51m`, `+10 g`, `+1 h 23 min`) ning `L_front_pos` ja `C920 Holder Only - Fit Test` proovid.
+* **Juhtus (numbrid):** Õppejõu kontroll (04.12.2026) tuvastas kolm lahknevust: (1) klaasi sisendhoidiku mudelis on `glass_width = 30 mm` (pesa `30,6 mm`), kuigi labori klaas on `24 mm` (`layout.md` ütleb `24,4 mm`); (2) `layout.md` ja `config.json`/`cells.json` kasutavad erinevaid ruute (Rida 1 `X = 401,19` vs valem `391,5`); (3) kaameratoru ava lõtk `socketClearance = 0,2 mm` läbimõõdule on sama `0,1 mm/külg`, mis L1 kuubis kinni sulas.
+* **Otsustasime, ja miks:** Mõõtsime 05.12.2026 komponendid nihikuga üle ja dokumenteerisime tulemused failides `layout.md`, `print_todo.md` ja `checklist.md` (commit'id `378a0bd`–`be9c9b8`).
+* **Lahti järgmiseks korraks:** Parandada klaasihoidiku parameeter (`24 mm` klaasile) ja printida uuesti, ühtlustada `layout.md` ja roboti `config.json`/`cells.json`, teha `refit_test.csv` (5 ringi × 4 klaasi), lisada fotod ja XIAO tööriistakaamera kinnitus.
+
+## 05.12.2026 — kohal: Daniel (õppejõu tagasiside dokumentatsiooni parandused)
+* **Tegime:** Lõime `3d-printing/development-log.md`, lisasime `lab1/docs/bom.md`, märkisime `PAINDLIKT.md`-s selgelt, mis on plaan vs prinditud `1,5 mm` tala, ning täitsime `lab1/README.md` ja `lab2/Readme.md` „KAARDISTA ISE” osad koos failide inventuuri, lahknevuste ausa selgituse ja 3-realiste selgitustega mõõtmata numbritele.
+* **Lahti järgmiseks korraks:** Füüsilised mõõtmised, fotod, 0,2 mm kuup ja parandatud 24 mm klaasihoidiku uuesti printimine.

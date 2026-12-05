@@ -1,3 +1,15 @@
+> **MÄRKUS (plaan vs tegelikult prinditud detail):** Allolev tekst ja painde numbrid (`5 / 10 / 15 / 20 / 30 mm`, `2 mm` paksusega tala) on **esialgne disainiplaan ja näidisnumbrid**, mitte meie enda detaili mõõtmised.
+>
+> **Tegelikult prinditud detail (`paindliktükk1.f3d` / `.stl` / `.3mf`):** prinditud tala paksus on **`1,5 mm`** (PLA, 0,2 mm kihikõrgus, 0,4 mm düüs, 6 min).
+> - **Mõõtmata painde numbrid (tagasitulek, püsipaine, murdumine):**
+>   - **Miks mõõtmata:** detail prinditi välja, kuid joonlauaga paindekatset (mm tagasitulek / kõveraks jäämine / murdumine) ei pandud laboris kirja.
+>   - **Mida see number näitaks:** kui palju `1,5 mm` PLA konsooltala elastselt vedrutab enne püsivat deformatsiooni, mis määrab pastakahoidiku Z-vedru mõõdud.
+>   - **Mida selle asemel teame:** sama pikkuse korral on tala jäikus võrdeline paksuse kuubiga (`(1,5 / 2,0)^3 = 0,42`), st prinditud `1,5 mm` tala on u 2,4× pehmem kui plaanis toodud `2,0 mm` tala (arvutus, mitte mõõtmine).
+
+---
+
+## Esialgne disainiplaan (näidis)
+
 Kõige mõistlikum oleks teha lihtne õhuke konsool-tala, ehk üks ots on paksult kinnitatud ja teine ots on vaba ning seda painutad.
 
 Näiteks umbes selline:

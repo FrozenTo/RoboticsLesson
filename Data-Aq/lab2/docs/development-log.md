@@ -73,3 +73,8 @@
 - **Arvutus:** Rth≈8,45 kΩ, A≈1,341, 2,208 V sisendiga ≈2,802 V; eraldi mõõdetud 2,800 V. 5,01 V korral ideaalne ADC rõhusamm 125,1→93,3 Pa. Need ei ole uued mõõtmised.
 - **Otsustasime:** säilitada varasemad arvud ja toorlogid, mitte muuta firmware'i enne samaaegset mõõtmist. [Täpsustus](gain_review_2026-12-05.md).
 - **Lahti:** tegelik gain, sondid, raw/opamp 30+30, SNR ja pumbakatsed. Tagi ei liigutatud selles etapis.
+
+
+## 05.12.2026 — kohal: Daniel (100 Hz püsivara võimenduse parandus)
+* **Tegime:** Uuendasime failis `Data-Aq/lab2/src/atom_pressure_100hz/src/main.cpp` võimenduse tagasiside suhte `kFeedbackRatio` väärtuselt `37.0 / 100.0` (võimendus `1,37`) väärtusele `37.0 / (100.0 + 8.5)` (tegelik võimendus `~1,341`, arvestades `B100K` potentsiomeetri liuguri ~`8,5 kΩ` takistust, vt `docs/gain_review_2026-12-05.md`).
+* **Märkus:** Muudatus ei ole veel füüsilisel AtomS3R-il üle mõõdetud; riistvaraline 100 Hz `30 + 30` pulsside korduskatse jääb järgmisse laborisse.
