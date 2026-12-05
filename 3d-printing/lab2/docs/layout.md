@@ -32,12 +32,12 @@ Lõtk ei pea olema kõigil pesadel sama — mida täpsem koht, seda väiksem lõ
 
 | Pesa | Kasutatud lõtk (mm) | Labor 1 number, millelt tuli | Põhjendus |
 | :--- | :--- | :--- | :--- |
-| Klaasi sisend | 0,45 (arvutuslik külje kohta) | 0,1 mm katse; 0,2 mm soovitus | õppejõu kontrollitud CAD-pesa 30,6 mm, töömõõt 29,7 mm; prinditud pesa mõõtmata |
+| Klaasi sisend | 0,45 (arvutuslik külje kohta) | 0,1 mm katse; 0,2 mm soovitus | õppejõu kontrollitud CAD-pesa 30,6 mm, töömõõt 29,7 mm; prinditud pesa ligikaudu 30,4 mm (05.12.2026) |
 | Atomi / aku sisend | mõõtmata | 0,1 mm katse; 0,2 mm soovitus | kontrollida tegelikku pesa ja sobivust |
 | Töökoht | | 0,1 / 0,2 | detail peab paigal seisma; väike lõtk, suur kaldserv |
 | Väljund | | 0,1 / 0,2 | robot paneb ebatäpsemalt; suurem kaldserv |
 
-Pesa mõõt = detail + 2 × lõtk külje kohta. Klaasi olemasoleva CAD-mudeli 30,6 mm pesa annab 29,7 mm töömõõdu korral kogulõtkuks 0,9 mm ehk **0,45 mm külje kohta**. Mõõdetud klaaside puhul on arvutuslik külglõtk 0,465–0,51 mm (eeldusel, et pesa vastab CAD-mõõdule). Tegelik prinditud pesa sisemõõt ja sobivus tuleb veel kontrollida. 24,1 mm Atomi / aku maksimaalse laiuse puhul oleks 0,2 mm külglõtkuga arvutuslik pesa 24,5 mm; see ei ole mõõdetud ega kinnitatud mudelimõõt. Väljundpesa peab arvestama ka 29,7 mm klaasi üleulatusega.
+Pesa mõõt = detail + 2 × lõtk külje kohta. Klaasi olemasoleva CAD-mudeli 30,6 mm pesa annab 29,7 mm töömõõdu korral kogulõtkuks 0,9 mm ehk **0,45 mm külje kohta**. Mõõdetud klaaside puhul on arvutuslik külglõtk 0,465–0,51 mm (eeldusel, et pesa vastab CAD-mõõdule). 05.12.2026 mõõdetud prinditud pesa sisemõõt on ligikaudu 30,4 mm; madala pesa tõttu oli nihikuga raske saada ühtlasi näite. Erinevus CAD-ist ligikaudu −0,2 mm; 29,7 mm töömõõduga arvutuslik kogulõtk ≈0,7 mm ja külglõtk ≈0,35 mm. Klaas sobib pessa ja liigub veidi külgsuunas. 24,1 mm Atomi / aku maksimaalse laiuse puhul oleks 0,2 mm külglõtkuga arvutuslik pesa 24,5 mm; see ei ole mõõdetud ega kinnitatud mudelimõõt. Väljundpesa peab arvestama ka 29,7 mm klaasi üleulatusega.
 
 ## 2. Protsess
 
@@ -152,4 +152,9 @@ mitte hoidik vale. Kõik hilisemad õpetused kirjuta kujul **ruut + nihe**, mitt
 
 ## 7. Tarkvara tegelik konfiguratsioon ja plaani piirang (05.12.2026)
 
-Ülal olev B-2 jt on algne projekteerimisplaan, mitte tõend lõplikust füüsilisest asukohast. MG400 Studio v1.9.4 kasutab A1…J5; selle salvestatud XY lähteväärtused, Z ja jadad on tabelis [grid_reconciliation.md](grid_reconciliation.md). X lähteväärtuste vahe 401,19125−391,5 = 9,69125 mm. Tegelikku ruutude vastavust ei ole kalibreeritud; ühtlustamine ei tähenda roboti seadistuse muutmist arvutuse põhjal. Mõõtmata väljade põhjus/eesmärk/asendusteave: [refit_test.md](refit_test.md).
+Ülal olev B-2 jt on algne projekteerimisplaan, mitte tõend lõplikust füüsilisest asukohast. MG400 Studio v1.9.4 kasutab A1…J5; selle salvestatud XY lähteväärtused, Z ja jadad on tabelis [grid_reconciliation.md](grid_reconciliation.md). X lähteväärtuste vahe 401,19125−391,5 = 9,69125 mm. Õpetaja ja rakenduse ruutude vastavus on veel kinnitamata; ühtlustamine ei tähenda roboti seadistuse muutmist arvutuse põhjal. Mõõtmata väljade põhjus/eesmärk/asendusteave: [refit_test.md](refit_test.md).
+
+
+## 8. 05.12.2026 kalibreerimise tulemus
+
+Nelja punkti kalibreerimine tehtud: A2 (356,046; −189,863), J2 (354,724; 188,651), A5 (231,083; −190,808), J5 (229,551; 190,016) mm. Sobitusjääk 0,58 mm igas punktis, samm 42,19 × 41,69 mm. Arvutuslik alguspunkti nihe vana rakenduse suhtes ΔX −3,403 mm, ΔY +0,682 mm. Klaasi Z tööseadistus −151,1 mm. Kõik 10 üleviimist I3/J3 vahel õnnestusid. Täielik arvutus ning eraldi mõõtmata B-2/E+3 ja Z referents: [grid_reconciliation.md](grid_reconciliation.md). Ülejäänud paigutus ja 20 klaasi katse veel kinnitamata.
