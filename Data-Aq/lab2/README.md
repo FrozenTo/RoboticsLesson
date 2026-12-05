@@ -1,5 +1,9 @@
 ## Andmehõive: Labor 2 — Op-amp, lihtne aga keeruline
 
+
+> **Uuem seis 05.12.2026 (õhtune füüsiline katse):** [FNIRSI-1013D, firmware ja kuue 100 Hz CSV täielik katsepäevik](docs/session_2026-12-05.md). 18 007 päris rida, 0 seq lünka; 6002 rida cal_ok=1, 12005 cal_ok=0. Katseline gain≈1,362; atmosfääri stabiilse akna std RAW 11,157 mV, OPAMP 15,066 mV. Esmane pinge-SNR 34,02/33,11 dB ei ole lõplik võrreldav kPa SNR. [Uus Jupyter notebook](notebooks/session_2026-12-05.ipynb). 30+30, DO märgid ja pooliku haarde katsed jäävad lahti. Allpool olevad varasemad staatused kirjeldavad varasemat seisu.
+
+
 **Töömaht:** 32 tundi | **Hindamine:** 20 punkti | **Meeskond:** 3 tudengit | **Välja antud:** 07.10.26 | **Tellimise kuupäev:** 16.10.26 | **Esimene kaitsmine:** 29.10.26, veebis
 
 ## Meeskonna tegelik töö ja tulemused (ülevaade 14.11.2026)
