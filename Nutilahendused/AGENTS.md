@@ -955,3 +955,9 @@ When uncertain about a physical hardware value, prefer a configurable placeholde
 
 ## Tegelik L1/L2 ühendus (05.12)
 L1 USB CDC 115200, mitte WiFi JSON; L2 HTTPS poll + USB JOB/JOB_RESULT. L1 PRINT on ainult kohalik sündmus. Kaugliikumine ei tohi saada done ilma tõendatud töö lõpetamiseta. Presetid peavad olema kohapeal kontrollitud; uus kood vaikimisi keeldub. Ära muuda robotikoordinaate, ära käivita liigutusi ega flash'i ilma operaatorita. Vt [L1 kanal](lab1/docs/letter_channel.md), [L2 API](lab2/docs/server_api.md).
+
+## Lab 3 — WireGuard VPN, Safety Watchdog & AtomS3R Hardware Timers (05.12.2026)
+- **Droplet WireGuard hub (`Narva-VPN3`):** `wg0` on `10.66.66.1/24` (`UDP 51820`), UFW allows `22/tcp, 80/tcp, 443/tcp, 51820/udp` and `wg0 -> wg0` forwarding only. Lab 2 `postkontor.service` stays completely separate from `wg0`.
+- **48-hour tunnel logger:** `tunnel-logger.service` pings `10.66.66.2` every `10 s` to `/home/daniel/tunnel_logger/tunnel_48h.csv` (clean start `2026-12-05T09:05:31Z`).
+- **Mid-move disconnect safety:** Run `Nutilahendused/lab3/src/disconnect_watchdog.py` on `NK-009` alongside `MG400 Studio` whenever operating remotely via VPN.
+- **AtomS3R Lab 3 firmware (`Nutilahendused/lab3/firmware/`):** Uses ESP32 `esp_timer` hardware timers for both solenoid valve (`VALVE_PIN`) and 405 nm UV LED (`UV_LED_PIN`, auto-off independent of browser/WiFi, in-room only). Never commit private WireGuard keys, `.env`, or passwords to git.

@@ -24,8 +24,16 @@
 
 ### 48-tunni tunneli logija (`src/tunnel_logger.py`, `src/summarize_tunnel.py`)
 - Teenus `tunnel-logger.service` jookseb dropletis `Narva-VPN3` ja pingib `10.66.66.2` iga **10 sekundi** tagant.
-- Puhas 48 h mõõtmine käivitati **`2026-12-05T09:05:31Z`** (esimene lugem: `ok=1`, `RTT = 28.1 ms`, tüüpiline RTT `28–31 ms`).
-- Pärast 48 h täitumist (`2026-12-07T09:05Z`) kopeeritakse `/home/daniel/tunnel_logger/tunnel_48h.csv` failiks `data/tunnel_48h.csv` ja lisatakse kokkuvõte (`summarize_tunnel.py`).
+- Puhas 48 h mõõtmine käivitati **`2026-12-05T09:05:31Z`**; vahekontroll `2026-12-05T10:00Z`: **`331/331` (`100,00 %` kättesaadavus), `0` katkestust, RTT `min=28,1 / avg=29,8 / max=116,0 ms`**.
+- Pärast 48 h täitumist (`2026-12-07T09:05Z`) kopeeritakse `/home/daniel/tunnel_logger/tunnel_48h.csv` failiks `data/tunnel_48h.csv`.
+
+### Labor 3 tööriistad ja püsivara (valmis ja kompileeritud)
+- **AtomS3R Labor 3 püsivara (`firmware/`, [`docs/atom_page.md`](docs/atom_page.md)):**
+  - Ühtne Basic Auth parooliga veebileht + ESP32 riistvarataimerid (`esp_timer`) nii **solenoidklapile** (`VALVE_PIN=2`, impulss `10..5000 ms`) kui ka **405 nm UV LED-ile** (`UV_LED_PIN=1`, põlemisaeg `50..30000 ms`, automaatne väljalülitus sõltumata brauserist/WiFi-st).
+  - Toetab Andmehõive L3 JSON serial-käske (`{"cmd":"dispense","ms":200}`, `{"cmd":"uv","ms":5000}`, `{"cmd":"clear"}`).
+- **Ühenduse katkemise ohutusvalvur (`src/disconnect_watchdog.py`):** jälgib `NK-009` peal kaug-peer'i (`10.66.66.3`) ja saadab roboti liikumise ajal ühenduse katkemisel (`>1000 ms`) automaatselt `POST /api/robot/stop`.
+- **Mõõteskriptid:** `src/measure_latency.py` (30 LAN vs 30 VPN latentsuse CSV) ja `src/measure_cameras.py` (MJPEG FPS + ribalaius kbps).
+- **BOM:** [`docs/bom.md`](docs/bom.md).
 
 ---
 

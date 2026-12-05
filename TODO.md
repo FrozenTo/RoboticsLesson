@@ -37,9 +37,10 @@
 
 ## B. Remaining for Smart Solutions Lab 3 (`smart-solutions-lab3`)
 
-- [ ] **48-hour tunnel log:** After `2026-12-07T09:05Z`, export `/home/daniel/tunnel_logger/tunnel_48h.csv` from `Narva-VPN3` to `Nutilahendused/lab3/data/tunnel_48h.csv` and record `summarize_tunnel.py` results (uptime %, outages, longest outage).
+- [x] **AtomS3R Lab 3 firmware & docs (`Nutilahendused/lab3/firmware/` + `docs/atom_page.md`):** Solenoid valve (`VALVE_PIN=2`) + UV LED (`UV_LED_PIN=1`) with ESP32 `esp_timer` hardware auto-shutoff timers + JSON serial commands + Basic Auth — compile-verified with PlatformIO. *(Still needs flashing & wiring test once valve + UV LED are connected.)*
+- [x] **Disconnect safety watchdog & measurement scripts (`Nutilahendused/lab3/src/`):** Added `disconnect_watchdog.py`, `measure_latency.py`, `measure_cameras.py`, `docs/bom.md`, and updated `Nutilahendused/AGENTS.md`.
+- [ ] **48-hour tunnel log:** Running cleanly (`331/331 = 100.00%` uptime at 0.92 h, `0` outages). After `2026-12-07T09:05Z`, export `/home/daniel/tunnel_logger/tunnel_48h.csv` from `Narva-VPN3` to `Nutilahendused/lab3/data/tunnel_48h.csv` and record `summarize_tunnel.py` results.
 - [ ] **Router & `docs/routing.md`:** Deploy dedicated lab router (static DHCP leases, change default password), add `NK-009` `route print` + router routing table (1 sentence per row), and 3 `tracert` predictions vs actuals (robot, droplet, internet).
 - [ ] **VPN tests:** Measure auto-reconnect time after router/`NK-009` reboot; break one route on purpose (prediction vs actual).
-- [ ] **Remote metrics & safety:** Measure 30 LAN vs 30 VPN button-press latencies (CSV), measure both cameras over VPN (delay, FPS, bandwidth), and implement + test mid-move disconnect safety stop **3×** by toggling VPN off mid-move.
-- [ ] **AtomS3R Lab 3 page (`firmware/` + `docs/atom_page.md`):** Add solenoid valve (pulse ms + single-pulse test) and UV LED (burn time + hard max limit + Atom-side auto-shutoff timer + in-room test button) to the unified Atom page.
-- [ ] **Wrap-up:** Add `Nutilahendused/lab3/docs/bom.md`, update `AGENTS.md`, and create tag `smart-solutions-lab3`.
+- [ ] **Run physical remote tests on `NK-009`:** Run `measure_latency.py` (30 LAN + 30 VPN CSVs), `measure_cameras.py` (LAN + VPN), and test `disconnect_watchdog.py` **3×** by toggling VPN off mid-move (with someone at E-stop).
+- [ ] **Tag:** Create `smart-solutions-lab3` once measurements & 48 h CSV are added.
