@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T09:12:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="lab3-vpn-topology" name="Lab 3 WireGuard &amp; Network">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="phone" value="Phone (4G+ Mobile Data, WiFi OFF)&#xa;Public NAT: 46.131.66.120&#xa;WireGuard: 10.66.66.3/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="droplet" value="Narva-VPN3 (DigitalOcean Droplet)&#xa;narva3.roboarena.org&#xa;eth0: 174.138.3.104 | Reserved: 143.198.250.135&#xa;wg0: 10.66.66.1/24 (UDP 51820)&#xa;UFW: 22/tcp, 80/tcp, 443/tcp, 51820/udp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="140" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="postoffice" value="Lab 2 Postkontor (SEPARATE)&#xa;HTTPS 443 -&gt; 127.0.0.1:8765&#xa;Does NOT route into wg0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="420" y="30" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" value="Campus / Lab NAT Router&#xa;Public IP: 193.40.211.66&#xa;Blocks inbound; allows outbound" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="780" y="160" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="nk009" value="NK-009 (Lab Workstation)&#xa;WireGuard: 10.66.66.2/24 (Keepalive 25s)&#xa;LAN: 192.168.1.10 | Hotspot: 192.168.137.1&#xa;MG400 Studio v1.9.4 (:8765)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="310" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="mg400" value="Dobot MG400 Robot&#xa;192.168.1.6&#xa;(29999 / 30003 / 30004)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="520" y="460" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="usbcam" value="Overhead USB Camera&#xa;(Table view via NK-009)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="720" y="460" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="atom" value="AtomS3R + ESP32 Cam&#xa;192.168.137.72 (USB COM5)&#xa;Polls HTTPS Postkontor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="910" y="460" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="WireGuard Tunnel (UDP 51820)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#0066CC;strokeWidth=2;" edge="1" parent="1" source="phone" target="droplet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Outbound WG (Keepalive 25s)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#0066CC;strokeWidth=2;" edge="1" parent="1" source="droplet" target="nat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="SNAT 193.40.211.66" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#0066CC;strokeWidth=2;" edge="1" parent="1" source="nat" target="nk009">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Ethernet 192.168.1.x" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="nk009" target="mg400">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="USB" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="nk009" target="usbcam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="USB + Hotspot" style="endArrow=classic;startArrow=classic;html=1;" edge="1" parent="1" source="nk009" target="atom">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
