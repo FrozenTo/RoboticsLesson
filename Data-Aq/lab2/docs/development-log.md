@@ -86,9 +86,9 @@
 - Ei käivitatud robotit ega laetud püsivara; 30+30/SNR/FFT ja poolik haare jäävad mõõtmata, põhjendused signaalianalüüsis. Võrdlusplokk käivitamata, fail puudub.
 
 
-## 05.12.2026 — Sergei, füüsiline korduskatse ja 100 Hz andmed
+## 05.12.2026 — viide Labor 3 füüsilisele korduskatsele ja 100 Hz andmetele
 
 - **Tegime:** FNIRSI-1013D nullkalibratsioon, sondi/BNC ja eraldi Vavg kontroll, RAW/OPAMP DC kolmes rõhuolukorras, AC müra ja üleminekud. Seejärel 100 Hz firmware upload (käsitsi Download Mode), CONFIG OPAMP ning automaatne CONFIG parandus logijas. Salvestati kuus 30 s CSV-d.
 - **Juhtus:** katseline A≈1,362; Vpp 54/78 mV (10 ms/div); 18 007 rida, 0 seq lünka, keskmine 100 Hz, 6002 kehtiva kalibratsiooniga rida. Atmosfääri stabiilne std 11,157/15,066 mV; esmane vaakumi pinge-SNR 34,02/33,11 dB, mitte lõplik võrreldav SNR.
-- **Otsustasime:** algandmed säilitada; kalibreerimata rõhku mitte taastada oletuslikult. Täpne tööjärjekord, tõrkeotsing, CSV kontroll ja piirangud: [katsepäevik](session_2026-12-05.md); [notebook](../notebooks/session_2026-12-05.ipynb).
+- **Otsustasime:** algandmed säilitada; kalibreerimata rõhku mitte taastada oletuslikult. Täpne tööjärjekord, tõrkeotsing, CSV kontroll ja piirangud: [katsepäevik](../../lab3/docs/session_2026-12-05.md); [notebook](../../lab3/notebooks/session_2026-12-05.ipynb).
 - **Lahti:** korrata atmosfäärikalibratsiooni, 30+30 sama impulssi, DO märgid, kPa spektrid ja lõplik SNR; poolik haare/pumbajuhtimine. Lab 3 klapp/tilk/IRQ veel tegemata. See sissekanne täpsustab varasemaid 05.12 sissekandeid.

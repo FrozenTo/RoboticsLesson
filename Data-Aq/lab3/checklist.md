@@ -45,3 +45,5 @@
 - [ ] Kaitsmise demo ja Git tag `data-acquisition-lab3` valmis.
 
 **Esimene kaitsmine:** 19.11.2026 veebis. **Hindamine:** 5 p tööfailid, 5 p analüüs, 5 p prototüüp, 5 p dokumentatsioon.
+
+**05.12.2026 vahekontroll:** 6 päris 100 Hz CSV-d, 18 007 rida, 0 seq lünka; 4 faili kalibratsioon kehtetu, seega kalibreeritud rõhu ja filtri/IRQ nõudeid veel täidetuks ei märgita. [Katsepäevik](docs/session_2026-12-05.md).

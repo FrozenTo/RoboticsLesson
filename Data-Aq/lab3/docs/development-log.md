@@ -12,7 +12,7 @@
 
 ## 05.12.2026 — Lab 3 lähteandmete ettevalmistus
 
-- **Tegime:** Lab 2 võimendi ja anduri korduskontroll FNIRSI-1013D-ga, 100 Hz püsivara upload ning kuue RAW/OPAMP CSV salvestus. Täielik samm-sammuline sissekanne: [Lab 2 katsepäevik](../../lab2/docs/session_2026-12-05.md).
-- **Juhtus:** 18 007 rida, 0 seq lünka, 6002 kehtiva kalibratsiooniga rida. Pingeandmed on nüüd olemas filtri/dP/dt prototüübiks. [Notebook](../../lab2/notebooks/session_2026-12-05.ipynb).
-- **Otsustasime:** mitte dubleerida CSV-sid Lab 3 kaustas; kasutada Lab 2 algandmeid viitena. Kalibreerimata rõhku ei esitata kPa-na.
+- **Tegime:** Lab 2 võimendi ja anduri korduskontroll FNIRSI-1013D-ga, 100 Hz püsivara upload ning kuue RAW/OPAMP CSV salvestus. Täielik samm-sammuline sissekanne: [Labor 3 katsepäevik](session_2026-12-05.md).
+- **Juhtus:** 18 007 rida, 0 seq lünka, 6002 kehtiva kalibratsiooniga rida. Pingeandmed on nüüd olemas filtri/dP/dt prototüübiks. [Notebook](../notebooks/session_2026-12-05.ipynb).
+- **Otsustasime:** hoida 05.12 algandmed Lab 3 kaustas, Lab 2-s viited; CSV-sid ei dubleerita. Kalibreerimata rõhku ei esitata kPa-na.
 - **Lahti:** ühesugused kalibreeritud katsed, filtri viivitus ja tuletis; klapi, doseerimise, UV LED/Mean Well LDD-350LW, komparaatori ja IRQ katsed. Täna neid ei tehtud.

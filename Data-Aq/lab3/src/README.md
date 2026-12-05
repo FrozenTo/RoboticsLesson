@@ -11,3 +11,13 @@ Selles kaustas hakatakse arendama **ainult Labor 3 uut** AtomS3R püsivara, mis 
 **Veel ei ole Lab 3 püsivara loodud ega riistvaral testitud.** Enne täitmist on vaja päris mähise toite- ja vooluandmeid, relee kontaktide ning õhupordi vooluta oleku mõõtmist, LED draiveri parameetreid, komparaatori ohutut väljunditaset ning vaba GPIO/IRQ viigu valikut.
 
 Varasem [Labor 2 100 Hz püsivara kavand](../../lab2/src/atom_pressure_100hz/) jääb puutumata. **Ära kasuta vana pumbakontrolli automaatselt doseerimiseks**: fail-safe, häire lukk ja päris pumbaoleku tagasiside tuleb eraldi teostada ja kontrollida.
+
+## 05.12.2026 — korduskasutatav 100 Hz mõõtetööriist
+
+Töötav püsivara ja CSV logija jäävad oma algsesse asukohta: [Lab 2 firmware](../../lab2/src/atom_pressure_100hz/) ja [capture_100hz.py](../../lab2/src/capture_100hz.py). Lab 3 algandmed salvestatakse nüüd `Data-Aq/lab3/data/`. Lab 3 juurest näiteks (pump OFF, voolik atmosfääril, GPIO5 füüsiliselt OPAMP väljundil):
+
+```powershell
+python ../lab2/src/capture_100hz.py --port COM4 --expect-config opamp --trial-id opamp_atm_03 --phase baseline --duration 30 --output data/opamp_atm_03.csv
+```
+
+See on rõhusignaali logija, mitte Lab 3 klapi/IRQ püsivara. Kontrolli cal_ok=1.

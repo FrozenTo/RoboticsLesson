@@ -10,3 +10,7 @@ Kui olemas on vähemalt üks **päriselt 100 Hz ajatemplitega** doseerimise rõh
 6. Joonistada tilga pindala/ruumala impulsi pikkuse vastu, 10 korduse keskmine ja hajuvus ning seos rõhukõvera pindalaga.
 
 **Praegune seis:** vajalikud Lab 3 ajatempliga tilga-, ummistuse- ja tühja süstla logid puuduvad. Labor 1 umbes 1,35 rida sekundis või Labor 2 ajatemplita logid ei tõenda 100 Hz dP/dt või IRQ reageerimiskiirust. Kunstlikke tulemusi ei genereerita.
+
+## 05.12.2026 — rõhusignaali pilootanalüüs
+
+[session_2026-12-05.ipynb](session_2026-12-05.ipynb) kasutab kuut Lab 3 [CSV-d](../data/) ning sisaldab ajatemplite kontrolli, pingegraafikuid, FFT/Welch ja esmast pinge-SNR-i. Lahtrid on ette valmistatud; arvuline kontroll tehti CSV-de põhjal eraldi. Doseerimise ja IRQ andmeid veel ei ole.

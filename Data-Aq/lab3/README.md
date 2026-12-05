@@ -1,7 +1,7 @@
 # Andmehõive: Labor 3 — Tilk ja IRQ
 
 
-> **Uuem seis 05.12.2026:** Lab 2 100 Hz firmware laaditi AtomS3R-ile, RAW/OPAMP rõhusignaalid mõõdeti FNIRSI-1013D-ga ning salvestati kuus CSV-d (18 007 rida, 0 seq lünka). [Katsepäevik](../lab2/docs/session_2026-12-05.md), [andmed](../lab2/data/), [analüüs](../lab2/notebooks/session_2026-12-05.ipynb). See annab Lab 3 filtrite arenduseks päris pingekõverad; dP/dt kPa/s vajab kehtivat kalibratsiooni (ainult 6002 rida on cal_ok=1). Klapi, tilga, LED-i, komparaatori ja IRQ füüsilisi katseid ei tehtud. Allpool olev 14.11 seis on ajalooline.
+> **Uuem seis 05.12.2026:** Lab 2 100 Hz firmware laaditi AtomS3R-ile, RAW/OPAMP rõhusignaalid mõõdeti FNIRSI-1013D-ga ning salvestati kuus CSV-d (18 007 rida, 0 seq lünka). [Katsepäevik](docs/session_2026-12-05.md), [andmed](data/), [analüüs](notebooks/session_2026-12-05.ipynb). See annab Lab 3 filtrite arenduseks päris pingekõverad; dP/dt kPa/s vajab kehtivat kalibratsiooni (ainult 6002 rida on cal_ok=1). Klapi, tilga, LED-i, komparaatori ja IRQ füüsilisi katseid ei tehtud. Allpool olev 14.11 seis on ajalooline.
 
 
 **Töömaht:** 30 tundi · **Hindamine:** 20 punkti · **Meeskond:** 3 tudengit  
@@ -19,12 +19,12 @@ Sama MG400 pumbakast peab täitma kahte vastastikku välistavat tööd: enne kla
 | --- | --- | --- | --- |
 | 1. Klapp ja impulss | 3/2 klapi vooluta asendi kontroll; relee ja kaitsediood; Atomi riistvarataimer; LED automaatne väljalülitus | Viis käsu pikkust, kümme kordust igaühe kohta; ostsilloskoobi mõõdetud impulsid ja viivitused | **Pole dokumenteeritud** |
 | 2. Tilga suurus | Vähemalt viis impulsi pikkust × kümme tilka; teise otsiku või rõhu katse; kaamera mõõtkava, vahetükid, ekraanimudelid | [`data/drops.csv`](data/drops.csv), [`data/placement.csv`](data/placement.csv), pildid, rõhukõverad ja [`docs/recipe.md`](docs/recipe.md) | **Mõõtmised puuduvad** |
-| 3. Filter ja dP/dt | Toores tuletis, libisev keskmine ja mediaanfilter, spektrid ning filtri müra ja viivitus | [`notebooks/`](notebooks/), samade 100 Hz rõhukõverate kontrollitud analüüs | **Vajab 100 Hz katseandmeid** |
+| 3. Filter ja dP/dt | Toores tuletis, libisev keskmine ja mediaanfilter, spektrid ning filtri müra ja viivitus | [`notebooks/`](notebooks/), samade 100 Hz rõhukõverate kontrollitud analüüs | **100 Hz pilootandmed olemas; filter/dP/dt veel tegemata** |
 | 4. Komparaator ja IRQ | Lävi + hüsterees Falstadis; LM358N komparaator; Atom IRQ; klapi väljalülitus, lukustatud alarm, `clear` | [`docs/latency.csv`](docs/latency.csv): 10× IRQ, 10× polling, 10 ummistust, 10 tühja süstalt, 30 normaalset tilka | **Pole mõõdetud** |
 
 ## Sõltuvused ja olemasolevad lähtefailid
 
-- [Andmehõive Lab 2](../lab2/README.md): MPX5700AP, parandatud LM358P skeem, [pumbajuhtimise ülevaade](../lab2/docs/pump_control.md), [100 Hz püsivara kavand](../lab2/src/atom_pressure_100hz/). **100 Hz püsivara ei ole veel füüsiliselt kontrollitud**; puudu on võrreldavad `raw/opamp` logid ja pooliku haarde ajatemplid.
+- [Andmehõive Lab 2](../lab2/README.md): MPX5700AP, parandatud LM358P skeem, [pumbajuhtimise ülevaade](../lab2/docs/pump_control.md), [100 Hz püsivara kavand](../lab2/src/atom_pressure_100hz/). **100 Hz püsivara kontrolliti 05.12 päris seadmel**; pilootlogid Lab 3 data kaustas. Võrreldav kalibreeritud 30+30 ja pooliku haarde ajatemplid veel puuduvad.
 - [Nutilahendused Lab 2](../../Nutilahendused/lab2/README.md): side ja veebiliidese kontekst. Lab 3 Atomi lehe nupud ning alarmi kaudu roboti peatamine tuleb veel kooskõlastada.
 - 3D printimine: süstlahoidik, rõhukindel õhuühendus, kaamera nihe `tool_offsets.md`, mõõteskaalaga tilgaplaat ja päris mõõtudega Atomi ekraanimudel. **Lab 3 faile ega kinnitatud mudeleid repo hetkeülevaates ei olnud**; seni kasutada laual olevat statiivi vaid juhul, kui see on füüsiliselt ohutu.
 - Riistvara: klapi mähise pinge/vool, relee kontaktide ühendus vooluta olekus, LED draiveri parameetrid ja vaba ADC/IRQ viik **tuleb mõõta/kinnitada enne skeemi ja püsivara lõplikku valikut**.
@@ -33,7 +33,7 @@ Sama MG400 pumbakast peab täitma kahte vastastikku välistavat tööd: enne kla
 
 - [`checklist.md`](checklist.md) — nõuded, kontrollid ja tegelik täitmise seis.
 - [`src/`](src/) — eraldi Lab 3 püsivara, riistvarataimer, käsud, IRQ ja logija; esialgu alles planeeritud.
-- [`data/`](data/) — ainult päistega tabelimallid; katsetulemusi ei ole sisestatud.
+- [`data/`](data/) — kuus päris 100 Hz rõhusignaali pilootfaili ja eraldi päistega tilga/paigutuse mallid; tilgakatseid pole veel tehtud.
 - [`notebooks/`](notebooks/) — filtreerimise, tuletise, FFT ja katseandmete võrdlemise ülesanded.
 - [`docs/bom.md`](docs/bom.md), [`docs/recipe.md`](docs/recipe.md), [`docs/latency.csv`](docs/latency.csv), [`docs/development-log.md`](docs/development-log.md) — dokumentatsioon ja mõõtmisvormid.
 
