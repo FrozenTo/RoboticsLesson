@@ -99,3 +99,8 @@ Labor 2 võimendi **füüsilised pingemõõtmised, skeemid ja Falstadi simulatsi
 ## Python/Jupyter järelkontroll 05.12.2026
 
 [Notebook](../notebooks/pressure_analysis.ipynb) arhiiviosa 4 lahtrit käivitati, salvestati stdout. CSV arvuliste veergude ülekandel kontrollsummad klappisid. Raw 129 ja 983 rida, 740 ms mediaan; esimeses 30 ADC std 12,965 ja 9,630 LSB, pinge std 12,042 ja 7,040 mV. 25.10 145 rida, 263–2879 mV, esimese 14 pinge std 11,233 mV. A=1+37/108,5=1,341014, 125,067→93,263 Pa/LSB; ainult ideaalse kvantimise suhe 2,549 dB. Uus võrdlusfail puudub, tingimuslik võrdlusanalüüs käivitamata. Ei ole uus füüsiline mõõtmine.
+
+
+## 05.12.2026 — õhtune päris 100 Hz mõõteseeria (uuem seis)
+
+Kuus CSV-d on nüüd repos ja kontrollitud. 18 007 rida, 0 seq lünka, keskmine 100 Hz; nelja faili cal_ok=0. [Täpsed andmed, aknad ja piirangud](session_2026-12-05.md). Atmosfäär 5–25 s: RAW 859,910 ±11,157 mV (std), OPAMP 979,461 ±15,066 mV (std). Vpp 71/76 mV CSV-s, ostsilloskoobi eraldi AC katses 54/78 mV. Nominaalne Hann FFT: suurim mitte-DC bin 4,25/22,75 Hz; müraallikaid pole tuvastatud. Vaakum 0–2 s baseline, 13–18 s plateau: illustratiivne pinge-SNR 34,02/33,11 dB. Eri algtingimused ja RAW kalibratsiooni puudumine ei luba järeldada lõplikku SNR muutust. [Uus notebook](../notebooks/session_2026-12-05.ipynb) sisaldab pingegraafikuid, FFT/Welch ja arvutusi; lahtrid on ette valmistatud, GitHubi CSV-de arvuline kontroll tehti eraldi. Varasemad arhiivitulemused jäävad alles.
