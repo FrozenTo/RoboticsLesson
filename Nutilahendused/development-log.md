@@ -132,3 +132,11 @@
 
 ### Märkus Labor 1 kohta
 - Labor 1 captive portal, `latency.csv` ja `pick_test.csv` tulemused jäid Labor 1 ajal mõõtmata/tegemata; nende 3-realised selgitused lisati `Nutilahendused/lab1/README.md` faili ning `First diagram.drawio` lahknevus (WiFi vs USB serial) dokumenteeriti ausalt.
+
+
+## 05.12.2026 — kohal: Toomas (teised kohalolijad kinnitamata)
+
+- Tegime: klaasi üleviimise katse I3 ja J3 vahel; esialgu robot ei tabanud õigesti, seejärel rakendasime nelja punkti kalibreerimise ja muutsime klaasi Z väärtuseks −151,1 mm.
+- Juhtus: pärast parandust õnnestusid kõik 10 tõstmist ja asetust (10/10). [CSV](lab1/docs/pick_test.csv), [kalibreerimine](../3d-printing/lab2/docs/grid_reconciliation.md).
+- Otsustasime: kasutame tegelikult mõõdetud ruudustikku, mitte varasema malli koordinaate.
+- Lahti: kiirus, R, lähenemis-Z ja täpne suund jäid selles katses logimata; 20 klaasi refit-katse eraldi.
