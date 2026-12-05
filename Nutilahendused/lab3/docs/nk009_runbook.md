@@ -78,8 +78,9 @@ Record `FPS` and `kbps` for both cameras in `Nutilahendused/lab3/README.md`.
 ---
 
 ## 6. After 48 Hours (`2026-12-07 09:05 UTC`)
-Copy `/home/daniel/tunnel_logger/tunnel_48h.csv` from `Narva-VPN3` into `Nutilahendused/lab3/data/tunnel_48h.csv`, run:
-```bash
-python3 /home/daniel/tunnel_logger/summarize_tunnel.py
-```
-and paste the uptime %, outage count, and longest outage (seconds) into `Nutilahendused/lab3/README.md`.
+1. On a machine with SSH access to `Narva-VPN3` (`daniel` or `toomas` via `sudo`), copy `/home/daniel/tunnel_logger/tunnel_48h.csv` from `Narva-VPN3` into `Nutilahendused\lab3\data\tunnel_48h.csv` (and commit/push it so `NK-009` gets it via `git pull`).
+2. Run the summary script directly from this repo (no droplet access needed):
+   ```powershell
+   python Nutilahendused\lab3\src\summarize_tunnel.py Nutilahendused\lab3\data\tunnel_48h.csv
+   ```
+3. Paste the printed uptime %, RTT min/avg/max, outage count, and longest outage (seconds) into `Nutilahendused/lab3/README.md`.
