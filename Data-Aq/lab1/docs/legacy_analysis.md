@@ -11,7 +11,7 @@ Arvutused tehti CSV tegelikest ridadest. Standardhälve on valimi standardhälve
 
 Püsivara 12 × 20 ms keskmistamine + 500 ms väljastuspaus = vähemalt 740 ms, umbes 1,35 Hz. Hosti ajatemplid kinnitavad seda. Nõutud 100 Hz / 1000±5 rida 10 sekundis ei ole nende failidega täidetud. Arvutatud Nyquisti piir 1,35/2 ≈ 0,68 Hz, seega 50 Hz, mootori ja servode spektrit ei saa taastada. 100 Hz puhul on 50 Hz Nyquisti piiril, vajab eraldi sobivat proovivõttu/allikate väljalülitamise kontrolli; kunstlikku ajatelge ei genereerita.
 
-Graafikud: [15:43](../../lab2/notebooks/lab1_raw_154318.svg), [16:47](../../lab2/notebooks/lab1_raw_164737.svg); [Labor 2 analüüsimärkmik](../../lab2/notebooks/pressure_analysis.ipynb). [Lab 1 järelanalüüsi notebook](../notebooks/legacy_review.ipynb) kordab tabeli arvutusi ja joonistab hostiajaga graafikud. See on käivitatav lähtekood; 05.12 tabel arvutati otse CSV-st, notebooki Python-kernelit selle muudatuse ajal ei käivitatud.
+Graafikud: [15:43](../../lab2/notebooks/lab1_raw_154318.svg), [16:47](../../lab2/notebooks/lab1_raw_164737.svg); [Labor 2 analüüsimärkmik](../../lab2/notebooks/pressure_analysis.ipynb). [Lab 1 järelanalüüsi notebook](../notebooks/legacy_review.ipynb) kordab tabeli arvutusi ja joonistab hostiajaga graafikud. 05.12 järelkontrollil käivitati Python/Jupyter analüüs kontrollsummadega kinnitatud CSV veergudel ja väljund salvestati notebooki; hosti intervallid 2–1480 ja 1–1482 ms. Algandmed jäid muutmata.
 
 ## Mõõtmata nõuded (miks / mida näitaks / mida teame)
 - 100 Hz: vana püsivara oli aeglane; vajalik dünaamika ja müra hindamiseks; 1,35 Hz on logitud, Lab 2 USB transport töötas hiljem, kuid G5 oli lahti.

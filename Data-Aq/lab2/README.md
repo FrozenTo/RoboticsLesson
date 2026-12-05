@@ -381,3 +381,6 @@ Parandatud skeemi saab Falstadi uuesti importida failist [`docs/falstad-correcte
 
 Märkus mõõtelogide kohta: Lab 2 logides nähtavaid umbes `300 mV` väärtusi ei kasutata automaatselt toore MPX5700AP minimaalse sisendpingena. Toore anduri vahemik `~0,345–2,30 V` pärineb varasematest otsestest andurimõõtmistest; parandatud astme enda alumine väljundsiht on `~0,30 V`. Logi konfiguratsioon tuleb enne toore anduri kalibreerimiseks kasutamist eraldi kinnitada.
 
+## 05.12 lõplik dokumentide järelkontroll
+
+[Gain'i täpsustus](docs/gain_review_2026-12-05.md), [käivitatud arhiivianalüüsi notebook](notebooks/pressure_analysis.ipynb), [USB logija üleandmine](docs/handoff_2026-11-14_csv_logger.md). 14.11 USB test G5 lahti; 05.12 kood A≈1,341014, mitte mõõdetud gain. 129+983 raw kirjet ja 145 teadmata konfiguratsiooniga kirjet ei ole 30+30 kontrollitud 100 Hz katset. Puuduvad mõõtmised põhjendatud; ei nõuta uue riistvara ühendamist dokumentatsiooni järelkontrolliks.

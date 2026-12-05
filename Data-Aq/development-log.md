@@ -45,3 +45,7 @@ uses M5Unified instead. No firmware was uploaded.
 - **Juhtus:** 129 ja 983 mõõterida, mediaanintervall ~740 ms; 12×20 ms + 500 ms seletab 1,35 Hz. README absoluutnäitude aritmeetika korrigeeritud 315−96=219 ja 29−96=−67 kPa. Vanad +230/−74 jäävad ajaloolise märkusena.
 - **Otsustasime:** mitte nimetada hostiaega 100 Hz proovivõtuks ega märgistamata ADC kõikumist pump ON/OFF müraks. Lisatud tegelikud arvutused, allikad ja puuduvate mõõtmiste põhjendused.
 - **Lahti:** kinnitada tegelikud osalejad, tellimus, toide, 100 Hz, multimeetri võrdlus, pumba DO ajalugu ja 500 ms ohutu seiskumine. Uusi füüsilisi katseid 05.12 selle dokumendi muutmisel ei tehtud.
+
+## 05.12.2026 — Sergei / ChatGPT, Labor 1 Jupyter järelkontroll
+
+Käivitasime arhiivistatistika kahe CSV kontrollsummadega kinnitatud arvulistel veergudel, säilitasime notebooki väljundi (129 ja 983 rida, mediaan 740 ms, 1,351 Hz). Uusi mõõtmisi ei tehtud, toorandmeid ei muudetud. [Notebook](lab1/notebooks/legacy_review.ipynb), [analüüs](lab1/docs/legacy_analysis.md).

@@ -1,12 +1,12 @@
 # Andmehõive Labor 2 — eraldi AtomS3R 100 Hz püsivara
 
-**See ei asenda ega muuda Nutilahendused Labor 1 programmi.** Failid on üksnes `Data-Aq/lab2/src/atom_pressure_100hz/` sees. Füüsilise seadmega ei ole uut püsivara veel kompileeritud ega mõõdetud.
+**See ei asenda ega muuda Nutilahendused Labor 1 programmi.** Failid on üksnes `Data-Aq/lab2/src/atom_pressure_100hz/` sees. 14.11 töötas olemasolev 230400 baud DATA/USB voog lahtise G5-ga; kinnitatud rõhukatsed puuduvad. 05.12 lähtekoodis muudeti gain'i, selle variandi kompileerimine, upload ja füüsiline kontroll pole tõendatud.
 
 ## Mis muutub
 
 - Mõõtmine toimub `micros()` ajastiga kavandatud **10 ms intervalliga (100 Hz)**, mitte 12 näidu keskmisena koos 500 ms pausiga. Tegelik sagedus ning jadaliidese kaod tuleb riistvaraga mõõta.
 - `DATA,t_ms,seq,config,adc,voltage_mv,p_abs_kpa,p_gauge_kpa,cal_ok` väljastatakse igal proovivõtuhetkel (kahekanalilises režiimis kaks rida ühe järjestusnumbri kohta).
-- `raw`: MPX5700AP väljundi otsene mõõtmine; `opamp`: parandatud LM358P skeemi väljund, pöördteisendus **Rf=37 kΩ, Rg=100 kΩ, Vref=0,467 V**.
+- `raw`: MPX5700AP väljundi otsene mõõtmine; `opamp`: parandatud LM358P skeemi väljund, pöördteisendus **Rf=37 kΩ, Rg=100 kΩ + hinnanguline 8,5 kΩ, Vref=0,467 V; A≈1,341014** (arvutuslik).
 - Rõhu nullimiseks mõõdetakse pärast alustamist **50 lugemit**, eeldusel, et pump on välja lülitatud ja andur näeb atmosfäärirõhku. Kui arvutatud atmosfäär ei jää vahemikku 80–110 kPa, on `cal_ok=0` ning rõhuväärtusi ei tohi lugeda kehtivateks.
 - Säilitatud on `GET_CHAR`, `CHAR=`, `PRINT=` protokoll ja lühike/kahekordne/pikk nupuvajutus koos Preferences salvestusega. Ekraani uuendatakse harvemini, et 100 Hz väljastamist vähem takistada.
 - **Ei ole automaatset pumbajuhtimist** ega tõrkeohutuse garantiid. Vanad pumbaskriptid on eraldi ega muutu.

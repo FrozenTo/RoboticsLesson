@@ -72,7 +72,7 @@ Need on **ideaalmudeli arvutused**, mitte mõõdetud resolutsioon ega SNR. Tegel
 - SNR nõuab vähemalt samal rõhueksperimendil määratud **baseline** ja **plateau** piirkondi ning usaldusväärset pinge-rõhu kalibreeringut mõlemas konfiguratsioonis; sama impulsi puhul on soovitatav samaaegne kahekanaliline salvestus.
 - Õppejõu ülesanne nõuab vähemalt **30 impulssi mõlemas konfiguratsioonis**. Säilinud failid ei sisalda selliselt tuvastatud 30 + 30 võrdluskatset.
 
-[Analüüsi notebook](../notebooks/pressure_analysis.ipynb) sisaldab päris logide graafikuid ja arvutusi ning ettevalmistatud kontrolli tulevasele 100 Hz mõõtefailile. Uut püsivara ei käivitatud ega paigaldatud.
+[Analüüsi notebook](../notebooks/pressure_analysis.ipynb) sisaldab päris logide graafikuid ja arvutusi ning ettevalmistatud kontrolli tulevasele 100 Hz mõõtefailile. 14.11 USB test olemasoleva püsivaraga õnnestus lahtise G5-ga; uut 05.12 varianti ei laaditud ega kontrollitud.
 
 ## 7. Järeldus
 
@@ -80,7 +80,7 @@ Labor 2 võimendi **füüsilised pingemõõtmised, skeemid ja Falstadi simulatsi
 
 ## 8. Kasutatud kood ja andmete päritolu
 
-Kõik uued CSV koopiad, graafikud ja notebook asuvad **ainult `Data-Aq/lab2` all**. `Nutilahendused`, `MG400 python apps` ning `Data-Aq/lab1` failid on muutmata.
+14.11 analüüsi CSV koopiad ja graafikud lisati Lab 2 alla; 05.12 Lab 1 dokumentatsioon/notebook täiendati eraldi, toorandmed jäid muutmata.
 
 
 ## 05.12.2026 — täpsustus ja puuduvate mõõtmiste põhjendus
@@ -95,3 +95,7 @@ Kõik uued CSV koopiad, graafikud ja notebook asuvad **ainult `Data-Aq/lab2` all
 | Kolme tööpunkti täpsed sisend-väljundpaarid | sisendid ja väljundid mõõdetud eri hetkedel | gain ja lineaarsus | arvutuslik võrdlustabel gain_review dokumendis |
 
 14.11 USB proov on kirjeldatud [handoff dokumendis](handoff_2026-11-14_csv_logger.md). 100 Hz mõõtesagedust ja andmekadu ei ole veel kinnitatud päris ühendatud anduriga.
+
+## Python/Jupyter järelkontroll 05.12.2026
+
+[Notebook](../notebooks/pressure_analysis.ipynb) arhiiviosa 4 lahtrit käivitati, salvestati stdout. CSV arvuliste veergude ülekandel kontrollsummad klappisid. Raw 129 ja 983 rida, 740 ms mediaan; esimeses 30 ADC std 12,965 ja 9,630 LSB, pinge std 12,042 ja 7,040 mV. 25.10 145 rida, 263–2879 mV, esimese 14 pinge std 11,233 mV. A=1+37/108,5=1,341014, 125,067→93,263 Pa/LSB; ainult ideaalse kvantimise suhe 2,549 dB. Uus võrdlusfail puudub, tingimuslik võrdlusanalüüs käivitamata. Ei ole uus füüsiline mõõtmine.

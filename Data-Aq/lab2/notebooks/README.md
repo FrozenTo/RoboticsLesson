@@ -9,3 +9,5 @@ Notebook teeb praegu kolm asja: (1) kontrollib säilitatud 145 mõõterida; (2) 
 Vanad arvulised logid on teise aine kaustas alles. Neid ei tohi automaatselt ümber nimetada Labor 2 tugevdatud signaali mõõtmisteks. `data/README.md` kirjeldab taastatud CSV päritolu.
 
 **Sõltuvused:** `pip install numpy pandas matplotlib scipy jupyterlab`. Notebook ei juhi füüsilist robotit ega muuda väljaspool Labor 2 kausta faile.
+
+**05.12 järelkontroll:** notebooki neli arhiivianalüüsi lahtrit käivitati Python/Jupyter kernelis repo CSV-de kontrollitud veeruprojektsioonidel. Väljundid salvestatud; kolm SVG graafikut viidatud otse. Tulevase võrdlusfaili plokk on eraldi ja käivitamata, sest fail puudub. Uuendatud arvutus kasutab 5,01 V ja lähtekoodi suhet 37/108,5 (A=1,341014), ideaalne 125,067 → 93,263 Pa/LSB.

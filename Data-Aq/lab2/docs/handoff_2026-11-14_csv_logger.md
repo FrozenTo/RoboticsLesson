@@ -29,7 +29,7 @@
 ## Oluline: kohalik muudatus vs GitHub
 
 - **Tänase töö logi on GitHubis siin dokumendis.**
-- `src/capture_100hz.py` **parandus tehti kasutaja lokaalses töökaustas `C:\RoboticsLesson`**, mitte GitHubi kaudu. Selle faili GitHubi versioonis võivad veel olla vanad DTR/RTS käsud. Enne `git pull` / sünkroonimist kontrolli `git status` ja võrdle diff'i; **ära kirjuta kohalikku töötavat muudatust üle**.
+- `src/capture_100hz.py` **parandus tehti kasutaja lokaalses töökaustas `C:\RoboticsLesson`**, mitte GitHubi kaudu. Hiljem samal päeval salvestati parandus GitHubi commit'is [38f480d](https://github.com/FrozenTo/RoboticsLesson/commit/38f480d23641d82156559ea0b75141f634d80a4c); 05.12 kontrolliti, et `timeout=2` on main-is ja vanu eraldi DTR/RTS seadeid enam ei ole. Enne `git pull` / sünkroonimist kontrolli `git status` ja võrdle diff'i; **ära kirjuta kohalikku töötavat muudatust üle**.
 - `logs/usb_test_04.csv` asub **lokaalselt**, kui fail tekkis edukalt. Seda pole siinse dokumentatsiooni loomisega GitHubi üles laaditud.
 - Sama nimega CSV-d logija ei kirjuta üle (`Refusing to replace existing data`). Järgmise proovi korral kasuta uut nime. Sulge Arduino IDE Serial Monitor ja miniterm enne Pythoniga COM4 avamist.
 - Ära pühenda katse-CSV-d pärisandmete hulka ega arvuta sellest SNR-i.
@@ -43,7 +43,7 @@
 
 ## Järgmise töökorra sammud
 
-1. Ava `C:\RoboticsLesson` VS Code'is ja vaata `git status` ning `git diff -- Data-Aq/lab2/src/capture_100hz.py`; säilita töötav lokaalne parandus ja loo sellele eraldi commit, kui see on üle kontrollitud.
+1. Ava `C:\RoboticsLesson` VS Code'is ja vaata `git status` ning `git diff -- Data-Aq/lab2/src/capture_100hz.py`; säilita kõik lokaalsed muudatused; logija parandus on main-is juba olemas.
 2. Kontrolli kohalikku `Data-Aq/lab2/logs/usb_test_04.csv`: mitu rida, kas `t_ms` vahed on ~10 ms ja `config` sisaldab `raw`; märgista prooviandmed **invalid/disconnected ADC**. Vajadusel tee eraldi puhas ühendustest.
 3. Enne päris mõõtmisi määra ning dokumenteeri Atomi ADC füüsiline sisend ja mõlema konfiguratsiooni tegelik ühendus; kontrolli LM358 väljundpinget multimeetriga, nii et **G5 ei saaks üle 3,3 V**. Alles pärast seda ühenda ja kogu päris mõõtmised.
 4. Salvestada Labor 2 nõude järgi sama pumba tingimustega **vähemalt 30 impulssi raw- ja 30 opamp-konfiguratsioonis**, ajatemplite ja õigete `config` väärtustega. Ära nimeta lahtist G5-proovi päris `raw` andmeteks. Säilita algsed CSV-d muutmata.

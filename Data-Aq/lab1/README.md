@@ -265,3 +265,7 @@ Repos on kaustas `data-acquisition/lab1/`: `src/` püsivara ja logijaga, `data/`
 * Mida järgmine labor peaks enne alustamist teadma: vana logi ei ole 100 Hz, 5,06 V on koodikonstant; vt [anduri valik](docs/sensor_choice.md).
 
 ### Tagasiside
+
+## Järelkontroll 05.12
+
+[Notebook](notebooks/legacy_review.ipynb) sisaldab salvestatud Python/Jupyter väljundit, [graafikud ja mõõtmata nõuete selgitused](docs/legacy_analysis.md). Ei väida 100 Hz mõõtmist ega ON/OFF müra, sest ajalooline logi on 1,351 Hz ja DO olekud puuduvad.

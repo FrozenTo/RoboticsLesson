@@ -78,3 +78,9 @@
 ## 05.12.2026 — kohal: Daniel (100 Hz püsivara võimenduse parandus)
 * **Tegime:** Uuendasime failis `Data-Aq/lab2/src/atom_pressure_100hz/src/main.cpp` võimenduse tagasiside suhte `kFeedbackRatio` väärtuselt `37.0 / 100.0` (võimendus `1,37`) väärtusele `37.0 / (100.0 + 8.5)` (tegelik võimendus `~1,341`, arvestades `B100K` potentsiomeetri liuguri ~`8,5 kΩ` takistust, vt `docs/gain_review_2026-12-05.md`).
 * **Märkus:** Muudatus ei ole veel füüsilisel AtomS3R-il üle mõõdetud; riistvaraline 100 Hz `30 + 30` pulsside korduskatse jääb järgmisse laborisse.
+
+## 05.12.2026 — Sergei / ChatGPT, arhiivianalüüsi kontroll
+
+- Käivitasime 4 Jupyter arhiivilahtrit kontrollsummadega kinnitatud CSV veergudel. Väljundid salvestatud, 1257 ajaloolist rida kokku. 25.10 esimese 14 std 11,233 mV; 1,341014 ja 93,263 Pa/LSB arvutused kinnitatud. [Notebook](../notebooks/pressure_analysis.ipynb).
+- 14.11 logija paranduse commit on main-is; gain'i lähtekoodi muutuse ja varasema aruande vastuolu parandatud.
+- Ei käivitatud robotit ega laetud püsivara; 30+30/SNR/FFT ja poolik haare jäävad mõõtmata, põhjendused signaalianalüüsis. Võrdlusplokk käivitamata, fail puudub.

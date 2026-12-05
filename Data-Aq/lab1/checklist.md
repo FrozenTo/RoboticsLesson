@@ -12,17 +12,17 @@
 
 ## 0. Projekti algseadistus
 
-- [O] Loo repos kaust `Data-Aq/lab1/`
-- [O] Kopeeri labori ülesanne faili `README.md`
-- [O] Loo vajalik kaustastruktuur:
+- [x] Loo repos kaust `Data-Aq/lab1/`
+- [x] Kopeeri labori ülesanne faili `README.md`
+- [x] Loo vajalik kaustastruktuur:
   - [x] `src/`
   - [x] `data/`
   - [x] `notebooks/`
   - [x] `docs/`
-- [O] Kontrolli, et projekti `Data-Aq/AGENTS.md` on olemas (tegelik asukoht).
-- [O] Lisa arenduspäevik
-- [O] Pane kirja meeskonnaliikmed
-- [/] Pane kirja tegelikult kasutatavad vahendid ja tarkvara
+- [x] Kontrolli, et projekti `Data-Aq/AGENTS.md` on olemas (tegelik asukoht).
+- [x] Lisa arenduspäevik
+- [x] Pane kirja meeskonnaliikmed
+- [ ] Pane kirja tegelikult kasutatavad vahendid ja tarkvara
 - [ ] Lepi Nutikate Lahenduste L1 meeskonnaga kokku tähe saatmise kanal
 
 ### MG400 ühenduse test: 192.168.2.6 teise LAN-pordi kaudu ei töötanud. LAN1 kaudu töötas ühendus aadressiga 192.168.1.6, seega kasutame edaspidi seda.
@@ -594,3 +594,6 @@ Ole valmis seletama:
 ## 05.12.2026 — tõendusmaterjali kontroll
 
 Algseadistuse märgitud punktide tõend: [README](README.md), olemasolevad kaustad, [AGENTS.md](../AGENTS.md), [arenduspäevik](../development-log.md). Füüsiliste katsete ruudud jäävad märkimata kuni tõendini; [järelanalüüs](docs/legacy_analysis.md), [anduri valik](docs/sensor_choice.md), [pumbajuhtimine](docs/pump_control.md) ja [BOM](docs/bom.md) annavad osalise dokumentatsiooni. Ükski mõõtmata katse ei ole märgitud tehtuks.
+
+
+05.12 järelkontroll: [README](README.md), [BOM](docs/bom.md), [anduri valik](docs/sensor_choice.md), [notebook](notebooks/legacy_review.ipynb) ja [päevik](../development-log.md) on olemas. Füüsilisi mõõtmisi ei märgita tehtuks.

@@ -4,7 +4,7 @@ See kaust sisaldab **eraldi koopiaid ja uusi abiprogramme ainult Andmehõive Lab
 
 ## Failid
 
-- [`atom_pressure_100hz/`](atom_pressure_100hz/) — **uus, eraldi Lab 2 püsivara** AtomS3R jaoks, 10 ms proovivõtuajastiga; algne tähevalik ja `GET_CHAR` / `PRINT` protokoll on säilitatud. Sisaldab `raw` ja `opamp` režiime, kalibreerimist ning valikulist kahe kanali lugemist (teine ADC viik vaikimisi keelatud). **Riistvaral testimata.**
+- [`atom_pressure_100hz/`](atom_pressure_100hz/) — **uus, eraldi Lab 2 püsivara** AtomS3R jaoks, 10 ms proovivõtuajastiga; algne tähevalik ja `GET_CHAR` / `PRINT` protokoll on säilitatud. Sisaldab `raw` ja `opamp` režiime, kalibreerimist ning valikulist kahe kanali lugemist (teine ADC viik vaikimisi keelatud). **14.11 USB/DATA voog kontrollitud lahtise G5-ga; päris rõhukatsed ja 05.12 gain'i muudatus riistvaral kinnitamata.**
 - [`capture_100hz.py`](capture_100hz.py) — arvutipoolne CSV logija just uue püsivara `DATA`-ridade jaoks, salvestab seadme enda `t_ms`, `seq` ja `config` väärtused. Pumba olekut ei mõelda juurde.
 - `atom_pressure_original/src/main.cpp` ja `atom_pressure_original/platformio.ini` — **muutmata koopiad** AtomS3R rõhumonitorist, mis asub kaustas [Nutilahendused/lab1/sketch_sep12a](../../../Nutilahendused/lab1/sketch_sep12a). Need on lähtepunkt, **mitte valmis Lab 2 püsivara**: vanas koodis on umbes 12 mõõtmist × 20 ms ja 500 ms paus, üks ADC kanal ning ilma op-amp teisenduse või `config` andmeväljata.
 - `convert_tool_log.py` — ekspordib olemasoleva 25.10.2026 monitorilogi kontrollitavaks CSV-ks kausta `../data/`, jättes puuduva aja ja pumba oleku tühjaks ning konfiguratsiooni `unverified`.
