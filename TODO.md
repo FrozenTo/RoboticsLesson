@@ -28,10 +28,10 @@
 
 ### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / measurements still needed for maximum marks
 - [x] Redraw L1 `First diagram.drawio` to show USB serial; add letter/channel/page and measurement-limit docs.
-- [ ] Re-flash AtomS3R with the updated `Nutilahendused/lab2/firmware/src/main.cpp` (HTTP Basic Auth + real `drawPng`/`drawJpg` return check + no hardcoded AP password).
+- [x] Re-flash AtomS3R with the updated firmware (`05.12.2026`, HTTP Basic Auth + real `drawPng`/`drawJpg` return check + no hardcoded AP password + Lab 3 hardware timers verified on `COM4`).
 - [x] Document saved Full / Full sequence in station v1.9.4; explicitly refuse unvalidated remote motion and dry-run instead of false done.
-- [x] Add source-level TTL, result, password and busy checks and offline server tests (not run).
-- [ ] Validate L1 drawer and preset completion reporting locally with an operator before enabling remote motion; run server tests, compile/flash firmware and deploy reviewed server changes.
+- [x] Add source-level TTL, result, password and busy checks and run offline server tests (`5/5 OK`) + deploy reviewed `server.py` to `Narva-VPN3` (`postkontor.service` active).
+- [ ] Validate L1 drawer and preset completion reporting locally with an operator before enabling remote motion.
 - [x] Mobile-data (4G+, WiFi off, no VPN) HTTPS screenshot of `https://narva3.roboarena.org` + honest `ATOM SILENT / OFFLINE (>30s)` banner added (`Nutilahendused/lab2/docs/screenshots/phone_postkontor_mobile_data.jpg`).
 - [ ] **L1:** captive portal, direct image upload and upload time, three demonstrated letters with measured dimensions, 30 button trials with three timestamps (common clock for cross-device differences); verify basic 10-transfer test speed and poses where possible.
 - [ ] **L2:** Measure latency (30 messages at `1 s` and `5 s` polling, without and with cameras), camera delay/FPS/bandwidth, and run mid-job disconnect (3×) tests; verify invalid/expired work refusal, Atom unplug/silence and server rebuild time.
@@ -57,8 +57,8 @@
 
 ## B. Remaining for Smart Solutions Lab 3 (`smart-solutions-lab3`)
 
-- [x] **AtomS3R Lab 3 firmware & docs (`Nutilahendused/lab3/firmware/` + `docs/atom_page.md`):** Solenoid valve (`VALVE_PIN=2`) + UV LED (`UV_LED_PIN=1`) with ESP32 `esp_timer` hardware auto-shutoff timers + JSON serial commands + Basic Auth — compile-verified with PlatformIO. *(Still needs flashing & wiring test once valve + UV LED are connected.)*
-- [x] **Disconnect safety watchdog & measurement scripts (`Nutilahendused/lab3/src/`):** Added `disconnect_watchdog.py`, `measure_latency.py`, `measure_cameras.py`, `docs/bom.md`, and updated `Nutilahendused/AGENTS.md`.
+- [x] **AtomS3R Lab 3 firmware & docs (`Nutilahendused/lab3/firmware/` + `docs/atom_page.md`):** Solenoid valve (`VALVE_PIN=2`) + UV LED (`UV_LED_PIN=1`) with ESP32 `esp_timer` hardware auto-shutoff timers + JSON serial commands + Basic Auth — flashed to AtomS3R and verified live on `COM4` (`05.12.2026`). *(Oscilloscope pin/coil test pending physical relay/LED wiring.)*
+- [x] **Disconnect safety watchdog, measurement scripts, address plan, topology PNG, 2/3 traceroutes & `CHECKLIST.md`:** Added & unit-tested (`4/4 OK` in `test_lab3_tools.py`).
 - [ ] **48-hour tunnel log:** Running cleanly (`331/331 = 100.00%` uptime at 0.92 h, `0` outages). After `2026-12-07T09:05Z`, export `/home/daniel/tunnel_logger/tunnel_48h.csv` from `Narva-VPN3` to `Nutilahendused/lab3/data/tunnel_48h.csv` and record `summarize_tunnel.py` results.
 - [ ] **Router & `docs/routing.md`:** Deploy dedicated lab router (static DHCP leases, change default password), add `NK-009` `route print` + router routing table (1 sentence per row), and 3 `tracert` predictions vs actuals (robot, droplet, internet).
 - [ ] **VPN tests:** Measure auto-reconnect time after router/`NK-009` reboot; break one route on purpose (prediction vs actual).
