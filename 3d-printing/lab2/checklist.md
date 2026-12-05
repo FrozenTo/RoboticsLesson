@@ -14,16 +14,18 @@
 
 Mõõda nihikuga:
 
-- [O] AtomS3
-- [O] Polükarbonaatklaas — 24 × 24 × 2 mm
-- [ ] Akumoodul
+- [x] AtomS3R — 24,10 × 24,10 × 13,05 mm
+- [x] Polükarbonaatklaas — 29,67 × 29,67 mm ja 29,58 × 29,67 mm; mõõdetud paksus 1,55 mm; töömõõt 29,7 × 29,7 mm
+- [x] Akumoodul — 24,10 × 24,06 × 18,00 mm
+
+Mõõdetud 05.12.2026, vt [docs/layout.md](docs/layout.md). Varasem klaasi 24 mm eeldus on parandatud. Prinditud pesade tegelikud mõõdud vajavad veel kontrolli.
 
 Fusionis:
 
 - [ ] Lisa mõõdud parameetritena.
-- [ ] Dokumenteeri tegelikud mõõdud.
-- [ ] Märgi üles ühikud.
-- [ ] Lisa mõõtmistulemused `docs/layout.md`-i.
+- [x] Dokumenteeri tegelikud mõõdud.
+- [x] Märgi üles ühikud.
+- [x] Lisa mõõtmistulemused `docs/layout.md`-i.
 
 ## 3. Protsess ja paigutus
 
