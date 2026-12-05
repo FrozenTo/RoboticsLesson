@@ -1,11 +1,11 @@
-test,above_source,source,above_finished,finished,picked_up,placed_correctly,note
-1,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-2,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-3,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-4,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-5,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-6,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-7,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-8,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-9,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
-10,"X=318 Y=234 Z=-113 R=38","X=318 Y=234 Z=-163 R=38","X=318 Y=-187 Z=-118 R=38","X=318 Y=-187 Z=-163 R=38",,,
+test,above_source,source,above_finished,finished,picked_up,placed_correctly,note,cell_pair,glass_z_mm
+1,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+2,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+3,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+4,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+5,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+6,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+7,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+8,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+9,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
+10,,,,,yes,yes,"05.12.2026; operaatori kinnitus pärast kalibreerimist; täpsed asendid, suund ja kiirus ei ole logitud",I3/J3,-151.1
