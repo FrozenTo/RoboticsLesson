@@ -4,7 +4,7 @@
 
 ### Meeskonna mõõtmistulemused — 05.12.2026
 
-Õppejõu tagasiside järel mõõtsime tegelikud detailid nihikuga: klaas 1 — 29,67 × 29,67 mm; klaas 2 — 29,58 × 29,67 mm; mõõdetud klaasipaksus 1,55 mm; AtomS3R — 24,10 × 24,10 × 13,05 mm; akumoodul — 24,10 × 24,06 × 18,00 mm. Klaasi projekteerimismõõt on 29,7 × 29,7 × 1,55 mm. Allpool säilitatud tööjuhendi 24 × 24 × 2 mm on varasem nominaal, mitte meie klaasi tegelik mõõt. Õppejõu kirjeldatud 30,6 mm CAD-pesa arvutuslik lõtk on 0,45 mm külje kohta; prinditud pesa mõõt ja sobivus on veel kontrollimata. Vt [docs/layout.md](docs/layout.md) ja [docs/print_todo.md](docs/print_todo.md). CAD-mudeleid selle dokumentatsiooniparandusega ei muudetud.
+Õppejõu tagasiside järel mõõtsime tegelikud detailid nihikuga: klaas 1 — 29,67 × 29,67 mm; klaas 2 — 29,58 × 29,67 mm; mõõdetud klaasipaksus 1,55 mm; AtomS3R — 24,10 × 24,10 × 13,05 mm; akumoodul — 24,10 × 24,06 × 18,00 mm. Klaasi projekteerimismõõt on 29,7 × 29,7 × 1,55 mm. Allpool säilitatud tööjuhendi 24 × 24 × 2 mm on varasem nominaal, mitte meie klaasi tegelik mõõt. Õppejõu kirjeldatud 30,6 mm CAD-pesa arvutuslik lõtk on 0,45 mm külje kohta; prinditud pesa mõõdeti ligikaudu 30,4 mm (nihikuga ebastabiilsed näidud); klaas sobib ja liigub veidi külgsuunas. Arvutuslik külglõtk ≈0,35 mm. Vt [docs/layout.md](docs/layout.md) ja [docs/print_todo.md](docs/print_todo.md). CAD-mudeleid selle dokumentatsiooniparandusega ei muudetud.
 
 ### Kuidas see dokument töötab
 
@@ -339,7 +339,7 @@ Repos on kaustas `3d-print/lab2/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
   * **`models/f3z/lab2_models.f3z` (koost `lab2_2x2_grid vol2Toomas`, 6 disaini):** (1) klaasi sisendhoidik (`Lab2_Glass_Input_Holder`), (2) `lab2_bin_1x1_gridify` (`lab2_bin_1x1_legs.stl`), (3) `Kamera holder` (`Kamera holder.stl`, mudelis peidetud tühi keha — prooviversioon), (4–6) kolm 2×2 Atomi/aku hoidiku iteratsiooni (`aku ja atom`, `(~recovered) (Copy)`, `vol2Toomas`, veel printimata).
   * **Ilma ajaloota (direct) mudelid:** `big_cameraholder_alumine_copy` ja `L_front_pos` on eksportitud ilma parameetrilise ajalooota.
   * **Teadaolevad lahknevused (vajavad parandamist/uuesti printimist):**
-    1. *Klaasihoidiku pesa:* Fusioni mudelis ja `Lab2_Glass_Input_Holder.stl`-is on `glass_width = 30 mm` (pesa `30,6 mm`), õppejõu esialgne 24 mm eeldus ei vasta 05.12 Toomase nihikumõõtmistele (29,67 × 29,67 ja 29,58 × 29,67 mm). Töömõõt 29,7 mm annab 30,6 mm CAD-pesas arvutuslikult 0,45 mm/külg. 24 mm peale ei muudeta; tegelikku prinditud pesa ja sobivust pole kontrollitud.
+    1. *Klaasihoidiku pesa:* Fusioni mudelis ja `Lab2_Glass_Input_Holder.stl`-is on `glass_width = 30 mm` (pesa `30,6 mm`), õppejõu esialgne 24 mm eeldus ei vasta 05.12 Toomase nihikumõõtmistele (29,67 × 29,67 ja 29,58 × 29,67 mm). Töömõõt 29,7 mm annab 30,6 mm CAD-pesas arvutuslikult 0,45 mm/külg. 24 mm peale ei muudeta; tegelik pesa ≈30,4 mm, sobib klaasiga; arvutuslik külglõtk ≈0,35 mm.
     2. *Ruudustik `layout.md` vs `config.json`/`cells.json`:* `layout.md` ja roboti tarkvara kasutavad erinevaid ruute ning Rida 1 `X = 401,19 mm` erineb valemist `391,5 mm` — vaja ühtlustada ühiseks tõeks labori laual.
     3. *Kaameratoru lõtk:* `socketClearance = 0,2 mm` läbimõõdule (`0,1 mm`/külg) on sama lõtk, mis L1 kuubis kinni sulas — vajab kontrolli/suurendamist.
 * **Mõõtmata asjad (3-realised selgitused):**
@@ -353,3 +353,8 @@ Repos on kaustas `3d-print/lab2/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
 Eesmärk: Gridfinity sisend/töökoht/väljund, kaks kaamerat ja korratav paigutus. [Mudelite register](docs/models.md), [kaamerakinnituse versioonid](docs/camera_holder.md), [katsemalli selgitus](docs/refit_test.md), [BOM](docs/bom.md), [päevik](../development-log.md). Allikaks ka [õppejõu tööleht](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/3D%20Printing%20%5BLab%202%5D%20EST.md) ja [rakis](MG%20400%20rakis.md). Mõõdetud klaas, Atom ja aku: [layout](docs/layout.md). Tarkvara koordinaatide eraldi, arvutuslik võrdlus: [grid reconciliation](docs/grid_reconciliation.md). Töölaua lõplikku füüsilist paigutust ei kinnita ilma kalibreerimiskatseta; robotifailid jäid muutmata.
 
 ### Tagasiside
+
+
+### 05.12.2026 — füüsiline kalibreerimine ja proov
+
+Nelja punkti kalibreerimine MG400 Studios: sobitusjääk 0,58 mm, samm 42,19 × 41,69 mm; arvutatud alguspunkti nihe vana rakenduse suhtes −3,403 mm X ja +0,682 mm Y. Klaasi Z −151,1 mm. Pärast parandust õnnestusid 10/10 üleviimist I3 ja J3 vahel. [Mõõtepunktid ja arvutus](docs/grid_reconciliation.md). See ei asenda 5 × 4 refit-katset, sõltumatut kauge ruudu vea mõõtmist ega ruudustiku Z referentsi.
