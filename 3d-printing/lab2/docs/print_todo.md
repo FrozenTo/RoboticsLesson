@@ -137,4 +137,4 @@ jalg 4,75 mm (profiil 0,8 / 1,8 / 2,15 mm); pesa lõtk ≥ 0,2 mm külje kohta (
 
 ## 05.12.2026 — mudelid vs füüsiline print
 
-[Mudelite register](models.md) näitab olemasolevaid CAD/STL/3MF faile; [grid reconciliation](grid_reconciliation.md) selgitab koordinaatide vastuolu. Klaasi 30,6 mm CAD-pesa ei muudeta 24 mm klaasile, sest tegelikud klaasid on ~29,7 mm. Pesa sobivus, kaamerakinnituse sobivus ja trükiproov jäävad füüsiliselt kontrollimata. [Kaamerakinnitus](camera_holder.md), [refit](refit_test.md).
+[Mudelite register](models.md) näitab olemasolevaid CAD/STL/3MF faile; [grid reconciliation](grid_reconciliation.md) selgitab koordinaatide vastuolu. Klaasi 30,6 mm CAD-pesa ei muudeta 24 mm klaasile, sest tegelikud klaasid on ~29,7 mm. Klaasipesa sobivus kontrollitud 05.12.2026: ligikaudu 30,4 mm, klaas liigub veidi külgsuunas, arvutuslik külglõtk ≈0,35 mm. Muude pesade, kaamerakinnituse ja trükiproovide seis vajab eraldi kinnitust. [Kaamerakinnitus](camera_holder.md), [refit](refit_test.md).
