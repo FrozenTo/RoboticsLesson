@@ -348,6 +348,6 @@ Märgitud ainult failide või dokumenteeritud vaatlustega toetatud tegevused; va
 
 ### 05.12 täpsustus
 - [x] Kuubikatse füüsiliselt tehtud (meeskonna kinnitus; 0,1/0,2/0,3 mm meenutused [registris](cubes/readme.md)).
-- [x] Täiendavad Fusioni kuubimudelid saadud (vt [failide register](../../received_models_2026-12-05.md)).
+- [x] Täiendavad Fusioni kuubimudelid saadud (vt [failide register](../received_models_2026-12-05.md)).
 - [ ] 0,2/0,3 mm konkreetne CAD/STL/3MF seos ja täpne minimaalne lõtk sõltumatult kinnitatud.
 Vanad kontrollruudud täpse mõõtmise kohta ei tähenda, et kuubikatset ei toimunud.

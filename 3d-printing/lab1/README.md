@@ -220,4 +220,4 @@ Repos on kaustas `3d-print/lab1/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
 
 ### 05.12 — täiendavad Fusioni lähtefailid
 
-Meeskonnalt saadud `cubes3a4a5cm.f3d`, `Cube5x5.f3d` ja uus `cubefinalfinalmaybev3.f3d`. Eelvaated näitavad kolme täiskuupi, kahte silindriga proovi ning ühte silindriga proovi. [Saadud failide register, sihtteed ja SHA-d](../../received_models_2026-12-05.md). Uus samanimeline v3 säilitatakse kuupäevalise variandina; vana mudelit ei kirjutata üle. Täpsed 0,2/0,3 mm CAD-parameetrid ja prindifailide seos jäävad kinnitamata.
+Meeskonnalt saadud `cubes3a4a5cm.f3d`, `Cube5x5.f3d` ja uus `cubefinalfinalmaybev3.f3d`. Eelvaated näitavad kolme täiskuupi, kahte silindriga proovi ning ühte silindriga proovi. [Saadud failide register, sihtteed ja SHA-d](../received_models_2026-12-05.md). Uus samanimeline v3 säilitatakse kuupäevalise variandina; vana mudelit ei kirjutata üle. Täpsed 0,2/0,3 mm CAD-parameetrid ja prindifailide seos jäävad kinnitamata.
