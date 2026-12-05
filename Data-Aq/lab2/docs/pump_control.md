@@ -134,3 +134,17 @@ Füüsikaliselt võib eeldada, et korralikult tihendatud ühendus hoiab vaakumit
 Laboris 2 ehitati ja mõõdeti MPX5700AP signaali jaoks kaks LM358P võimendusahela versiooni. Meeskonna varasemates failides on olemas pumba juhtimise Pythoni programm, AtomS3R rõhumõõtmise kood ja rõhulogid. Nende põhjal saab taastada ühendused, olemasoleva juhtimisloogika ning mitmeid mõõdetud rõhu- ja pingeväärtusi.
 
 **Täpseid käivitusi minutis, minimaalset seisuaega, lekke eristamise aega ja Lab 2 samaaegset `raw`/`opamp` võrdlust ei olnud säilinud andmetes.** Need jäetakse ausalt dokumenteerimata mõõtetulemustena, mitte ei asendata oletuslike arvudega. Käesolev fail aitab olemasolevat tööd kaitsmiseks lahti seletada ja näitab selgelt, milline tõendus vajab täiendamist.
+
+
+## 05.12.2026 — mõõtmata näitajad õppejõu nõutud kujul
+
+| Näitaja | Miks mõõtmata / taastamatu | Mida näitaks | Mida teame selle asemel |
+| --- | --- | --- | --- |
+| Uue signaali ON/OFF rõhud ja riba | Uue ahela kPa kalibratsioon ning katseargumendid puuduvad | juhtimise stabiilsus | vana koodi siht −20 kPa ja arvutuslik −18 kPa restart, mitte uue ahela mõõdetud piir |
+| Napp klaasil: hoidmis-/seisuaeg, käivitusi minutis | DO ja katsefaasid pole logis | tihedus ja pumba koormus | on eraldi vaakumi pingenäidud; kestust ei saa arvutada |
+| Napp õhus: käivitused/min | pumba olek ja alg/lõpuaeg puuduvad | lühitsüklite risk | skripti 2 kPa riba ning valikuline 0,8 s impulsi paus ei ole üldine min OFF kaitse |
+| Suletud voolik: seisuaeg, käivitused/min | olukord pole säilinud logis eristatav | süsteemi lekkekindlus | mõõdetud pingemuutus, mitte tsüklite arv |
+| Poolik haare: raw/opamp eristamise aeg | võrdlevad märgistatud kõverad puuduvad | ohutu tõsteotsus | teoreetiline ADC samm paraneb 125,1 → 93,3 Pa; eristusaeg teadmata |
+| USB tõrge | uus kontrollitud katse puudub | pump OFF sidekaol | vana skripti finally, puudub tõend 500 ms watchdogist |
+
+Uute juhtimisparameetrite valimiseks tuleb koguda tegelikud kPa+DO ajatemplid, mitte täita lahtrid oletatud sekundite või käivituste arvuga. 14.11 CSV transport töötas, kuid G5 oli lahti. Potentsiomeetriga täpsustatud gain on [eraldi arvutus](gain_review_2026-12-05.md), mitte mõõdetud.

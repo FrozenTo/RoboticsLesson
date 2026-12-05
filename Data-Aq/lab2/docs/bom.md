@@ -61,3 +61,8 @@ Seetõttu ei saa tagantjärele ausalt märkida ühtegi neist osadest 16.10 esita
 Prototüübi esimese variandi mõõdetud väljundpinge oli täisvaakumis **0,200 V** ja puhumisel **3,124 V**; parandatud variandil vastavalt **0,300 V** ja **2,800 V**. Need tulemused on kirjas [mõõtmisaruandes](Lab2_aruande.md).
 
 **Ohutus:** LM358P saab 5 V toite, kuid AtomS3R ADC sisendile ei tohi anda üle **3,3 V**. Enne ADC ühendamist ja pärast iga takisti või võrdluspinge muutmist tuleb võimendi väljund mõõta multimeetriga. Elektriühendusi muudetakse ainult väljalülitatud toitega; MG400 pumbakasti 24 V ühendusi ei muudeta töötava roboti juures.
+
+
+## 05.12.2026 — täpsustus
+
+B100K liuguri Thévenini takistus on arvutuslikult umbes 8,45 kΩ (mitte eraldi komponent ega mõõdetud takistus). Seega Rg_eff ≈ 108,45 kΩ ja A≈1,341; 100 kΩ füüsiline takisti ei ole vahetatud. [Arvutus](gain_review_2026-12-05.md). Kuus ostsilloskoobi fotot on repos [images](images/), kuid kalibreeritud paarisnäit on veel kinnitamata. Tellitud kogused tuleb kinnitada tellimistabelist; uusi tellimusi ei väideta.

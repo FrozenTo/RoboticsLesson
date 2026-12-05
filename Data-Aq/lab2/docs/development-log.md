@@ -56,3 +56,20 @@
 - **Ohutus:** LM358 5 V toite puhul ei ole 3,3 V ADC sisendpiiri täitmine kõigis rõhuolukordades tõendatud; AtomS3R G5 oli järgneva mõõtmise ajal lahti ühendatud.
 - **Dokument:** `docs/oscilloscope_2026-11-14.md`.
 - **Edasine töö:** lisada originaalfotod repositooriumi; kui õppejõu hindamiseks tarvis, teha eraldi 30 + 30 ajatemplitega toor-/võimendisignaali mõõtmised ja kinnitada spektreid/SNR-i.
+
+
+## 14.11.2026 — USB-logija (taastatud 05.12 üleandmise märkmest)
+
+- **Osalejad:** Sergei teatas terminali tulemustest; teiste kohalviibijate nimed ei ole kinnitatud.
+- **Tegime:** G5 lahti, pump väljas. COM3 oli Intel AMT, COM4 Espressif USB. PySerial 3.5; miniterm ja ühe rea Python-proov töötasid kiirusel 230400. capture_100hz.py andis ClearCommError; eemaldasime eraldi DTR/RTS seadistused ja kasutasime timeout=2. Kasutaja kinnitas CSV testi õnnestumist. Uut firmware'i ei laaditud.
+- **Juhtus:** DATA rida 122287,12064,raw,22,0,-31.109,nan,0; kalibratsioon kehtetu, sest G5 lahti. Test usb_test_04.csv lokaalne, täpne ridade arv teadmata.
+- **Otsustasime:** mitte kasutada testi rõhu ega SNR andmena. [Üleandmise märge](handoff_2026-11-14_csv_logger.md).
+- **Lahti:** kontrollida kohaliku CSV sisu, ADC ohutus, raw/opamp paarid, 30+30 impulssi.
+
+## 05.12.2026 — õppejõu tagasiside ja arvutuste kontroll
+
+- **Osalejad:** Sergei ja ChatGPT dokumentatsiooni järelkontroll; uut füüsilist laborikatset ei tehtud.
+- **Tegime:** võrreldi potentsiomeetri mudelit Falstadi ja eraldi pingemõõtmistega, selgitati 3,124 V ja CH1 0,00 V vastuolu, lisati kolmeosaline puuduvate mõõtmiste põhjendus.
+- **Arvutus:** Rth≈8,45 kΩ, A≈1,341, 2,208 V sisendiga ≈2,802 V; eraldi mõõdetud 2,800 V. 5,01 V korral ideaalne ADC rõhusamm 125,1→93,3 Pa. Need ei ole uued mõõtmised.
+- **Otsustasime:** säilitada varasemad arvud ja toorlogid, mitte muuta firmware'i enne samaaegset mõõtmist. [Täpsustus](gain_review_2026-12-05.md).
+- **Lahti:** tegelik gain, sondid, raw/opamp 30+30, SNR ja pumbakatsed. Tagi ei liigutatud selles etapis.

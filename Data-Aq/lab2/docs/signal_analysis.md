@@ -81,3 +81,17 @@ Labor 2 võimendi **füüsilised pingemõõtmised, skeemid ja Falstadi simulatsi
 ## 8. Kasutatud kood ja andmete päritolu
 
 Kõik uued CSV koopiad, graafikud ja notebook asuvad **ainult `Data-Aq/lab2` all**. `Nutilahendused`, `MG400 python apps` ning `Data-Aq/lab1` failid on muutmata.
+
+
+## 05.12.2026 — täpsustus ja puuduvate mõõtmiste põhjendus
+
+[Võimenduse uuendatud arvutus](gain_review_2026-12-05.md): 5,01 V korral ideaalne raw 125,1 Pa/LSB; potentsiomeetri hinnangulise Thévenini takistusega 8,45 kΩ A≈1,341, opamp 93,3 Pa/LSB. Varasem 5,06 V ja 1,37 arvutus säilib võrdluseks, mitte lõplik mõõtmine.
+
+| Mõõtmata | Miks | Mida näitaks | Mida teame |
+| --- | --- | --- | --- |
+| 30+30 impulssi | 14.11 USB loggeri test õnnestus lahtise G5-ga; päris võrdluskatset ei salvestatud repos | sama impulsi korduvus, SNR ja spekter | 129+983 ajaloolist raw rida 1,35 Hz; 145 ajatemplita kirjet teadmata konfiguratsiooniga |
+| SNR dB ja spektrid kPa-s | puudub sama impulsi märgistatud baseline/plateau ja kinnitatud kalibratsioon | tegelik võimendi kasu | ideaalne kvantimissuhte muutus 2,55 dB, mitte mõõdetud SNR |
+| Poolik haare sekundites | puudub märgistatud hea/lekke paar ja DO ajaline logi | millal robot võib ohutult tõsta | püsiv rõhk üksi ei tõenda head haaret; dP/dt analüüs Lab 3 jaoks vajab uusi andmeid |
+| Kolme tööpunkti täpsed sisend-väljundpaarid | sisendid ja väljundid mõõdetud eri hetkedel | gain ja lineaarsus | arvutuslik võrdlustabel gain_review dokumendis |
+
+14.11 USB proov on kirjeldatud [handoff dokumendis](handoff_2026-11-14_csv_logger.md). 100 Hz mõõtesagedust ja andmekadu ei ole veel kinnitatud päris ühendatud anduriga.

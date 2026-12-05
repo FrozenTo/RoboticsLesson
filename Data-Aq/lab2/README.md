@@ -55,7 +55,7 @@ Mõõteprotseduur, fotode tähendus ja piirangud: [`docs/oscilloscope_2026-11-14
 | Pumba juhtimise Python-kood | [`suck_until_pressure.py`](../../Nutilahendused/lab1/sketch_sep12a/tools/suck_until_pressure.py) |
 | MG400 kohalik veebirakendus | [`server.py`](../../MG400%20python%20apps/mg400_grid_website_v18/server.py) |
 | Labor 2 lähtekood ja ajaloolise Atomi püsivara koopia | [`src/README.md`](src/README.md), [`src/atom_pressure_original/`](src/atom_pressure_original/) |
-| **Uus eraldi 100 Hz Lab 2 püsivara (katsetamata)** | [`src/atom_pressure_100hz/`](src/atom_pressure_100hz/), [`src/capture_100hz.py`](src/capture_100hz.py). Originaalset Nutilahendused programmi ei muudeta. |
+| **Eraldi 100 Hz Lab 2 püsivara (USB andmevoog proovitud, rõhumõõtmine kinnitamata)** | [`src/atom_pressure_100hz/`](src/atom_pressure_100hz/), [`src/capture_100hz.py`](src/capture_100hz.py). Originaalset Nutilahendused programmi ei muudeta. |
 | 25.10 tekstlogist taastatud 145-realine CSV | [`data/pressure_20261025_legacy.csv`](data/pressure_20261025_legacy.csv), [`data/README.md`](data/README.md); `config=unverified`, puuduvad ajatemplid |
 | Jupyter ja olemasolevate pärisandmete graafikud | [`notebooks/pressure_analysis.ipynb`](notebooks/pressure_analysis.ipynb), [`notebooks/README.md`](notebooks/README.md); nüüd kaks Labor 1 raw ajagraafikut ja üks Labor 2 järjekorranumbri graafik; mõõdetud SNR veel kinnitamata |
 | Signaalianalüüsi aruanne | [`docs/signal_analysis.md`](docs/signal_analysis.md) — 129 + 983 + 145 päris mõõterida, kirjeldav pinge kõikumine ning ADC teoreetiline resolutsioon; raw/opamp SNR ei ole tõendatud |
@@ -63,9 +63,18 @@ Mõõteprotseduur, fotode tähendus ja piirangud: [`docs/oscilloscope_2026-11-14
 
 **Kinnitatud:** vooluringi kokkupanek, kahe versiooni multimeetrimõõtmised kolmes rõhuolukorras, Falstadi simulatsioonid, komponentide loend, osa programme ja elektriliste väärtustega logi.
 
-**Osaliselt dokumenteeritud või kinnitamata:** kahekanalilised ostsilloskoobivaatlused on kirjeldatud (fotode GitHubi lisamine veel pooleli), kuid sondide skaalakoefitsientide kontroll ja võrreldav arvuline analüüs puuduvad; sama pumba impulsi vähemalt 30 mõõtmist mõlemas `raw/opamp` konfiguratsioonis koos ajatempliga CSV-s, võrreldavad spektrid ja SNR, kolme haardeolukorra pumba käivitused minutis ning `poolik haare` tuvastamise aeg sekundites. Meeskonna kinnitusel tehti pumbakatsed, kuid nimetatud arvulisi kokkuvõtteid ei saa säilinud failidest usaldusväärselt taastada. Labor 2 kaustades `src/`, `data/` ja `notebooks/` on nüüd eraldi lähtekoodikoopiad, tegelikust tekstlogist teisendatud CSV ning analüüsi ettevalmistav notebook (vt allpool). Lisaks on `src/atom_pressure_100hz/` all **eraldiseisev uus kavandatud 100 Hz püsivara** ja `src/capture_100hz.py` logija; neid ei ole seni päris AtomS3R-ga kompileeritud ega mõõdetud. See **ei tähenda**, et 100 Hz võrdluskatsed või tegelik SNR oleksid juba valmis. Git tag `data-acquisition-lab2` on endiselt puudu.
+**Osaliselt dokumenteeritud või kinnitamata:** kahekanalilised ostsilloskoobivaatlused on kirjeldatud (kuus fotot on GitHubis), kuid sondide skaalakoefitsientide kontroll ja võrreldav arvuline analüüs puuduvad; sama pumba impulsi vähemalt 30 mõõtmist mõlemas `raw/opamp` konfiguratsioonis koos ajatempliga CSV-s, võrreldavad spektrid ja SNR, kolme haardeolukorra pumba käivitused minutis ning `poolik haare` tuvastamise aeg sekundites. Meeskonna kinnitusel tehti pumbakatsed, kuid nimetatud arvulisi kokkuvõtteid ei saa säilinud failidest usaldusväärselt taastada. Labor 2 kaustades `src/`, `data/` ja `notebooks/` on nüüd eraldi lähtekoodikoopiad, tegelikust tekstlogist teisendatud CSV ning analüüsi ettevalmistav notebook (vt allpool). Lisaks on `src/atom_pressure_100hz/` all **eraldiseisev uus kavandatud 100 Hz püsivara** ja `src/capture_100hz.py` logija; 14.11 USB andmevoog ja CSV proov töötasid kasutaja kinnitusel, G5 oli lahti; uut püsivara sellel seansil ei laaditud. See **ei tähenda**, et 100 Hz võrdluskatsed või tegelik SNR oleksid juba valmis. Git tag `data-acquisition-lab2` loodi 04.12 (1a37c0a); see ei kinnita mõõtmiste lõpetamist.
 
 **Ohutus:** LM358P töötab 5 V toitega, kuid AtomS3R ADC sisendile ei tohi anda rohkem kui **3,3 V**. Enne ADC ühendamist ja pärast skeemi muutmist tuleb väljund mõõta multimeetriga.
+
+---
+
+## 05.12.2026 — vastused õppejõu tagasisidele
+
+**Eesmärk ja vahendid:** MPX5700AP + LM358P nihke ja võimendusega; kaks ehitatud versiooni, B100K, 100 kΩ, 51/27/10 kΩ, AtomS3R, multimeeter ja ostsilloskoop. [BOM](docs/bom.md), [mõõteandmed](data/README.md), [algne aruanne](docs/Lab2_aruande.md), [Falstad](docs/falstad-corrected-circuit.txt), [õppejõu tööleht](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/Data%20Acquisition/Data%20Acquisition%20%5BLab%202%5D%20EST.md).
+**Kuupäevad:** 24.–25.10 kaks ahelavarianti, 30.10 Falstadi täpsustus, 14.11 ostsilloskoop ja USB-logija, 05.12 dokumentide järelkontroll. [Päevik](docs/development-log.md).
+**Tulemused ja parandused:** [potentsiomeetri mõju ja kolmes punktis arvutus/mõõtmine](docs/gain_review_2026-12-05.md); ideaalne A=1,37, potentsiomeetri mudelis A≈1,341. 3,124 V ei tõenda küllastumist; CH1 0,00 V on vastuolus oodatava 0,30 V-ga, mõõtepunkt/sond/GND tuleb kontrollida. [Ostsilloskoobi märkus](docs/oscilloscope_2026-11-14.md). Edaspidi valime sihi tegelike sisendäärmuste, lineaarse väljundvahemiku ja ADC ohutusvaru järgi.
+**Mõõtmata nõuded:** [signaalianalüüs](docs/signal_analysis.md) ja [pumbajuhtimine](docs/pump_control.md) selgitavad iga puuduva näidu põhjust, eesmärki ja teadaolevat asendusteavet. 30+30, SNR ja pooliku haarde aeg ei ole mõõdetud; neid ei tuletata 145 ajatemplita reast. [USB üleandmise märge](docs/handoff_2026-11-14_csv_logger.md) kirjeldab toimivat testi, mitte rõhu mõõtmist.
 
 ---
 
@@ -324,9 +333,9 @@ Omadussõnad ei ole tulemused. "Andur oli mürane" ei ole midagi; "±14 LSB rahu
 
 **KAARDISTA ISE, lõpus.**
 * Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`data-acquisition-lab2`)
-* Numbrid, mille see labor andis, ühikutega:
-* Mida me teeksime teisiti:
-* Mida järgmine labor peaks enne alustamist teadma:
+* Numbrid, mille see labor andis, ühikutega: 0,200/0,960/3,124 V ning 0,300/0,963/2,800 V; 5,01 V toide; arvutuslik A≈1,341, vt [täpsustus](docs/gain_review_2026-12-05.md).
+* Mida me teeksime teisiti: mõõdaksime koormamata viidet, sisendit ja väljundit samaaegselt ning kontrolliksime sondi ja ADC ohutust.
+* Mida järgmine labor peaks enne alustamist teadma: 100 Hz USB test töötas lahtise G5-ga; kontrollitud raw/opamp kõverad ja pooliku haarde logid on vajalikud.
 
 ### Tagasiside
 

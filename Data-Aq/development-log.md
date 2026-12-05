@@ -36,3 +36,12 @@ uses M5Unified instead. No firmware was uploaded.
 - Measured values: no measurements taken; hardware was not tested.
 - Decisions: use the supplied Estonian handout as the Lab 2 README and preserve its requirements and unfinished fields.
 - Next session: fill in the Lab 2 results as the laboratory work progresses.
+
+
+## 05.12.2026 — Labor 1 ajalooliste mõõtmiste taastamine ja tagasiside
+
+- **Osalejad:** dokumentatsiooni järelkontroll Sergei ja ChatGPT koostöös; 12.09 füüsilise mõõteseansi kohalolijad pole kindlalt kirjas.
+- **Tegime:** vaatasime läbi 12.09 kaks olemasolevat USB logi, originaalpüsivara ja pumbaskripti; 12.09 kirjed repo ettevalmistusest jäid alles. Logidest on teada, et samal kuupäeval toimus rõhuanduri logimine (15:43 ja 16:47). Täpset füüsilist juhtmevahetuste järjekorda ei saa tagantjärele kinnitada.
+- **Juhtus:** 129 ja 983 mõõterida, mediaanintervall ~740 ms; 12×20 ms + 500 ms seletab 1,35 Hz. README absoluutnäitude aritmeetika korrigeeritud 315−96=219 ja 29−96=−67 kPa. Vanad +230/−74 jäävad ajaloolise märkusena.
+- **Otsustasime:** mitte nimetada hostiaega 100 Hz proovivõtuks ega märgistamata ADC kõikumist pump ON/OFF müraks. Lisatud tegelikud arvutused, allikad ja puuduvate mõõtmiste põhjendused.
+- **Lahti:** kinnitada tegelikud osalejad, tellimus, toide, 100 Hz, multimeetri võrdlus, pumba DO ajalugu ja 500 ms ohutu seiskumine. Uusi füüsilisi katseid 05.12 selle dokumendi muutmisel ei tehtud.

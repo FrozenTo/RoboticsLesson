@@ -31,9 +31,9 @@ Robot: Dobot MG400
 
 (P_gauge)
 
-Blow (Max): 230 kPa
+Blow (Max): +219 kPa (arvutus 315 − 96; ajalooline kirje +230 kPa, samaaegne mõõtepaar kinnitamata)
 
-Vacuum (Min): -74 kPa
+Vacuum (Min): −67 kPa (arvutus 29 − 96; ajalooline kirje −74 kPa, samaaegne mõõtepaar kinnitamata)
 
 toarõhk: 0 kPa
 
@@ -47,6 +47,24 @@ Vacuum (Min): 29 kPa
 toarõhk: 96 kPa
 
 
+
+## Meeskonna tulemused ja vastused — 05.12.2026 (järelanalüüs)
+
+**Eesmärk:** mõõta MPX5700AP rõhku otse AtomS3R ADC-ga, ühendada robot ja katsetada imemise automaatset seiskamist. Prototüüp andis rõhunäite ja olemas on Python imemisskript. Täielik 100 Hz ja ohutusnõuetele vastav pumbajuhtimine pole tõendatud.
+
+**Töö käik:** 12.09.2026 repo ettevalmistus, MG400 LAN1 ühendus, kaks jadaliidese logi; 24.–25.10 Lab 2 kordusmõõtmised, 14.11 100 Hz USB-proov. [Arenduspäevik](../development-log.md), [Lab 2 päevik](../lab2/docs/development-log.md). Osalejad konkreetses 12.09 mõõteseansis ei ole kindlalt teada.
+
+**Kasutatud vahendid ja allikad:** AtomS3R, MPX5700AP, MG400, pumbakast, makettplaat, USB/Ethernet, arvuti, PlatformIO, Python/pyserial, VS Code, GitHub. [BOM](docs/bom.md), [andmelehed ja anduri valik](docs/sensor_choice.md), [õppejõu tööleht](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/Data%20Acquisition/Data%20Acquisition%20%5BLab%201%5D%20EST.md).
+
+**Mõõtmised:** ajaloolise README absoluutnäitudest 315 − 96 = +219 kPa; 29 − 96 = −67 kPa. Algsed +230/−74 kPa olid eraldi kirja pandud ja ei ühti 96 kPa baasiga; samaaegseid paare ei ole kinnitatud. 12.09 logides 129 ja 983 mõõterida, hosti mediaanvahe ~740 ms = 1,35 Hz, mitte 100 Hz. Koodis 12 × 20 ms keskmistamine + 500 ms paus. [Arvutused, ADC kõikumine, graafikud ja puuduvate mõõtmiste selgitused](docs/legacy_analysis.md). Lab 1 lähtekood on [teise aine kaustas](../../Nutilahendused/lab1/sketch_sep12a/); [andmefailide indeks](data/README.md), [lähtekoodi indeks](src/README.md).
+
+**Tark kast / meie kast:** [pump_control.md](docs/pump_control.md) kirjeldab reaalse koodi riba, DO-d, piirangud ning iga mõõtmata pumbanäitaja kolmepunktilise põhjenduse. Tehase 5 min logi, kolme olukorra DO logi, 10 haaret ning USB tõrketest ei ole tõendatud. 500 ms watchdog ei ole olemasolevas imemisskriptis rakendatud.
+
+**Täht:** originaalkoodis lühike vajutus vahetab märki, pikk saadab USB serial kaudu PRINT=; GET_CHAR olemas. See ei ole töölehe JSON ning robotiga täisdemot ei ole Lab 1 tõendusmaterjaliga kinnitatud.
+
+**Mida muudaksime:** logiksime esimesest katsest tegeliku seadme ajatempli, järjestusnumbri, DO oleku ja katseolukorra; mõõdaksime multimeetri ja ADC üheaegselt; kontrolliksime 500 ms tõrkeohutust enne pumbakatseid. Järgmine labor peab teadma, et ajalooline 1,35 Hz logi ei tõenda 100 Hz spektrit ja 5,06 V on koodi eeldus, Lab 2 mõõdetud toide oli 5,01 V.
+
+---
 
 ### Kuidas see dokument töötab
 
@@ -242,8 +260,8 @@ Repos on kaustas `data-acquisition/lab1/`: `src/` püsivara ja logijaga, `data/`
 
 **KAARDISTA ISE, lõpus.**
 * Git repo ja tag: https://github.com/FrozenTo/RoboticsLesson (`data-acquisition-lab1`)
-* Numbrid, mille see labor andis, ühikutega:
-* Mida me teeksime teisiti:
-* Mida järgmine labor peaks enne alustamist teadma:
+* Numbrid, mille see labor andis, ühikutega: 129 + 983 rida, ~1,35 Hz; ajalooline 29–315 kPa abs; arvutus −67/+219 kPa gauge; vt [järelanalüüs](docs/legacy_analysis.md).
+* Mida me teeksime teisiti: 100 Hz seadme ajatempel, DO olek ja samaaegne ADC/multimeeter; eraldi watchdog.
+* Mida järgmine labor peaks enne alustamist teadma: vana logi ei ole 100 Hz, 5,06 V on koodikonstant; vt [anduri valik](docs/sensor_choice.md).
 
 ### Tagasiside

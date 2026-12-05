@@ -12,14 +12,14 @@
 
 ## 0. Projekti algseadistus
 
-- [O] Loo repos kaust `data-acquisition/lab1/`
+- [O] Loo repos kaust `Data-Aq/lab1/`
 - [O] Kopeeri labori ülesanne faili `README.md`
 - [O] Loo vajalik kaustastruktuur:
   - [x] `src/`
   - [x] `data/`
   - [x] `notebooks/`
   - [x] `docs/`
-- [O] Kontrolli, et repo juurkaustas oleks `AGENTS.md`
+- [O] Kontrolli, et projekti `Data-Aq/AGENTS.md` on olemas (tegelik asukoht).
 - [O] Lisa arenduspäevik
 - [O] Pane kirja meeskonnaliikmed
 - [/] Pane kirja tegelikult kasutatavad vahendid ja tarkvara
@@ -589,3 +589,8 @@ Ole valmis seletama:
 - [ ] Mida teeksime järgmine kord teisiti
 - [ ] Mida Andmehõive Labor 2 peaks enne alustamist teadma
 - [ ] Uuendatud tegelik eesmärk, kui see töö käigus muutus
+
+
+## 05.12.2026 — tõendusmaterjali kontroll
+
+Algseadistuse märgitud punktide tõend: [README](README.md), olemasolevad kaustad, [AGENTS.md](../AGENTS.md), [arenduspäevik](../development-log.md). Füüsiliste katsete ruudud jäävad märkimata kuni tõendini; [järelanalüüs](docs/legacy_analysis.md), [anduri valik](docs/sensor_choice.md), [pumbajuhtimine](docs/pump_control.md) ja [BOM](docs/bom.md) annavad osalise dokumentatsiooni. Ükski mõõtmata katse ei ole märgitud tehtuks.

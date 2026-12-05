@@ -48,3 +48,8 @@ Saadud kaadrite järjestus (originaalide nimed kasutaja saadetud failidel):
 ## Kokkuvõte
 
 Kahekanaliline ostsilloskoobivaatlus kinnitab kahe nähtava elektrilise signaali reageerimist rõhumuutustele. Sisendi-väljundi võrdlus on kvalitatiivselt dokumenteeritud, kuid arvulise võimenduse, ADC ohutuse kogu rõhuvahemikus ning laboriülesande SNR-i tõendamiseks on tarvis täiendavat kinnitust. Varasemaid mõõteloge ja falstadi võrdlusandmeid selle sissekandega ei muudeta.
+
+
+## 05.12.2026 — CH1 0,00 V vastuolu
+
+Õppejõud juhtis tähelepanu, et parandatud ahela vaakumväljund oli multimeetril 0,300 V ning CH1 Vmin=0,00 V ei sobi selle kinnitatud tööpunktiga. Foto jääb algtõendina alles, aga 0,00 V ei käsitleta õige võimendi miinimumina. Võimalikud, mitte kinnitatud põhjused: sondi skaalaseade, kanali mõõtepunkt, GND kontakt või mõõtehetk väljaspool tavalist rõhuvahemikku. Täpne põhjus pole fotost taastatav. Mõõtmata: samaaegne kalibreeritud CH1/CH2 ja multimeetri paar; see näitaks lineaarset võimendust ja ohutut ADC vahemikku; seni teame eraldi multimeetrinäite 0,300/0,963/2,800 V. Kontrollida sondi koefitsient ja ühine GND väljalülitatud toitega, seejärel korrata kolmes rõhupunktis. G5 jääb lahti kuni mõlema väljundi ohutus on kontrollitud.
