@@ -47,3 +47,8 @@
 - **Smart Solutions** uses the **two camera mounts** produced by 3D Printing.
 
 **Update rule:** Tick completed milestones, fill in the current focus/blocker table, and update the date after each work session. Leave unfinished items unchecked; don't guess their status.
+
+
+## 05.12.2026 — ajakohane ülevaade
+
+Ülal 30.10.2026 seis on ajalooline. Kasuta edaspidi [TODO.md](TODO.md), [TEACHER_FEEDBACK.md](TEACHER_FEEDBACK.md) ja [LAB12_MEASUREMENTS.md](LAB12_MEASUREMENTS.md). 10/10 I3/J3 üleviimist ja nelja punkti kalibreerimine on tehtud; 20 klaasi refit-katse ei ole veel tehtud. Op-amp on ehitatud ning arvutus täpsustatud, uued mõõtmised puuduvad. Postkontor on varasema versiooniga HTTPS/pildi katses töötanud; parandatud lähtekoodi deploy ja päris kaugliikumine vajavad kinnitamist.

@@ -26,7 +26,7 @@
 
 Blokeeritud: A1, B1, I1, J1. Ainult J2 on rolliga Glass input. [Salvestatud jadad](../../../MG400%20python%20apps/mg400_grid_website_v19_3/data/sequences.json): Full: G2→H2, H2→F2; Full sequence: I2→H3, H2→F2, F2→F3. Jada Full sequence teise sammu lähtelahter H2 ei ole esimese sammu siht H3: kas vajalik osa oli juba H2-s, ei ole kinnitatud. Jadasid ega koordinaate ei muudetud; neid ei lubata selle dokumendi põhjal automaatselt käivitada.
 
-Miks kalibreerimisnihe, kauge ruudu viga ja Z mõõtmata: päris laua rist-/referentsmõõte ei ole logitud. Mida näitaks: füüsilise rakise ja tarkvara vastavust, korratavust. Mida teame: eeltoodud arvutus, plaan ja salvestatud seadistus. Enne liikumist tuleb laual määrata üheselt ühised viitepunktid, kontrollida telgi ja piiranguid ning mõõta Z. Ärge kandke plaani koordinaate otse robotisse.
+Varasem seis enne 05.12 nelja punkti katset: päris laua rist-/referentsmõõte ei olnud logitud; vt allpool uuemat tulemust. Mida näitaks: füüsilise rakise ja tarkvara vastavust, korratavust. Mida teame: eeltoodud arvutus, plaan ja salvestatud seadistus. Enne liikumist tuleb laual määrata üheselt ühised viitepunktid, kontrollida telgi ja piiranguid ning mõõta Z. Ärge kandke plaani koordinaate otse robotisse.
 
 
 ## Tegelik nelja punkti kalibreerimine — 05.12.2026
@@ -52,3 +52,7 @@ Koodi `workspace/grid.py` valemiga arvutatud afiinse mudeli parameetrid (mm; vee
 Esialgne klaasi üleviimine ebaõnnestus sihtimisel. Pärast kalibreerimist ja klaasi Z seadistamist väärtusele **−151,1 mm** õnnestusid kõik 10 üleviimiskatset I3 ja J3 vahel (operaatori kinnitus; [L1 katsetabel](../../../Nutilahendused/lab1/docs/pick_test.csv)). Katse täpset suunda, R-i, liikumiskiirust ja lähenemis-Z ei logitud. Edukas üleviimine ei ole veel 20 klaasi refit-katse ega sõltumatu asendivea mõõtmine.
 
 Veel mõõtmata: sõltumatu kauge ruudu XY viga, ruudustiku pealispinna Z referents ning tegelike ruutude vastavus õpetaja B-2/E+3 tähistusele. Põhjus: neid eraldi mõõtmisi ei edastatud; eesmärk: kontrollida interpoleerimise täpsust ja ühist koordinaatsüsteemi; olemas: neli mõõtepunkti, sobitus ja edukas üleviimine. Klaasi Z −151,1 mm on tööseadistus, mitte ruudustiku Z referents. Roboti konfiguratsioonifaile selle dokumentatsiooniga ei muudetud; kohalik töötav config tuleb operaatoril salvestada.
+
+## Masinloetav mõõtearhiiv ja järgmine kontroll
+
+[grid_calibration_2026-12-05.json](grid_calibration_2026-12-05.json) säilitab ekraanipildilt loetud neli punkti, kuvatud jäägid/sammu ja sama afiinse sobituse täpsemad arvutused. See **ei ole** NK-009 töötava `config.json` varukoopia. [grid_verification_template.csv](grid_verification_template.csv) on tühi sõltumatu kontrolli tabel, [moved_holder_template.csv](moved_holder_template.csv) 42 mm nihutamiskatse jaoks. Kaugema ruudu mõõteviga tuleb arvutada uuest sõltumatust mõõtmisest, mitte sobitusjäägist. Tööriista/pinna Z tuleb kontrollida eraldi klaasi töö-Z-st.

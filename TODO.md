@@ -20,25 +20,33 @@
 - [ ] **L2 (physical/CAD):**
   - [ ] Verify/increase camera tube `socketClearance` (currently `0.2 mm` diameter = `0.1 mm/side`).
   - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`) and finalize XIAO tool-camera mount.
-  - [ ] Run remaining physical tests: 20-glass `refit_test.csv` (5 rounds × 4 glasses), independent far-cell XY error + grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
+  - [ ] Run remaining physical tests: 20-glass `refit_test.csv` (5 rounds × 4 glasses), **42 mm moved-holder test without re-teaching**, independent far-cell XY error + grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
+  - [ ] Verify actual physical holder layout and correspondence of teacher/app cell names; complete missing STL/3MF/Fusion exports for printed parts and confirm work/output/reject fixtures.
 
-### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / Optional Measurements
+### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / measurements still needed for maximum marks
 - [x] Redraw L1 `First diagram.drawio` to show USB serial; add letter/channel/page and measurement-limit docs.
 - [ ] Re-flash AtomS3R with the updated `Nutilahendused/lab2/firmware/src/main.cpp` (HTTP Basic Auth + real `drawPng`/`drawJpg` return check + no hardcoded AP password).
 - [x] Document saved Full / Full sequence in station v1.9.4; explicitly refuse unvalidated remote motion and dry-run instead of false done.
 - [x] Add source-level TTL, result, password and busy checks and offline server tests (not run).
 - [ ] Validate L1 drawer and preset completion reporting locally with an operator before enabling remote motion; run server tests, compile/flash firmware and deploy reviewed server changes.
 - [x] Mobile-data (4G+, WiFi off, no VPN) HTTPS screenshot of `https://narva3.roboarena.org` + honest `ATOM SILENT / OFFLINE (>30s)` banner added (`Nutilahendused/lab2/docs/screenshots/phone_postkontor_mobile_data.jpg`).
-- [ ] Measure L2 latency (30 messages at `1 s` and `5 s` polling, without and with cameras), camera delay/FPS/bandwidth, and run mid-job disconnect (3×) tests.
+- [ ] **L1:** captive portal, direct image upload and upload time, three demonstrated letters with measured dimensions, 30 button trials with three timestamps (common clock for cross-device differences); verify basic 10-transfer test speed and poses where possible.
+- [ ] **L2:** Measure latency (30 messages at `1 s` and `5 s` polling, without and with cameras), camera delay/FPS/bandwidth, and run mid-job disconnect (3×) tests; verify invalid/expired work refusal, Atom unplug/silence and server rebuild time.
 
 ### 3. Data Acquisition (`Data-Aq` L1 & L2)
 - [x] Archival/doc fixes completed in `cfcf6f3` + updated 100 Hz firmware gain constant (`1.37` → `~1.341`, accounting for ~8.5 kΩ pot wiper) in `Data-Aq/lab2/src/atom_pressure_100hz/src/main.cpp`.
 - [x] Execute archive notebook analyses and save outputs (1257 historical rows; no fabricated comparison spectra).
-- [ ] If re-running on hardware: capture real 100 Hz log (`30 + 30` pulses raw vs op-amp), SNR before/after, and partial-grip detection time.
+- [ ] **L1:** 10 s raw 100 Hz capture (1000 ± 5 samples), simultaneous multimeter/ADC comparison in three conditions (2% criterion), pump OFF/ON noise and identified spectra (verify at least two sources), Falstad noise comparison.
+- [ ] **L1:** Factory smart-box 5-minute benchmark: ON/OFF pressures, ON/OFF time, starts/min. Own pump hysteresis, min OFF time, three hold conditions, pressure/DO duty cycle during ten pickups and 500 ms USB-loss response.
+- [ ] **L2:** Same physical pulse in both channels, 30 paired raw/opamp pulses at 100 Hz, spectra and measured SNR; same-time three-point gain check and revised pump control / partial-grip detection time.
+- [ ] **Resolution consultation:** 3 levels × 10 repetitions, stable five-second windows, between-repeat ADC standard deviation and measured/reference-based Pa per code; verify safe electrical/pneumatic range first.
 
 ### 4. Final L1/L2 Step
 - [x] Move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to the latest reviewed `main` commit.
+- [ ] Recheck all six submission tags after subsequent fixes; do not silently move them during an audit.
 - [ ] Notify Kaspar about the updated tags.
+
+**Ready-to-fill records:** [LAB12_MEASUREMENTS.md](LAB12_MEASUREMENTS.md), including the calibration archive, measurement templates and safety/evidence rules. Empty CSVs are preparation only. A written explanation of a missing measurement addresses the feedback format, not completion of the physical experiment.
 
 ---
 

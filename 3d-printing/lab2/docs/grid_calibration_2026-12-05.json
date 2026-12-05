@@ -1,0 +1,77 @@
+{
+  "kind": "measurement_archive_not_robot_config",
+  "date": "2026-12-05",
+  "source": "Operator-provided screenshot of MG400 Studio calibration, transcribed in chat; operator reported successful transfer after applying calibration.",
+  "units": "mm",
+  "point_coordinates_xy": {
+    "A2": [
+      356.046,
+      -189.863
+    ],
+    "J2": [
+      354.724,
+      188.651
+    ],
+    "A5": [
+      231.083,
+      -190.808
+    ],
+    "J5": [
+      229.551,
+      190.016
+    ]
+  },
+  "displayed_fit_residual_mm": 0.58,
+  "displayed_pitch_mm": [
+    42.19,
+    41.69
+  ],
+  "derived_from_workspace_grid_py": {
+    "origin": [
+      397.787833333,
+      -190.5105
+    ],
+    "column": [
+      -0.158555556,
+      42.185444444
+    ],
+    "row": [
+      -41.689333333,
+      0.07
+    ],
+    "residual_mm": {
+      "A2": 0.579881453,
+      "J2": 0.579881453,
+      "A5": 0.579881453,
+      "J5": 0.579881453
+    },
+    "pitch_mm": [
+      42.185742412,
+      41.689392101
+    ],
+    "old_ideal_origin": [
+      401.19125,
+      -191.1925
+    ],
+    "origin_difference_mm": [
+      -3.403416667,
+      0.682
+    ]
+  },
+  "operator_report": {
+    "glass_z_setting_mm": -151.1,
+    "cell_pair": [
+      "I3",
+      "J3"
+    ],
+    "successful_transfers": 10,
+    "total_transfers": 10
+  },
+  "not_measured": [
+    "independent far-cell error",
+    "grid surface Z reference",
+    "actual path, speed, direction and R",
+    "physical teacher-to-app cell mapping"
+  ],
+  "warning": "This is a measurement archive, not the current station config. Do not copy into live motion settings automatically."
+}

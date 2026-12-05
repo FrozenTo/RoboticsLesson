@@ -9,3 +9,12 @@ Arvutuslik postilkäigu ooteaeg ühtlaselt saabuvatel töödel: T/2, ülempiir T
 Kaamerad: USB laua kaamera ja WiFi XIAO ESP32S3 Sense tööriista kaamera → kohalik jaam. Pilte ei avaldata dropletis. Mõlema kaamera tegelik resolutsioon/FPS, viide ja ribalaius, sama hetke pildid ning ühe/kahe kaameraga juhtimise võrdlus on mõõtmata; ei esita välja mõeldud numbreid.
 
 Kui labori katse jätkub: kohalolev operaator hädastopi juures, ainult eelnevalt kontrollitud tööd, registreeri ajad ja ühikud. Esmalt testida võrku/HTTP-d ilma liikumiseta. Ei tohi käivitada uut jada ainuüksi dokumendis oleva arvutuse põhjal.
+
+
+## Mõõtmise mallid (05.12)
+
+- [remote_latency.csv](remote_latency.csv): 30 tööd 1 s ning 30 tööd 5 s intervalliga; lisaks kaamerakoormuse võrreldavad katsed. Ühe video kaadrinumbrid ja video tegelik FPS, mitte eri arvutite sünkroniseerimata kellad. Ebaõnnestunud töö märgitakse, mitte ei eemaldata.
+- [camera_measurements.csv](camera_measurements.csv): tegelikud kaadrid, baitide arv, mõõdetud kestus ja viide. Baitide mõõtmise koht (JPEG payload või võrguliiklus) kirja märkuses.
+- [disconnect_tests.csv](disconnect_tests.csv): 3 katkestust, kohalik lõpetamine, vastus pärast taastumist, kordusliikumise puudumine.
+
+Kõik kolm on tühjad mõõtemallid, mitte katsetulemused. [Ühine katseplaan](../../../LAB12_MEASUREMENTS.md).
