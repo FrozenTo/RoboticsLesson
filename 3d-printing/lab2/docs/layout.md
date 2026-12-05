@@ -9,9 +9,7 @@
 See fail on labori 2 analüüsi alus: sisendid, töökohad, väljundid ja iga hoidiku ruut.
 Allikas: [`../Readme.md`](../Readme.md), [`../MG 400 rakis.md`](../MG%20400%20rakis.md).
 
-> **KAARDISTA ISE.** Tabelites on nominaal (õppejõu antud / eeldatud) ja tühi lahter
-> tegeliku nihikuga mõõdetud väärtuse jaoks. Täida mõõdetud veerud päris mõõtmistega,
-> kirjuta ühikud ja kuupäev. Ära kustuta nominaali — lisa tegelik kõrvale.
+> Tabelis on varasem nominaal (tööjuhend / eeldus) ja tegelikud nihikumõõdud 05.12.2026. Varasem nominaal on säilitatud võrdluseks; edasises projekteerimises lähtume tegelikest mõõtudest.
 
 ## 1. Mõõdud
 
@@ -20,23 +18,26 @@ Mõõdetud nihikuga, ühikud mm. AtomS3 ja Atomi mannekeen on kursuse standard
 
 | Detail | Nominaal (L × W × H, mm) | Mõõdetud nihikuga (mm) | Märkus |
 | :--- | :--- | :--- | :--- |
-| AtomS3 | 24 × 24 × 13 | | ekraan ülespoole igas pesas |
-| Polükarbonaatklaas | 24 × 24 × 2 | | õhuke, sile, kerge — kõige raskem tõsta |
-| Akumoodul | 24 × 24 × 18 | | ruut, sama põhi kui AtomS3, 18 mm kõrge |
+| AtomS3R | 24 × 24 × 13 | 24,10 × 24,10 × 13,05 | ekraan ülespoole igas pesas |
+| Polükarbonaatklaas 1 | 24 × 24 × 2 | 29,67 × 29,67 | paksus mõõdetud klaasil: 1,55 mm (mõlema klaasi paksust eraldi ei fikseeritud) |
+| Polükarbonaatklaas 2 | 24 × 24 × 2 | 29,58 × 29,67 | paksus vt eelmist rida |
+| Akumoodul | 24 × 24 × 18 | 24,10 × 24,06 × 18,00 | ruudukujuline |
+
+**Parandus 05.12.2026 (õppejõu tagasiside järel):** varasem 24 × 24 × 2 mm klaasi mõõt ei vasta meie kasutuses olevatele klaasidele. Kahe klaasi mõõtmise põhjal on töömõõt 29,7 × 29,7 × 1,55 mm (29,7 mm on ümardatud projekteerimismõõt, mitte tootja kinnitatud standard). Atomi ja aku mõõdud on samuti mõõdetud. Klaasi mõõtmise tegi Toomas; teiste kohalolijate kohta andmed puuduvad.
 
 ### Pesade lõtk (Labor 1 põhjal)
 
-Labor 1 kuubi tulemus: **0,1 mm** oli kinni / liikus suure jõuga, paras oli **≥ 0,2 mm**.
+Labor 1 kuubi tulemus: **0,1 mm külje kohta** oli kinni / liikus suure jõuga. Vähemalt 0,2 mm külje kohta on esialgne soovitus, mitte eraldi 0,2 mm kuubiga kinnitatud mõõtetulemus.
 Lõtk ei pea olema kõigil pesadel sama — mida täpsem koht, seda väiksem lõtk ja seda suurem kaldserv.
 
 | Pesa | Kasutatud lõtk (mm) | Labor 1 number, millelt tuli | Põhjendus |
 | :--- | :--- | :--- | :--- |
-| Sisend | | 0,1 / 0,2 | lõtk ≥ 0,2 mm külje kohta + 45° kaldserv ülal |
+| Klaasi sisend | 0,45 (arvutuslik külje kohta) | 0,1 mm katse; 0,2 mm soovitus | õppejõu kontrollitud CAD-pesa 30,6 mm, töömõõt 29,7 mm; prinditud pesa mõõtmata |
+| Atomi / aku sisend | mõõtmata | 0,1 mm katse; 0,2 mm soovitus | kontrollida tegelikku pesa ja sobivust |
 | Töökoht | | 0,1 / 0,2 | detail peab paigal seisma; väike lõtk, suur kaldserv |
 | Väljund | | 0,1 / 0,2 | robot paneb ebatäpsemalt; suurem kaldserv |
 
-Pesa mõõt = detail + 2 × lõtk külje kohta. 24 mm detaili ja 0,2 mm lõtku korral on pesa
-**24,4 mm** (mitte 26 mm). 1 mm lõtku ei kasutata — see teeb pesa liiga lõdvaks.
+Pesa mõõt = detail + 2 × lõtk külje kohta. Klaasi olemasoleva CAD-mudeli 30,6 mm pesa annab 29,7 mm töömõõdu korral kogulõtkuks 0,9 mm ehk **0,45 mm külje kohta**. Mõõdetud klaaside puhul on arvutuslik külglõtk 0,465–0,51 mm (eeldusel, et pesa vastab CAD-mõõdule). Tegelik prinditud pesa sisemõõt ja sobivus tuleb veel kontrollida. 24,1 mm Atomi / aku maksimaalse laiuse puhul oleks 0,2 mm külglõtkuga arvutuslik pesa 24,5 mm; see ei ole mõõdetud ega kinnitatud mudelimõõt. Väljundpesa peab arvestama ka 29,7 mm klaasi üleulatusega.
 
 ## 2. Protsess
 
@@ -72,7 +73,7 @@ väljund teisel pool (numbrid +3…+5). Käsi liigub protsessis ühes suunas.
 | Põhiväljundi hoidik (4-le) | E+3, E+4 | 2 × 1 | väljund | 325 / 341 |
 | Praagi hoidik | F+5 | 1 × 1 | väljund | 397 |
 
-Kõik sisendhoidikud hoiavad **vähemalt 4 ühikut**; ~24 mm detailide puhul ei mahu 4 pesa
+Kõik sisendhoidikud hoiavad **vähemalt 4 ühikut**; 24,1–29,7 mm detailide puhul ei mahu 4 pesa
 1 × 1 ruutu, seega on need **2 × 2** (välismõõt 83,5 × 83,5 mm). Töökoht ja praak on 1 × 1
 (41,5 × 41,5 mm), põhiväljund 2 × 1 (83,5 × 41,5 mm).
 
