@@ -1,6 +1,6 @@
 # What's Left to Do — Failed Cube (`RoboticsLesson`)
 
-*Updated: 2026-12-05 (after commit `e93cfdb`; all 6 L1/L2 tags currently at `e93cfdb`)*
+*Updated: 2026-12-05 (after `cce0d85` & `cccb2eb`; all 6 L1/L2 tags moved to latest `main`)*
 
 ---
 
@@ -8,18 +8,16 @@
 
 ### 1. 3D Printing (L1 & L2)
 - [x] Create a 3D printing **development log** (`3d-printing/development-log.md`).
-- [x] Add `bom.md` for L1 (`3d-printing/lab1/docs/bom.md`; L2 already has `3d-printing/lab2/docs/bom.md`).
-- [x] Document L1/L2 file inventory, mismatches, and 3-line explanations in `3d-printing/lab1/README.md`, `3d-printing/lab2/Readme.md`, and `3d-printing/lab1/PAINDLIKT.md`.
+- [x] Add `bom.md` for L1 & L2 (`3d-printing/lab1/docs/bom.md`, `3d-printing/lab2/docs/bom.md`).
+- [x] Rename `pastakahoidja2.f3d` / `.3mf` → `pastakahoidja3.f3d` / `.3mf` (`cce0d85`).
+- [x] Reconcile glass size (`29.7 mm` measured glass vs `~30.4 mm` printed / `30.6 mm` CAD slot fits; `24 mm` was an outdated assumption), catalogue all L1/L2 CAD models, and add 3-line explanations (`models.md`, `pen_holder.md`, `camera_holder.md`, `grid_reconciliation.md`, `refit_test.md`, `PAINDLIKT.md`).
+- [x] Record 4-point grid calibration (`0.58 mm` residuals, glass `Z = -151.1 mm`) and 10/10 pick-and-place transfers (`I3` ↔ `J3`) (`cccb2eb`).
 - [ ] Add **photos** of printed parts and the pen/camera holder mounted on the MG400 robot.
-- [ ] **L1 (physical/CAD):**
-  - [ ] Print **0.2 mm cube** and measure actual clearance; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder travel.
-  - [ ] Rename `pastakahoidja2.f3d` / `.3mf` to v3 (82 mm).
+- [ ] **L1 (physical):** Print **0.2 mm cube** and measure clearance; measure printed `1.5 mm` flexible piece deflection/yield/break; measure pen-holder Z-travel.
 - [ ] **L2 (physical/CAD):**
-  - [ ] Fix glass holder model (`glass_width = 30 mm` → **24 mm** lab glass) and reprint.
-  - [ ] Reconcile `layout.md` vs `config.json`/`cells.json` grid cells and Row 1 `X = 401.19` vs formula `391.5`.
-  - [ ] Increase/verify camera tube `socketClearance = 0.2 mm`.
-  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`) and design/print XIAO tool-camera mount.
-  - [ ] Run physical measurements: `refit_test.csv` (5 rounds × 4 glasses), calibration cross + error/Z, tool weight before/after camera, webcam height & vibration in pixels.
+  - [ ] Verify/increase camera tube `socketClearance` (currently `0.2 mm` diameter = `0.1 mm/side`).
+  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`) and finalize XIAO tool-camera mount.
+  - [ ] Run remaining physical tests: 20-glass `refit_test.csv` (5 rounds × 4 glasses), independent far-cell XY error + grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
 
 ### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / Optional Measurements
 - [ ] Redraw L1 `First diagram.drawio` to show USB serial instead of WiFi.
@@ -32,7 +30,8 @@
 - [ ] If re-running on hardware: capture real 100 Hz log (`30 + 30` pulses raw vs op-amp), SNR before/after, and partial-grip detection time.
 
 ### 4. Final L1/L2 Step
-- [ ] After 3D printing pushes its fixes, move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to the final commit and notify Kaspar.
+- [x] Move all 6 tags (`3d-print-lab1/2`, `data-acquisition-lab1/2`, `smart-solutions-lab1/2`) to latest `main` including `cce0d85` & `cccb2eb`.
+- [ ] Notify Kaspar about the updated tags.
 
 ---
 
