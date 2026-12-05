@@ -17,10 +17,13 @@
 - **Seest test (WiFi väljas, 4G+ mobiilne andmeside, VPN sees):** `http://10.66.66.2:8765` avanes telefonis (`MG400 Studio v1.9.4 — Enabled / idle`). Vt ekraanipilti: ![Telefonis avatud MG400 Studio üle 4G+ ja WireGuardi](docs/screenshots/phone_vpn_mobile_data.jpg)
 - **Väljast test (VPN väljas + suletud pordid):** `http://10.66.66.2:8765` ei avane enam; välisel pordikontrollil `narva3.roboarena.org` vastu olid avatud ainult `22/80/443`, samal ajal kui `8765`, `30003` ja `8080` olid tulemüüriga filtreeritud (timeout).
 - **Lisadokumendid:**
+  - [`docs/address_plan.md`](docs/address_plan.md) — täielik aadressiplaan tabelina (seadmed, IP, mask, määraja) ja `192.168.1.6` alamvõrgu otsus.
   - [`docs/vpn_setup.md`](docs/vpn_setup.md) — WireGuard seadistus (ilma privaatvõtmeteta), `AllowedIPs` põhjendused, tunneli lõpp-punkti analüüs ja välised testid.
-  - [`docs/network_tunnel.drawio`](docs/network_tunnel.drawio) — võrgu ja tunneli skeem (draw.io).
+  - [`docs/network_tunnel.drawio`](docs/network_tunnel.drawio) — võrgu ja tunneli skeem (muudetav draw.io fail):
+    ![Labor 3 võrgu ja WireGuard VPN skeem](docs/network_tunnel.png)
   - [`docs/routing.md`](docs/routing.md) — dropleti ruutimistabel ja NAT analüüs (`193.40.211.66`).
   - [`docs/safety_agreement.md`](docs/safety_agreement.md) — Labor 3 otsejuhtimise ohutuskokkulepe.
+  - [`docs/nk009_runbook.md`](docs/nk009_runbook.md) — samm-sammult juhend `NK-009` peal katsete tegemiseks.
 
 ### 48-tunni tunneli logija (`src/tunnel_logger.py`, `src/summarize_tunnel.py`)
 - Teenus `tunnel-logger.service` jookseb dropletis `Narva-VPN3` ja pingib `10.66.66.2` iga **10 sekundi** tagant.
