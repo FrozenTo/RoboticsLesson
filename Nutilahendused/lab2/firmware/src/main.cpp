@@ -411,6 +411,8 @@ String performOnePoll(bool manualTest = false) {
   if (hasPendingResult) {
     if (postResultToServer(pendingResultId, pendingResultStatus, pendingResultWhy)) {
       hasPendingResult = false;
+    } else {
+      return "{\"ok\":false,\"error\":\"Previous result pending\"}";
     }
   }
 
@@ -435,6 +437,7 @@ String performOnePoll(bool manualTest = false) {
   String reqBody;
   serializeJson(req, reqBody);
 
+  const uint32_t pollStartedMs = millis();
   const int code = http.POST(reqBody);
   String respBody = http.getString();
   http.end();
@@ -451,6 +454,14 @@ String performOnePoll(bool manualTest = false) {
       const String job = resp["job"] | "";
       const String arg = resp["arg"] | "";
       Serial.printf("POLL_JOB msg=%d job=%s arg=%s\n", msgId, job.c_str(), arg.c_str());
+
+      // TTL is remaining time at server dispatch; subtract the whole poll time conservatively.
+      const int ttl = resp["ttl_left"] | 0;
+      if (!resp["ttl_left"].is<int>() || ttl <= 0 ||
+          static_cast<uint64_t>(ttl) * 1000ULL <= static_cast<uint32_t>(millis() - pollStartedMs)) {
+        queueResult(msgId, "refused", "Expired or missing TTL");
+        return respBody;
+      }
 
       if (job == "image") {
         bool ok = handleImageJob(arg);
@@ -469,7 +480,7 @@ String performOnePoll(bool manualTest = false) {
             currentCharacter = currentLetter;
             numericMode = false;
             drawStatusScreen("RUN " + arg);
-            Serial.printf("PRINT=%c\n", currentCharacter);
+            // Remote jobs use JOB only; PRINT is reserved for local button presses.
           } else {
             drawStatusScreen(arg);
           }
@@ -556,6 +567,7 @@ const char kAtomPageHtml[] PROGMEM = R"HTML(
     <label>Lab WiFi SSID</label><input id="ssid">
     <label>Lab WiFi Password</label><input id="wpass" type="password" placeholder="(leave blank to keep)">
     <label>Setup AP Password (min 8 chars)</label><input id="appass" type="password" placeholder="(leave blank to keep)">
+    <label>Web password (min 12 chars)</label><input id="webpass" type="password" autocomplete="new-password" placeholder="(leave blank to keep)">
     <button type="button" onclick="saveAll(true)">Save WiFi & Reconnect</button>
   </div>
 </div>
@@ -606,6 +618,7 @@ async function saveAll(reconnect=false){
     ssid: document.getElementById('ssid').value.trim(),
     wpass: document.getElementById('wpass').value,
     appass: document.getElementById('appass').value,
+    webpass: document.getElementById('webpass').value,
     reconnect
   };
   const r = await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -613,6 +626,7 @@ async function saveAll(reconnect=false){
   document.getElementById('apikey').value = '';
   document.getElementById('wpass').value = '';
   document.getElementById('appass').value = '';
+  document.getElementById('webpass').value = '';
   loadCfg();
 }
 loadCfg(); testSensor();
@@ -690,6 +704,10 @@ void setupWebRoutes() {
     if (!doc["appass"].isNull() && doc["appass"].as<String>().length() >= 8)
       apPass = doc["appass"].as<String>();
 
+    if (!doc["webpass"].isNull()) {
+      const String newPass = doc["webpass"].as<String>();
+      if (newPass.length() >= 12) webPass = newPass;
+    }
     saveSettings();
     webServer.send(200, "application/json", "{\"ok\":true}");
     if (doc["reconnect"] | false) {

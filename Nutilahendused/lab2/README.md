@@ -323,3 +323,7 @@ Repos on kaustas `smart-solutions/lab2/`:
 * **Mida järgmine labor peaks enne alustamist teadma:** Droplet `narva3.roboarena.org` ja Postkontor töötavad HTTPS-i peal (`22/80/443`); kaamerad jäävad `NK-009` peale; L3 VPN tuleb eraldi `wg0` liidesele.
 
 ### Tagasiside
+
+## 05.12 dokumentide ja lähtekoodi järelkontroll
+
+[API](docs/server_api.md), [Atomi leht](docs/atom_page.md), [latentsus ja kaamerad](docs/latency_and_cameras.md), [BOM](docs/bom.md). [Jaama v1.9.4 salvestatud jadad](../../MG400%20python%20apps/mg400_grid_website_v19_3/data/sequences.json) sisaldavad Full ja Full sequence; see ei kinnita, et dropleti allowlist või silla live-täitmine töötab. Teise jada H2/H3 erinevus vajab kohalikku kontrolli. Vana tühja sequences.json märge puudutas varasemat versiooni. Preset vaikimisi keelatud; bridge tagastab ausa refused nii kaugkirjale kui kaugpresetile kuni päris integratsioon on kohapeal valideeritud. Dry-run ei tõesta liikumist. Uus firmware kontrollib TTL-i, ei väljasta kaugkirja korral kohalikku PRINT sündmust ning võimaldab veebiparooli muuta; lähtekood salvestatud, ei ole flashitud. Serveri offline testid lisatud (Flask puudus kontrollkeskkonnas; ei käivitatud). Dropletit ega roboti töötavat seadistust ei muudetud.

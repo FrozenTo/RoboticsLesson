@@ -2,17 +2,17 @@
 
 ## 1. Repo ja ettevalmistus
 
-- [O] Loo kaust `smart-solutions/lab1/`
-- [O] Kopeeri labori ülesanne faili `README.md`
-- [O] Loo kaust `src/`
-- [O] Loo kaust `firmware/`
-- [O] Loo kaust `data/`
-- [O] Loo kaust `docs/`
-- [O] Kontrolli ja uuenda repo juurkaustas `AGENTS.md`
-- [O] Loo `CHECKLIST.md`
+- [ ] Loo kaust `smart-solutions/lab1/`
+- [x] Kopeeri labori ülesanne faili `README.md`
+- [ ] Loo kaust `src/`
+- [ ] Loo kaust `firmware/`
+- [x] Loo kaust `data/`
+- [x] Loo kaust `docs/`
+- [ ] Kontrolli ja uuenda repo juurkaustas `AGENTS.md`
+- [x] Loo `CHECKLIST.md`
 - [/] Alusta arenduspäevikut
-- [O] Pane kirja meeskonnaliikmed
-- [O] Tee esialgne draw.io skeem kogu süsteemist
+- [x] Pane kirja meeskonnaliikmed
+- [x] Tee esialgne draw.io skeem kogu süsteemist
 
 ---
 
@@ -21,13 +21,13 @@
 **Tähtaeg: 22.09.2026**
 
 - [ ] Vaata üle, millised vajalikud osad on juba olemas
-- [O] Kontrolli, kas sülearvutil on Ethernet-port
-- [O] Vajadusel lisa USB-C → Ethernet adapter
-- [O] Kontrolli LAN-kaabli olemasolu
-- [O] Kontrolli USB-C kaablite olemasolu
-- [O] Kontrolli markeri/pastaka olemasolu
-- [O] Kontrolli paberi olemasolu
-- [O] Kontrolli maalriteibi olemasolu
+- [ ] Kontrolli, kas sülearvutil on Ethernet-port
+- [ ] Vajadusel lisa USB-C → Ethernet adapter
+- [ ] Kontrolli LAN-kaabli olemasolu
+- [ ] Kontrolli USB-C kaablite olemasolu
+- [ ] Kontrolli markeri/pastaka olemasolu
+- [ ] Kontrolli paberi olemasolu
+- [ ] Kontrolli maalriteibi olemasolu
 - [ ] Kontrolli AtomS3 jaoks vajalikke lisatarvikuid
 - [ ] Pane puuduvad komponendid faili `docs/bom.md`
 - [ ] Lisa iga komponendi juurde põhjendus, miks seda vaja on
@@ -38,13 +38,13 @@
 
 ## 3. MG400 võrguühendus
 
-- [O] Ühenda MG400 LAN-kaabliga arvutiga
-- [O] Kontrolli roboti aadressi: `192.168.1.6`
-- [O] Seadista arvuti Ethernet-adapter:
-  - [O] IP: `192.168.1.50`
-  - [O] Mask: `255.255.255.0`
-  - [O] Gateway: tühi
-- [O] Testi ühendust käsuga `ping 192.168.1.6`
+- [ ] Ühenda MG400 LAN-kaabliga arvutiga
+- [ ] Kontrolli roboti aadressi: `192.168.1.6`
+- [ ] Seadista arvuti Ethernet-adapter:
+  - [ ] IP: `192.168.1.50`
+  - [ ] Mask: `255.255.255.0`
+  - [ ] Gateway: tühi
+- [ ] Testi ühendust käsuga `ping 192.168.1.6`
 - [ ] Pane aadressiplaan dokumentatsiooni
 - [ ] Pane kirja kasutatud Ethernet-liides
 
@@ -52,23 +52,23 @@
 
 ## 4. MG400 baaspakett
 
-- [O] Laadi/klooni `KKallas/mg400-base`
-- [O] Kontrolli baaspaketi README-d
-- [O] Loo Python virtual environment
-- [O] Installi vajalikud Python paketid
-- [O] Käivita `mg400 status`
-- [O] Kontrolli, et roboti režiim kuvatakse
-- [O] Kontrolli, et roboti praegune asend kuvatakse
-- [O] Käivita `mg400 serve`
-- [O] Ava MG400 veebiliides
-- [O] Ühenda robot veebiliidesest
-- [O] Luba robot veebiliidesest
-- [O] Testi X liikumist
-- [O] Testi Y liikumist
-- [O] Testi Z liikumist
-- [O] Testi R liikumist
-- [O] Testi salvestatud asendeid
-- [O] Esimesed liikumised tee 20% kiirusega
+- [ ] Laadi/klooni `KKallas/mg400-base`
+- [ ] Kontrolli baaspaketi README-d
+- [ ] Loo Python virtual environment
+- [ ] Installi vajalikud Python paketid
+- [ ] Käivita `mg400 status`
+- [ ] Kontrolli, et roboti režiim kuvatakse
+- [ ] Kontrolli, et roboti praegune asend kuvatakse
+- [ ] Käivita `mg400 serve`
+- [ ] Ava MG400 veebiliides
+- [ ] Ühenda robot veebiliidesest
+- [ ] Luba robot veebiliidesest
+- [ ] Testi X liikumist
+- [ ] Testi Y liikumist
+- [ ] Testi Z liikumist
+- [ ] Testi R liikumist
+- [ ] Testi salvestatud asendeid
+- [ ] Esimesed liikumised tee 20% kiirusega
 
 ---
 
@@ -94,17 +94,17 @@ Baaspaketi eeldus:
 
 Kontrollida enne kasutamist.
 
-- [O] Leia pumbakasti dokumentatsioon
-- [O] Kontrolli pumbakasti ühendusi
-- [O] Kontrolli DO1 multimeetriga
-- [O] Kontrolli DO2 multimeetriga
-- [O] Tuvasta, milline DO juhib imemist
-- [O] Tuvasta, milline DO juhib puhumist
-- [O] Testi imemist käsurealt
-- [O] Testi puhumist käsurealt
-- [O] Pane õiged DO-numbrid dokumentatsiooni
-- [O] Kirjelda, kuidas DO-numbrid üle kontrolliti
-- [O] Märgi üles, kui baaspaketi eeldus oli vale
+- [ ] Leia pumbakasti dokumentatsioon
+- [ ] Kontrolli pumbakasti ühendusi
+- [ ] Kontrolli DO1 multimeetriga
+- [ ] Kontrolli DO2 multimeetriga
+- [x] Tuvasta, milline DO juhib imemist
+- [x] Tuvasta, milline DO juhib puhumist
+- [ ] Testi imemist käsurealt
+- [ ] Testi puhumist käsurealt
+- [x] Pane õiged DO-numbrid dokumentatsiooni
+- [x] Kirjelda, kuidas DO-numbrid üle kontrolliti
+- [ ] Märgi üles, kui baaspaketi eeldus oli vale
 
 ---
 
@@ -112,17 +112,17 @@ Kontrollida enne kasutamist.
 
 Õpeta robotile:
 
-- [O] `above_source`
-- [O] `source`
-- [O] `above_finished`
-- [O] `finished`
+- [ ] `above_source`
+- [ ] `source`
+- [ ] `above_finished`
+- [ ] `finished`
 
 Seejärel:
 
-- [O] Kontrolli iga positsiooni X
-- [O] Kontrolli iga positsiooni Y
-- [O] Kontrolli iga positsiooni Z
-- [O] Kontrolli iga positsiooni R
+- [ ] Kontrolli iga positsiooni X
+- [ ] Kontrolli iga positsiooni Y
+- [ ] Kontrolli iga positsiooni Z
+- [ ] Kontrolli iga positsiooni R
 - [x] Salvesta positsioonid faili `data/positions.json`
 - [ ] Kontrolli, et positsioonid laaditakse failist õigesti
 
@@ -171,8 +171,8 @@ Robot peab tõstma detaili allikast valmis pessa 10 korda järjest.
 - [ ] Kontrolli board: `m5stack-atoms3`
 - [ ] Kontrolli M5Unified kasutamist
 - [ ] Ühenda AtomS3 USB-C-ga
-- [O] Buildi projekt
-- [O] Laadi firmware AtomS3-le
+- [x] Buildi projekt
+- [x] Laadi firmware AtomS3-le
 - [ ] Ava Serial Monitor
 - [ ] Sea Serial Monitor kiiruseks `115200`
 - [ ] Kontrolli, et AtomS3 käivitub õigesti
@@ -603,3 +603,11 @@ git push origin smart-solutions-lab1
 
 
 05.12.2026: 10/10 õnnestunud üleviimist I3 ja J3 vahel. [Tulemused](docs/pick_test.csv). Täpne kiirus (sh 20% nõue) ei ole logitud.
+
+### 05.12 tõendite kontroll
+- [x] [Tegelik USB skeem](First%20diagram.drawio)
+- [x] [Tähe kanal](docs/letter_channel.md) ja [trajektoorid](docs/letters.md) dokumenteeritud.
+- [x] K ja M joonistatud 03.10 (päevik); kolmas füüsiline täht ja joonlaua mõõt lahti.
+- [x] [10/10 üleviimist](docs/pick_test.csv) 05.12; kiirust ei logitud.
+- [x] [Atomi lehe seis](docs/atom_page.md), [BOM](docs/bom.md) ja [latentsuse piirang](docs/latency.md) kirjas.
+Varasemad [O] ei tõenda iseenesest mõõtmist; kinnitamata punktid jäetud lahti.

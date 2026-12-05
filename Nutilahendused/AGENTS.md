@@ -952,3 +952,6 @@ When asked to implement a change:
 10. Preserve compatibility with the other connected laboratory subjects whenever possible.
 
 When uncertain about a physical hardware value, prefer a configurable placeholder and ask for or wait for the real measurement rather than guessing.
+
+## Tegelik L1/L2 ühendus (05.12)
+L1 USB CDC 115200, mitte WiFi JSON; L2 HTTPS poll + USB JOB/JOB_RESULT. L1 PRINT on ainult kohalik sündmus. Kaugliikumine ei tohi saada done ilma tõendatud töö lõpetamiseta. Presetid peavad olema kohapeal kontrollitud; uus kood vaikimisi keeldub. Ära muuda robotikoordinaate, ära käivita liigutusi ega flash'i ilma operaatorita. Vt [L1 kanal](lab1/docs/letter_channel.md), [L2 API](lab2/docs/server_api.md).

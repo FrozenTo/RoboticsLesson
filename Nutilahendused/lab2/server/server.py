@@ -49,7 +49,7 @@ ATOM_OFFLINE_AFTER_SECONDS = int(os.environ.get("ATOM_OFFLINE_AFTER_SECONDS", "3
 MAX_IMAGE_BYTES = int(os.environ.get("MAX_IMAGE_BYTES", str(512 * 1024)))
 ALLOWED_PRESETS = [
     p.strip()
-    for p in os.environ.get("ALLOWED_PRESETS", "pick_place,demo,home").split(",")
+    for p in os.environ.get("ALLOWED_PRESETS", "").split(",")
     if p.strip()
 ]
 
@@ -427,7 +427,9 @@ def api_status():
 @app.post("/api/jobs")
 @require_ui_auth
 def create_job():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(ok=False, error="Expected JSON object"), 400
     job = str(data.get("job", "")).strip()
     arg = str(data.get("arg", "")).strip()
     now = time.time()
@@ -548,7 +550,9 @@ def create_image_job():
 @app.post("/api/atom/poll")
 @require_atom_auth
 def atom_poll():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(ok=False, error="Expected JSON object"), 400
     device = str(data.get("device", "atom"))[:64]
     robot = str(data.get("robot", "unknown"))[:32]
     pressure = data.get("p")
@@ -568,6 +572,8 @@ def atom_poll():
             (device, robot, pressure, now),
         )
         expire_old_jobs(conn, now)
+        if robot.lower() == 'busy':
+            return jsonify(msg=None, server_time=utc_iso(now))
         row = conn.execute(
             """
             SELECT * FROM jobs
@@ -596,11 +602,13 @@ def atom_poll():
 @app.post("/api/atom/result")
 @require_atom_auth
 def atom_result():
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(ok=False, error="Expected JSON object"), 400
     msg_id = data.get("msg")
     result = str(data.get("result", "")).strip().lower()
     why = str(data.get("why", "")).strip()[:200]
-    if not isinstance(msg_id, int) or result not in ("done", "refused"):
+    if type(msg_id) is not int or result not in ("done", "refused"):
         return jsonify(ok=False, error="Requires integer 'msg' and result 'done' or 'refused'"), 400
 
     now = time.time()
@@ -610,12 +618,15 @@ def atom_result():
             """
             UPDATE jobs
             SET status = ?, why = ?, completed_at = ?
-            WHERE id = ? AND status IN ('dispatched', 'pending')
+            WHERE id = ? AND status = 'dispatched'
             """,
             (result, why, now, msg_id),
         )
         if cur.rowcount == 0:
-            return jsonify(ok=False, error="Job not found or already finalized"), 404
+            old = conn.execute("SELECT status FROM jobs WHERE id = ?", (msg_id,)).fetchone()
+            if old is not None and old["status"] == result:
+                return jsonify(ok=True, msg=msg_id, result=result, duplicate=True)
+            return jsonify(ok=False, error="Job not dispatched or already finalized differently"), 409
 
     return jsonify(ok=True, msg=msg_id, result=result)
 

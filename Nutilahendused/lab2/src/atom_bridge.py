@@ -33,35 +33,16 @@ def run_job(station_url: str, job: str, arg: str, dry_run: bool) -> tuple[str, s
     if dry_run:
         print(f"[DRY-RUN] Executing job={job} arg={arg}")
         time.sleep(1.0)
-        return "done", "dry-run ok"
+        return "refused", "dry-run only: no physical motion"
 
     ready, reason = check_robot_ready(station_url)
     if not ready:
         return "refused", reason
 
     if job == "preset":
-        try:
-            r = requests.post(
-                f"{station_url}/api/sequences/run",
-                json={"name": arg},
-                timeout=5.0,
-            )
-            if not r.ok:
-                return "refused", f"sequence error: {r.text[:120]}"
-            # Wait for sequence to finish (up to 60s)
-            deadline = time.monotonic() + 60.0
-            while time.monotonic() < deadline:
-                time.sleep(0.5)
-                st = requests.get(f"{station_url}/api/state", timeout=2.0).json()
-                rt = st.get("runtime", {})
-                if not rt.get("busy"):
-                    if rt.get("error"):
-                        return "refused", rt["error"][:120]
-                    return "done", f"preset {arg} finished"
-            return "refused", "preset timed out"
-        except Exception as exc:
-            return "refused", str(exc)[:120]
-
+        # Do not execute an unverified remote motion sequence. A local operator
+        # must first validate the saved sequence and its completion reporting.
+        return "refused", "remote preset execution not validated on hardware"
     if job == "letter":
         # Lab 1 letter-drawing script (MG400 python apps/atom_letter.py) is not
         # wired into this bridge yet — refuse honestly instead of faking "done".

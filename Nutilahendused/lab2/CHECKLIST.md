@@ -281,3 +281,10 @@ Iga kaamera kohta: viide (sündmus → nähtav), kaadrid sekundis, ribalaius.
 - [ ] Kus hoiab Atom oma võtit püsivara flash'imise ajal, et see kunagi git'i ei jõuaks?
 - [ ] Millised Fusion 360 failid peavad `.f3z`-ina repos olema: ainult selle labori kaamerakinnitused, või ka Labori 1 ja 3D printimise L2 mudelid?
 - [ ] Kas `.f3z` arhiivid lähevad repo juurde, `models/`-i või `3d-printing/lab2/models/`-i?
+
+### 05.12 dokumentide järelkontroll
+- [x] [API](docs/server_api.md), [Atomi seadete leht](docs/atom_page.md), [BOM](docs/bom.md), [arvutuslik latentsus ja kaamerad](docs/latency_and_cameras.md) dokumenteeritud.
+- [x] [Offline testide lähtekood](server/tests/test_postkontor.py) olemas (käivitamata).
+- [ ] Uus firmware build/flash, serveri deployment ja test kohapeal.
+- [ ] Kaugliikumise päris integratsioon, 30+30, kaamerad, katkestused ja telefoni ekraanipildid.
+Varasemad L1/L2 tegelikud sündmused on päevikus; lähtekoodi olemasolu ei tähenda riistvaratesti.

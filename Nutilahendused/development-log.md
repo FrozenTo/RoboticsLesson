@@ -140,3 +140,8 @@
 - Juhtus: pärast parandust õnnestusid kõik 10 tõstmist ja asetust (10/10). [CSV](lab1/docs/pick_test.csv), [kalibreerimine](../3d-printing/lab2/docs/grid_reconciliation.md).
 - Otsustasime: kasutame tegelikult mõõdetud ruudustikku, mitte varasema malli koordinaate.
 - Lahti: kiirus, R, lähenemis-Z ja täpne suund jäid selles katses logimata; 20 klaasi refit-katse eraldi.
+
+## 05.12.2026 — dokumentide ja lähtekoodi järelkontroll (ChatGPT)
+- Säilitatud meeskonna uus 10/10 üleviimise katse ja 4 punkti kalibreerimine. L1 USB skeem parandatud; K/M tõendid, A koodipunktid, kanal, Atomi lehe piirang, pick ja latentsuse seis dokumenteeritud.
+- L2 lähtekood: TTL kontroll enne tööd, kaug PRINT eemaldatud, veebiparooli muutmine; serveris busy/JSON/terminalseisundi kontroll ja idempotentne tulemuse retry. Sild keeldub kaugliikumisest kuni kohapealne valideerimine; dry-run ei ole done.
+- Lisatud offline testid ja teoreetiline polli võrdlus. Flask puudub siin keskkonnas, testid käivitamata; ei ole kompileeritud, flashitud, deploy'tud ega robotit liigutatud. Päris latentsus, kaamerad, katkestused ja liikumise integratsioon lahti.

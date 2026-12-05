@@ -22,3 +22,7 @@ Single unified web page served by AtomS3R on port `80` (reachable at its lab WiF
 - `POLL_NOW` → trigger an immediate HTTPS poll
 - `ROBOT_STATE=<state>` → update robot status reported to Post Office
 - `JOB_RESULT=<id>,<done|refused>,<why>` → report completed/refused job back to Post Office
+
+## 05.12 lähtekood (veel flash'imata)
+
+Lisatud veebiparooli vahetuse väli (vähemalt 12 märki; tühi jätab vana). Esialgne MAC-põhine parool pole tugev saladus; muuda see ja AP parool kohapeal, ära avalda lehte internetis. Kohalik HTTP ei krüpteeri Basic Authi. Serveri HTTPS ja X-Atom-Key jäävad eraldi. Olemasolev NVS võib sisaldada vana parooli. Uus lähtekood kontrollib ttl_left ning ei väljasta kaugkirja korral PRINT=; kohalik pikk vajutus jääb samaks. Puhverdatud tulemus tuleb saata enne järgmist polli. Seadme kompileerimine/flash ja füüsiline kontroll jäid lahti.

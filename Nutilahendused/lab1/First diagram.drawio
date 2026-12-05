@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="atoms3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;" value="&lt;b&gt;AtomS3&lt;/b&gt;&lt;br&gt;&lt;br&gt;• nupp&lt;br&gt;• ekraan&lt;br&gt;• WiFi AP" vertex="1">
+        <mxCell id="atoms3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;" value="&lt;b&gt;AtomS3&lt;/b&gt;&lt;br&gt;&lt;br&gt;• nupp&lt;br&gt;• ekraan&lt;br&gt;• USB CDC serial" vertex="1">
           <mxGeometry height="130" width="180" x="400" y="40" as="geometry" />
         </mxCell>
         <mxCell id="laptop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f4f8;strokeColor=#6c8ebf;fontColor=#333333;" value="&lt;b&gt;Sülearvuti / JAAM&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Python&lt;br&gt;• Flask&lt;br&gt;• tähe vastuvõtt&lt;br&gt;• trajektoori loomine" vertex="1">
@@ -22,7 +22,7 @@
         <mxCell id="paper" parent="1" style="shape=document;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;size=0;" value="Paber" vertex="1">
           <mxGeometry height="80" width="130" x="425" y="870" as="geometry" />
         </mxCell>
-        <mxCell id="e1" edge="1" parent="1" source="atoms3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=2;strokeColor=#6c8ebf;" target="laptop" value="WiFi / HTTP&lt;br&gt;{&quot;letter&quot;:&quot;A&quot;}">
+        <mxCell id="e1" edge="1" parent="1" source="atoms3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;endArrow=classic;strokeWidth=2;strokeColor=#6c8ebf;" target="laptop" value="USB CDC / 115200 baud&lt;br&gt;GET_CHAR / CHAR= / PRINT=">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e2" edge="1" parent="1" source="laptop" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;strokeWidth=2;strokeColor=#d6b656;" target="mg400" value="Ethernet / TCP-IP">

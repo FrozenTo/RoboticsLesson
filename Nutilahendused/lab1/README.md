@@ -271,3 +271,11 @@ Repos on kaustas `smart-solutions/lab1/`:
 * **Mida järgmine labor peaks enne alustamist teadma:** MG400 IP on `192.168.1.6`, jaam `192.168.1.50`, Atom räägib USB serialis `115200 baud` (`GET_CHAR`, `CHAR=`, `PRINT=`).
 
 ### Tagasiside
+
+## Tegelik lahendus ja tõendid (05.12.2026)
+
+![L1 tegelik süsteem](docs/system.svg)
+
+[Muudetav draw.io skeem](First%20diagram.drawio). Varasem PNG, kui see alles on, kirjeldab algset WiFi plaani. Tegelik L1 kanal oli USB CDC 115200 baud; COM4 oli 03.10 jaama port, mitte püsinõue. Jaama .50 aadress on töölehe plaan, robot .6. [Kanal](docs/letter_channel.md), [tähed K/M/A ja tõendid](docs/letters.md), [Atomi lehe seis](docs/atom_page.md), [latentsuse piirang](docs/latency.md), [10/10 üleviimist](docs/pick_test.md), [BOM](docs/bom.md).
+
+KAARDISTA ISE kokkuvõte: kasutasime AtomS3R-i, USB-d, Pythonit, Etherneti kaudu MG400, pastakat/hoidikut ja pumpa; 03.10 K/M, 05.12 10/10 klaasi üleviimist. Töölehe plaanitud captive portal ja mõõtmata numbrid on ülal eristatud tegelikust tulemusest. [Päevik](../development-log.md).

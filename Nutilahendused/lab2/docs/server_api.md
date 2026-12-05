@@ -10,7 +10,7 @@ Base URL: `https://narva3.roboarena.org` (DNS A record `174.138.3.104`, Reserved
 ## Allowed Jobs & Expiration
 
 - `letter`: single ASCII letter `A–Z` (Lab 1 letter drawing).
-- `preset`: named preset from `ALLOWED_PRESETS` (default: `pick_place`, `demo`, `home`).
+- `preset`: named preset from `ALLOWED_PRESETS` (default: empty; exact names require local validation and operator approval).
 - `image`: uploaded PNG/JPEG/BMP file, max `512 KB`, verified by file signature.
 - Any other job type or invalid argument is rejected (`400`) and logged as `refused`.
 - **Expiration (TTL):** Pending jobs expire after `JOB_TTL_SECONDS` (default `120` s) and are marked `expired` — Atom never receives expired jobs.
@@ -79,3 +79,6 @@ Atom reports the outcome of a dispatched job (including after reconnecting from 
 
 ### 7. `GET /api/atom/image/<filename>` (Atom)
 Downloads the uploaded image file referenced by an `image` job's `arg`.
+
+## 05.12 lähtekoodi täpsustus (paigaldamata)
+Server ei väljasta uut tööd, kui Atom teatab busy; Atom kontrollib ttl_left enne töö edastamist. Ainult dispatched tööle saab anda lõpptulemuse; sama lõpptulemuse kordussaatmine on idempotentne, erinev tulemus või väljastamata töö saab 409. JSON peab olema objekt. Vaikimisi preset-loend tühi; jaama sild keeldub hetkel kõigist kaugliikumistest, sest tähe/sequence lõpetamise füüsiline tõend puudub. `--dry-run` ei anna enam done. Pilte saab töödelda eraldi. Uuendatud serveri ja püsivara käitumist tuleb enne kasutusele võtmist testida; töötavat dropletit ei muudetud. Offline testid: `python -m unittest discover -s server/tests -v` L2 kaustast pärast server/requirements.txt paigaldamist. Testid lisatud, siin käivitamata (Flask puudub).
