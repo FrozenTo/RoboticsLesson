@@ -49,8 +49,12 @@
     "blocked": false,
     "label": "",
     "role": "",
-    "pick_z": -150.21,
-    "place_z": null
+    "pick_z": -150.949,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
   },
   "I3": {
     "blocked": false,
@@ -70,8 +74,8 @@
     "blocked": false,
     "label": "",
     "role": "Glass input",
-    "pick_z": -150.21,
-    "place_z": null,
+    "pick_z": -151.118,
+    "place_z": -150.21,
     "dx": 0.0,
     "dy": 0.0,
     "r": null,
@@ -92,8 +96,8 @@
     "blocked": false,
     "label": "",
     "role": "",
-    "pick_z": -150.21,
-    "place_z": null,
+    "pick_z": -151.1,
+    "place_z": -151.1,
     "dx": 0.0,
     "dy": 0.0,
     "r": null,
@@ -197,5 +201,38 @@
     "dy": 0.0,
     "r": null,
     "press": true
+  },
+  "J3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -151.1,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "D4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -151.1,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "A4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": null,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
   }
 }

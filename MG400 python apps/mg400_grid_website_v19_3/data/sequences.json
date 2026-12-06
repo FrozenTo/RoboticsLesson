@@ -22,5 +22,89 @@
       "source": "F2",
       "destination": "F3"
     }
+  ],
+  "glass": [
+    {
+      "destination": "I2",
+      "source": "J2"
+    },
+    {
+      "destination": "J2",
+      "source": "I2"
+    },
+    {
+      "source": "J2",
+      "destination": "I2"
+    },
+    {
+      "source": "I2",
+      "destination": "J2"
+    },
+    {
+      "source": "J2",
+      "destination": "I2"
+    },
+    {
+      "source": "I2",
+      "destination": "J2"
+    },
+    {
+      "source": "J2",
+      "destination": "I2"
+    },
+    {
+      "source": "I2",
+      "destination": "J2"
+    },
+    {
+      "source": "J2",
+      "destination": "I2"
+    },
+    {
+      "source": "I2",
+      "destination": "J2"
+    }
+  ],
+  "glass5x": [
+    {
+      "destination": "I3",
+      "source": "J3"
+    },
+    {
+      "destination": "J3",
+      "source": "I3"
+    },
+    {
+      "source": "J3",
+      "destination": "I3"
+    },
+    {
+      "source": "I3",
+      "destination": "J3"
+    },
+    {
+      "source": "J3",
+      "destination": "I3"
+    },
+    {
+      "source": "I3",
+      "destination": "J3"
+    },
+    {
+      "source": "J3",
+      "destination": "I3"
+    },
+    {
+      "source": "I3",
+      "destination": "J3"
+    },
+    {
+      "source": "J3",
+      "destination": "I3"
+    },
+    {
+      "source": "I3",
+      "destination": "J3"
+    }
   ]
 }

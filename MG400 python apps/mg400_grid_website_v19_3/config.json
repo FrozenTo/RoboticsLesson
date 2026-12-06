@@ -1,8 +1,8 @@
 {
   "robot_ip": "192.168.1.6",
-  "dashboard_port": 29999,
-  "motion_port": 30003,
-  "speed_factor": 5.0,
+  "dashboard_port": 29999.0,
+  "motion_port": 30003.0,
+  "speed_factor": 10.0,
   "safe_z": -50.0,
   "grid_pitch": 42.0,
   "grid_x_row1": 401.19125,
@@ -20,18 +20,59 @@
   "usb_camera_width": 1280.0,
   "usb_camera_height": 720.0,
   "usb_camera_fps": 15.0,
-  "assembly_z_glass": -150.21,
+  "assembly_z_glass": -151.1,
   "assembly_z_atom_glass": -140.59,
   "assembly_z_full": -122.92,
   "assembly_r": -50.18,
   "assembly_z_full_pick": -122.92,
   "assembly_z_full_place": -125.52,
-  "feedback_port": 30004,
-  "press_speed_factor": 20,
-  "jog_speed_factor": 10,
-  "rotation_tolerance_deg": 2,
+  "feedback_port": 30004.0,
+  "press_speed_factor": 20.0,
+  "jog_speed_factor": 10.0,
+  "rotation_tolerance_deg": 2.0,
   "stop_command": "ResetRobot()",
-  "grid_calibration": null,
-  "pickup_speed_factor": 100,
-  "placement_speed_factor": 100
+  "grid_calibration": {
+    "origin": [
+      397.7878333333333,
+      -190.51049999999998
+    ],
+    "column": [
+      -0.1585555555555563,
+      42.18544444444444
+    ],
+    "row": [
+      -41.68933333333333,
+      0.06999999999999791
+    ],
+    "points": {
+      "A2": [
+        356.046,
+        -189.863
+      ],
+      "J2": [
+        354.724,
+        188.651
+      ],
+      "A5": [
+        231.083,
+        -190.808
+      ],
+      "J5": [
+        229.551,
+        190.016
+      ]
+    },
+    "residual_mm": {
+      "A2": 0.58,
+      "J2": 0.58,
+      "A5": 0.58,
+      "J5": 0.58
+    },
+    "pitch_mm": [
+      42.185742411856474,
+      41.6893921013221
+    ]
+  },
+  "pickup_speed_factor": 100.0,
+  "placement_speed_factor": 100.0
 }
