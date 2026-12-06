@@ -16,3 +16,8 @@
 - **Juhtus:** 18 007 rida, 0 seq lünka, 6002 kehtiva kalibratsiooniga rida. Pingeandmed on nüüd olemas filtri/dP/dt prototüübiks. [Notebook](../notebooks/session_2026-12-05.ipynb).
 - **Otsustasime:** hoida 05.12 algandmed Lab 3 kaustas, Lab 2-s viited; CSV-sid ei dubleerita. Kalibreerimata rõhku ei esitata kPa-na.
 - **Lahti:** ühesugused kalibreeritud katsed, filtri viivitus ja tuletis; klapi, doseerimise, UV LED/Mean Well LDD-350LW, komparaatori ja IRQ katsed. Täna neid ei tehtud.
+
+## 06.12.2026 — kalibratsiooni selgitus ja järgmise tööploki valik
+
+- **Täpsustus:** Sergei kinnitas, et 05.12 nelja cal_ok=0 faili automaatkalibratsiooni eel ei vabastatud jääkrõhku atmosfääri. See ei ole tõend andmehõive katkestusest; 18 007 algset lugemit säilitatakse muutmata. Pingeanalüüsi jaoks jätkatakse olemasolevate failidega, kinnitatud kPa võrdluseks tuleb kalibratsiooni tingimused täita.
+- **Edasi:** Labor 3 osa 1 „Klapp ja impulss“ — 3/2 klapi ja relee tegeliku tähise, mähise toite/voolu ning vooluta asendi kontroll, seejärel ohutu kuivkatse. Uut riistvarakatset selle sissekandega ei kinnitata.
