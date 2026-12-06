@@ -23,7 +23,9 @@
   - [ ] Verify/increase camera tube `socketClearance` (currently `0.2 mm` diameter = `0.1 mm/side`).
   - [x] XIAO tool-camera mount physically made (team confirmation).
   - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`); confirm XIAO mounting photo, source/STL/3MF correspondence, power and measurements.
-  - [ ] Run remaining physical tests: 20-glass `refit_test.csv` (5 rounds × 4 glasses), **42 mm moved-holder test without re-teaching**, independent far-cell XY error + grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
+  - [x] Record 20/20 successful refit cycles on 06.12: 10 rounds × 2 glasses (only two available); [actual results](3d-printing/lab2/docs/refit_test.md).
+  - [ ] Confirm teacher accepts 10 × 2 instead of original 5 × 4; four glasses per round were not tested.
+  - [ ] Run remaining physical tests: **42 mm moved-holder test without re-teaching**, independent far-cell XY error + grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
   - [ ] Verify actual physical holder layout and correspondence of teacher/app cell names; complete missing STL/3MF/Fusion exports for printed parts and confirm work/output/reject fixtures.
 
 ### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / measurements still needed for maximum marks
