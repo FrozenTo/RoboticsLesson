@@ -14,3 +14,7 @@ python -m serial.tools.miniterm COM4 230400
 Käsud minitermis: STATUS, PULSE 1000, PULSE 3000, STOP. PULSE 3000 ainult koormuseta läbivustestiks. Riistvarataimer katkestab GPIO2 impulsi; väljund on vaikimisi LOW ning automaatseid impulsse ei ole. STOP pole riistvaraline hädaseiskamine. Relee COM–NO peaks sulguma impulsi ajaks ja avanema pärast seda; kinnitada mõõtmisega.
 
 Järgmine etapp: eraldi voolupiiratud 24 V DC toide, +24 V → COM, NO → klapi dioodi katoodi (triibuga) poolne mähisekontakt, teine mähisekontakt → 0 V. NC vaba. Kontrollida dioodi polaarsust, relee sobivust induktiivsele DC koormusele, isoleerida ühendused, enne ühendamist kõik toited välja. 24 V ei tohi sattuda Atomi/Grove/GPIO külge. Klapi esimene impulss 200 ms ilma pumba, rõhu, süstla ja vaiguta; veenduda, et klapp vabastab. Seejärel kontrollida pneumaatiline vooluta olek. Uut katset ei loeta tehtuks enne tegelikku mõõtmist.
+
+## GPIO6 — ostsilloskoobi võrdlussignaal
+
+GPIO2 (Grove DIN) jääb releele. GPIO6 on vaba ja dubleerib GPIO2 käsusignaali sama GPIO_OUT_W1TS/W1TC registrikirjutusega, sh taimeri katkestuses ja STOP käsul. See on käsusignaali koopia, mitte sõltumatu mõõtmine relee DIN klemmil. GPIO6 ei ühenda 24 V ahelaga. Pärast uuendamist tuleb kompileerimine, upload ja reaalne kahekanaliline mõõtmine kinnitada. Mõlema sondi maad on ühised: samaaegseks mõõtmiseks kasutada ainult kontrollitud ühist 0 V punkti, pärast toiteallika väljundi isolatsiooni ja maanduse sobivuse kinnitamist; muidu mõõta eraldi või kasutada diferentsiaalsondi.
