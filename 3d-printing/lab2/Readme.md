@@ -343,7 +343,7 @@ Repos on kaustas `3d-print/lab2/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
     2. *Ruudustik `layout.md` vs `config.json`/`cells.json`:* `layout.md` ja roboti tarkvara kasutavad erinevaid ruute ning Rida 1 `X = 401,19 mm` erineb valemist `391,5 mm` — vaja ühtlustada ühiseks tõeks labori laual.
     3. *Kaameratoru lõtk:* `socketClearance = 0,2 mm` läbimõõdule (`0,1 mm`/külg) on sama lõtk, mis L1 kuubis kinni sulas — vajab kontrolli/suurendamist.
 * **Mõõtmata asjad (3-realised selgitused):**
-  * *`refit_test.csv` (5 ringi × 4 klaasi):* **Miks mõõtmata:** tööjaam/väljund/praak pole tõendatult valmis ning katseseeria tulemusi ei salvestatud; klaasi tegeliku 29,7 mm mõõdu järgi ei ole 24 mm peale ümberprintimise nõue põhjendatud. **Mida näitaks:** klaaside korduvtõstmise töökindlust. **Mida selle asemel teame:** mall [`docs/refit_test.csv`](docs/refit_test.csv) ja komponendi nihikumõõdud on valmis.
+  * *`refit_test.csv` (06.12.2026):* 20/20 edukat tsüklit, 10 ringi × 2 klaasi, sest kasutada oli ainult kaks klaasi. Algse 5 × 4 protokolli asenduse sobivus jääb õppejõu kinnitada. [Katsetabel](docs/refit_test.csv) ja [katsearuanne](docs/refit_test.md). 42 mm nihutamiskatse ning mõõdetud nihe eraldi veel lahti.
   * *Kalibreerimiskasti nihe/Z, tööriista kaal enne/pärast kaamerat, veebikaamera kõrgus ja värisemine pikslites, XIAO kinnitusfoto ja mõõtmised:* **Miks mõõtmata:** 04.–05.12 fookus oli komponentide mõõtmisel ja Nutilahendused L2/L3 süsteemil; XIAO kinnitus on meeskonna 05.12 kinnituse järgi valmis; foto ja mõõteprotokollid puuduvad. **Mida näitaksid:** positsioneerimistäpsust, roboti kandevõime varu ja kaamera stabiilsust. **Mida selle asemel teame:** MG400 kandevõime on `500 g` (XIAO Sense + kaabel on ~`15–25 g`, arvutuslikult < 5 % varust); laua veebikaamera torn v2 → v3 suurenes `+10 g` ja `+1 h 23 min` stabiilsuse parandamiseks.
 * **Mida me teeksime teisiti:** Kontrolliksime kõik parameetrid (klaasi tegelik töömõõt 29,7 mm, `socketClearance` läbimõõdu ja külje ühikud) vastu `layout.md`-d enne eksporti ja lisaksime iga prindi kohta foto kohe pärast printimist.
 * **Mida järgmine labor peaks enne alustamist teadma:** Enne L3 tööriistakinnituse printimist tuleb lõtk (`≥ 0,2 mm`/külg) ja `layout.md` ↔ `config.json` ruudud ühtlustada.
@@ -362,3 +362,8 @@ Nelja punkti kalibreerimine MG400 Studios: sobitusjääk 0,58 mm, samm 42,19 × 
 ### 05.12 — kaamerakinnituste täpsustus
 
 Meeskond kinnitas, et XIAO tööriistakaamera kinnitus on füüsiliselt tehtud. Saadud `Kamera holder.f3d`, `C920 Holder Only - Fit Test 2.f3d` ja uus `camera_holder_upper_complite.f3d`. Eelvaated näitavad klambrikujulist hoidikut, C920 sobivusproovi ja ülemist kinnitust koos ühenduspesaga. [Saadud mudelite register](../received_models_2026-12-05.md) kirjeldab sihtteid, kontrollsummasid ja GitHubi lisamise seisu. Vana samanimeline fail jääb alles. Täpset STL/3MF vastavust, kaamera toidet, kaalu, paigalduskõrgust ja vibratsiooni ei väideta mõõdetuks.
+
+
+### 06.12.2026 — 20 klaasitsüklit
+
+Kõik 20 tehtud tsüklit õnnestusid (10 ringi × 2 klaasi; operaatori kinnitus). Algne ülesanne nägi ette 5 × 4; kasutada oli ainult kaks klaasi. Esimesed kaks ringi 10%, kolmas 50%, ülejäänud kiirust ei kinnitatud eraldi. Pärast esimest ringi toimus restart. Vt [refit_test.md](docs/refit_test.md) ja [CSV](docs/refit_test.csv). Ei asenda sõltumatut XY/Z ega 42 mm nihutuskatset.
