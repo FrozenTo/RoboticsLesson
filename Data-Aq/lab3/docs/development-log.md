@@ -32,3 +32,9 @@
 - **Relee kontrolli jätk:** Sergei kontrollis pingestamata M5Stack releed multimeetri läbivustestiga ja kinnitas, et COM–NC on ühendatud (helisignaal). COM–NO lahutatud olek tuleb veel eraldi kinnitada. Klapi juhtimiseks kavandame COM–NO ühenduse, et relee väljalülitamisel katkeks mähise toide; pneumaatiline ohutu olek vajab eraldi kontrolli.
 
 - **Relee läbivustest lõpetatud:** Sergei kinnitas multimeetriga, et pingestamata COM–NO ei anna helisignaali (kontakt lahti); COM–NC annab helisignaali (kontakt kinni). Kasutame COM–NO ahelat. Relee pingestatud olekut, juhtsignaali ja klapi pneumaatilist ohutut olekut pole selle testiga veel kinnitatud.
+
+### 06.12.2026 — relee juhtimise kuivkatse
+
+- M5Stack Mini 3A Relay Unit ühendati AtomS3R Grove-porti. Eraldi testprojekt `src/relay_timer_test` kasutab GPIO2 ja riistvarataimerit. Esimesel upload'il tekkis esptooli flash-side viga; hilisem töö kinnitatud päris relee juhtimisega. COM4 avamisel tekkis ka PermissionError (port oli hõivatud); minitermis kasutati käske relee impulssideks.
+- Sergei kuulis käsu järel kahte klõpsu ning kinnitas COM–NO läbivustesti multimeetriga: kontakt sulgub impulsi ajal. Varem oli kinnitatud COM–NC suletud ja COM–NO avatud pingestamata olekus. Täpseid impulsi pikkusi veel ostsilloskoobiga ei mõõdetud.
+- Järgmine samm: Crouzet 24 V mähise eraldi toiteahel COM–NO kaudu, dioodi polaarsuse ja relee DC koormuse sobivuse kontroll; kuivkatse ilma rõhu, süstla ja vaiguta. 24 V katset ei loeta veel tehtuks.
