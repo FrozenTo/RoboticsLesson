@@ -88,6 +88,16 @@ class MeasurementTests(unittest.TestCase):
         self.assertEqual(r['unrecorded_or_incomplete'],18)
         self.assertFalse(r['complete'])
 
+    def test_refit_two_glasses_ten_rounds(self):
+        x=[dict(round=str(r),glass_id=str(g),picked_from_input='yes',
+                placed_on_workstation='yes',picked_from_workstation='yes',
+                placed_in_output='yes') for r in range(1,11) for g in (1,2)]
+        result=m.refit(x,10,2)
+        self.assertEqual(result['passed'],20)
+        self.assertEqual(result['unrecorded_or_incomplete'],0)
+        self.assertTrue(result['complete'])
+        with self.assertRaises(ValueError): m.refit(x)
+
 
 if __name__=='__main__':
     unittest.main()
