@@ -46,3 +46,7 @@
 - COM4 taasavamisel esines FileNotFoundError; hilisem relee juhtimine kinnitas ühenduse taastumist (taastamise täpne meetod ja pordi number pole kinnitatud).
 - Sergei kinnitas `PULSE 3000` katse: Crouzet klapp klõpsab, Tenma näitab impulsi ajal 24 V ja 0,037 A, pärast impulssi 0,000 A. Arvutuslik võimsus 0,888 W, nimivõimsus 1 W, nimivool 41,7 mA; mõõdetud vool on nimivoolust ligikaudu 11,2% väiksem. Tegemist on toiteallika näitudega, mitte ostsilloskoobi ega täppismultimeetri mõõtmisega.
 - Elektriline lülitus ja väljalülitus kinnitatud; täpne impulsi kestus, relee viivitus, klapi pneumaatiline vooluta asend ja rõhu muutumine veel mõõtmata. Järgmiseks FNIRSI-1013D kahekanaliline mõõtmine: GPIO2 juhtsignaal ning mähise pinge; ühiste sondimaade ohutust tuleb kontrollida enne ühendamist.
+
+### 06.12.2026 — ostsilloskoobi esimene impulss ja GPIO6 võrdlussignaal
+
+Sergei kinnitas, et FNIRSI-1013D CH2 näitas klapi impulssi. Täpne amplituud ja kestus pole veel esitatud. GPIO2 on Grove-kaabli kaudu releega hõivatud, GPIO6 on Sergei kinnitusel vaba. Muutsime `src/relay_timer_test/src/main.cpp`: GPIO2 ja GPIO6 tõusvad ja langevad sama registrikirjutusega, ka taimeri ISR-is ja STOP käsul. GPIO6 on käsusignaali koopia. Muudetud programmi build/upload ja kahekanalilised mõõtmised pole veel kinnitatud. Sondide ühise maa ohutus tuleb enne kahe ahela ühendamist kontrollida.
