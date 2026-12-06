@@ -28,3 +28,5 @@
 - **Juhtus (arvutus):** nimivool 1 W / 24 V = 41,7 mA; nimiväärtustest arvutatud mähise takistus 24² / 1 = 576 Ω. Need ei ole multimeetriga mõõdetud tulemused.
 - **Otsustasime:** M5Stack Mini 3A Relay Unit on Sergei kinnitusel olemas, lisafotot ei nõuta. Klappi ega dioodi pole vaja üksnes dokumenteerimiseks uuesti joota. Dioodi täpne mudel on kinnitamata.
 - **Lahti:** kontrollida pingestamata relee COM–ON ja COM–OFF ühendusi; kinnitada klapi vooluta pneumaatiline asend, dioodi polaarsus ja relee DC koormuse sobivus enne 24 V ühendamist. Kogu klapi ja taimeri katse ei ole veel lõpetatud.
+
+- **Relee kontrolli jätk:** Sergei kontrollis pingestamata M5Stack releed multimeetri läbivustestiga ja kinnitas, et COM–NC on ühendatud (helisignaal). COM–NO lahutatud olek tuleb veel eraldi kinnitada. Klapi juhtimiseks kavandame COM–NO ühenduse, et relee väljalülitamisel katkeks mähise toide; pneumaatiline ohutu olek vajab eraldi kontrolli.
