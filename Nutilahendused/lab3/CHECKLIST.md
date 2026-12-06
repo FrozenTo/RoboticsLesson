@@ -3,11 +3,11 @@
 > Reegel: linnuke `[x]` on ainult ridadel, mille kohta on repos konkreetne tõend (fail, number või ekraanipilt).
 
 - [x] Aadressiplaan tabelina ja `draw.io` skeemina (+ PNG pilt): [`docs/address_plan.md`](docs/address_plan.md), [`docs/network_tunnel.drawio`](docs/network_tunnel.drawio), [`docs/network_tunnel.png`](docs/network_tunnel.png).
-- [ ] Ruuter seadistatud (robot, jaam, Atom, kaameramoodul staatiliste DHCP aadressidega; ruuteri vaikimisi parool vahetatud).
+- [x] Ruuter seadistatud (**ASUS RT-BE58U**, `06.12.2026`): LAN `192.168.1.1/24`, DHCP `100–200`, AtomS3R staatiline broneering `.20`, tulemüür sees, vaikimisi parool vahetatud ([`docs/vpn_setup.md`](docs/vpn_setup.md), [`docs/screenshots/asus_vpn_fusion.jpg`](docs/screenshots/asus_vpn_fusion.jpg)). *(NK-009, MG400 ja XIAO ühendamine uude ruuterisse ootel.)*
 - [ ] Labori 1 ja 2 asjad kontrollitud uues ruuterivõrgus.
 - [ ] Ruutimistabel loetud jaamas ja ruuteris (dropleti tabel + 2/3 `tracert` mõõtmist olemas failis [`docs/routing.md`](docs/routing.md); `NK-009` `route print`, roboti `tracert` ja ruuteri tabel ootel).
 - [x] NAT nähtud ja selgitatud (`193.40.211.66` / topelt-NAT Atomile): [`docs/routing.md`](docs/routing.md).
-- [x] WireGuard tunnel üleval dropleti (`10.66.66.1`) ja jaama (`10.66.66.2`) vahel: [`docs/vpn_setup.md`](docs/vpn_setup.md). *(Automaatne taastumine pärast ruuteri taaskäivitust veel mõõtmata.)*
+- [x] WireGuard tunnel üleval dropleti (`10.66.66.1`) ja **ASUS RT-BE58U** ruuteri (`10.66.66.2`, marsruudib `192.168.1.0/24`, RTT `27,5–28,4 ms`) vahel; taaskäivituse automaatne taastumine mõõdetud (**`100 s`**): [`docs/vpn_setup.md`](docs/vpn_setup.md).
 - [x] Telefon tunnelis (`10.66.66.3`, WiFi väljas, 4G+ sees): jaama leht `http://10.66.66.2:8765` avanes — tõend [`docs/screenshots/phone_vpn_mobile_data.jpg`](docs/screenshots/phone_vpn_mobile_data.jpg). *(Reaalne roboti liigutamine üle VPN-i ja ohutuspeatus veel testimata.)*
 - [x] Väljast test (VPN väljas + suletud pordid `8765/30003/8080` dropletil filtreeritud): [`docs/vpn_setup.md`](docs/vpn_setup.md).
 - [ ] Üks marsruut meelega katki tehtud (ennustus vs tulemus).

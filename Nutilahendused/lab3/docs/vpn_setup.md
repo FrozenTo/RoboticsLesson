@@ -7,7 +7,7 @@
 | Device | Role | WireGuard IP | Public Key | Observed Endpoint (NAT) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Narva-VPN3** (Droplet) | WireGuard hub/server | `10.66.66.1/24` | `MTaWHng7ZD/DaRVm+sR8ySFFpQ0mDwW7XMyGQbxy4BA=` | `narva3.roboarena.org:51820` (`UDP 51820`) |
-| **NK-009** (Lab Station) | Lab peer (outbound + keepalive) | `10.66.66.2/32` | `9eHCsRIrGH8XwfV3cilnf7p6CsmiGvSEwxrQoz8/pAQ=` | `193.40.211.66:25511` (lab NAT) |
+| **ASUS RT-BE58U** (Lab Router, 06.12) | Lab router peer (24/7 outbound + keepalive) | `10.66.66.2/32` | `GS+IsPklZ7U2MpbJXmb0JK6TMYW3jLr6I3JalWwkumw=` | `193.40.211.66:47198` (campus NAT; WAN `172.26.0.183`) |
 | **Phone** (Mobile Data) | Remote client peer | `10.66.66.3/32` | `ZmIetrzA8eY4gUmkiVNMimHajp7t+WjxjIG9wQ+vMmE=` | `46.131.66.120:3331` (4G+ mobile carrier) |
 
 - **Diagram:** [`network_tunnel.drawio`](network_tunnel.drawio)
@@ -16,14 +16,13 @@
 
 ---
 
-## 2. Where the Tunnel Terminates & Why
+## 2. Where the Tunnel Terminates & Why (Updated 06.12.2026)
 
-Currently, the lab end of the WireGuard tunnel terminates directly on the **lab workstation `NK-009` (`10.66.66.2`)** rather than on a dedicated router, because the lab router has not been deployed into the subnet yet.
-
-**What this changes for remote access:**
-- Because Windows on `NK-009` does **not** forward IPv4 packets between its WireGuard adapter (`10.66.66.2`) and its Ethernet/LAN adapter (`192.168.1.10`) by default, **only services running on `NK-009` itself** (specifically `MG400 Studio v1.9.4` on `10.66.66.2:8765`, which proxies the cameras and robot UI) are reachable from the phone.
-- Neither the MG400 robot (`192.168.1.6`) nor the AtomS3R or tool camera can be reached directly from the phone over raw IP — which intentionally limits the remote attack surface to `NK-009`'s web interface.
-- Once the dedicated lab router is configured with WireGuard, moving the `10.66.66.2` peer onto the router will allow routed access to `192.168.1.0/24` according to `AllowedIPs`.
+- **05.12.2026 (initial test):** Terminated on `NK-009` (`10.66.66.2`). When `NK-009` went to sleep, the tunnel dropped (`10200 s` outage), confirming why a workstation is unsuitable for 24/7 VPN availability.
+- **06.12.2026 (production Lab 3 router):** Moved the `10.66.66.2` WireGuard peer onto the dedicated **ASUS RT-BE58U** lab router (Firmware `3.0.0.6.102_40338`, LAN `192.168.1.1/24`, DHCP pool `192.168.1.100–200`, AtomS3R static reservation `192.168.1.20`, Firewall ON, default admin password changed, WAN `172.26.0.183`).
+- **Verification on router:** From `Narva-VPN3`, both `ping 10.66.66.2` (`28.4 ms`) and `ping 192.168.1.1` (`28.3 ms`) succeed with `0%` packet loss. Screenshot: [`screenshots/asus_vpn_fusion.jpg`](screenshots/asus_vpn_fusion.jpg).
+- **Reboot auto-reconnect test (06.12.2026):** Rebooted ASUS RT-BE58U without manual intervention; `tunnel_48h.csv` dropped from `07:54:07Z` to `07:55:37Z` and automatically reconnected at `07:55:47Z` (**`100 s`** total recovery time, new NAT port `47198`, RTT `27.5 ms`).
+- **Clean 24/7 48-hour log start (after reboot test):** `2026-12-06T07:57:06Z` (`ok=1`, `27.5 ms`, completes `2026-12-08T07:57Z`).
 
 ---
 

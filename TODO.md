@@ -59,9 +59,9 @@
 
 - [x] **AtomS3R Lab 3 firmware & docs (`Nutilahendused/lab3/firmware/` + `docs/atom_page.md`):** Solenoid valve (`VALVE_PIN=2`) + UV LED (`UV_LED_PIN=1`) with ESP32 `esp_timer` hardware auto-shutoff timers + JSON serial commands + Basic Auth — flashed to AtomS3R and verified live on `COM4` (`05.12.2026`). *(Oscilloscope pin/coil test pending physical relay/LED wiring.)*
 - [x] **Disconnect safety watchdog, measurement scripts, address plan, topology PNG, 2/3 traceroutes & `CHECKLIST.md`:** Added & unit-tested (`4/4 OK` in `test_lab3_tools.py`).
-- [ ] **48-hour tunnel log:** Running cleanly (`331/331 = 100.00%` uptime at 0.92 h, `0` outages). After `2026-12-07T09:05Z`, export `/home/daniel/tunnel_logger/tunnel_48h.csv` from `Narva-VPN3` to `Nutilahendused/lab3/data/tunnel_48h.csv` and record `summarize_tunnel.py` results.
-- [ ] **Router & `docs/routing.md`:** Deploy dedicated lab router (static DHCP leases, change default password), add `NK-009` `route print` + router routing table (1 sentence per row), and 3 `tracert` predictions vs actuals (robot, droplet, internet).
-- [ ] **VPN tests:** Measure auto-reconnect time after router/`NK-009` reboot; break one route on purpose (prediction vs actual).
+- [x] **Lab Router & WireGuard (`ASUS RT-BE58U`, 06.12.2026):** Configured LAN `192.168.1.1/24`, DHCP `100–200`, AtomS3R reservation `.20`, Firewall ON, changed admin password, moved `10.66.66.2` WireGuard peer onto router (`ping 10.66.66.2` & `192.168.1.1` = `28.3 ms`), and measured reboot auto-reconnect = **`100 s`**.
+- [ ] **48-hour tunnel log:** Clean 24/7 ASUS router log started `2026-12-06T07:57:06Z` (`ok=1`, `27.5 ms`). After `2026-12-08T07:57Z`, export `/home/daniel/tunnel_logger/tunnel_48h.csv` from `Narva-VPN3` to `Nutilahendused/lab3/data/tunnel_48h.csv` and record `summarize_tunnel.py` results.
+- [ ] **Connect lab devices to ASUS RT-BE58U & finish `docs/routing.md`:** Plug `NK-009` (`.10`), MG400 (`.6`), AtomS3R (`.20`), XIAO (`.21`) into ASUS RT-BE58U; add `NK-009` `route print` + router routing table + `tracert 192.168.1.6`; break 1 route on purpose.
 - [ ] **Run physical remote tests on `NK-009`:** Run `measure_latency.py` (30 LAN + 30 VPN CSVs), `measure_cameras.py` (LAN + VPN), and test `disconnect_watchdog.py` **3×** by toggling VPN off mid-move (with someone at E-stop).
 - [ ] **Tag:** Create `smart-solutions-lab3` once measurements & 48 h CSV are added.
 
