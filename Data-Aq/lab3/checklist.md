@@ -5,6 +5,8 @@
 
 ## 1. Klapp, taimer, UV LED
 
+- [x] Relee kuivkatse: COM–NC suletud ja COM–NO avatud pingestamata; AtomS3R GPIO2 testprogramm lülitab releed, COM–NO läbivus impulsi ajal kinnitatud multimeetriga. Täpne ajastus veel mõõtmata.
+
 - [x] Crouzet 81519 olemas, märgistus DC 24 V / 1 W / 24/44/MM; Sergei kinnitas varasemat klapi kontrolli ja enda joodetud kaitsedioodi. M5Stack Mini 3A Relay Unit olemas. Vt [arenduspäevikut](docs/development-log.md). Täpsed mõõtenumbrid puuduvad; süsteemi ohutu asendi kontroll on eraldi allpool.
 
 - [ ] Klapi 3/2 asend on multimeetriga ja pneumaatiliselt kontrollitud: vooluta süstal õhku, pump eraldatud.
