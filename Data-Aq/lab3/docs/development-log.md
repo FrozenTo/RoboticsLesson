@@ -21,3 +21,10 @@
 
 - **Täpsustus:** Sergei kinnitas, et 05.12 nelja cal_ok=0 faili automaatkalibratsiooni eel ei vabastatud jääkrõhku atmosfääri. See ei ole tõend andmehõive katkestusest; 18 007 algset lugemit säilitatakse muutmata. Pingeanalüüsi jaoks jätkatakse olemasolevate failidega, kinnitatud kPa võrdluseks tuleb kalibratsiooni tingimused täita.
 - **Edasi:** Labor 3 osa 1 „Klapp ja impulss“ — 3/2 klapi ja relee tegeliku tähise, mähise toite/voolu ning vooluta asendi kontroll, seejärel ohutu kuivkatse. Uut riistvarakatset selle sissekandega ei kinnitata.
+
+## 06.12.2026 — Crouzet klapi ja relee inventuur
+
+- **Tegime:** tuvastasime klapi Crouzet 81519, korpuse märgistus DC 24 V, 1 W, 24/44/MM. Sergei kinnitas, et oli klappi varem kontrollinud ning jootis ise kaitsedioodi mähise kahe kontakti vahele; diood on fotol nähtav. Täpsed varasema kontrolli mõõtenumbrid ega kuupäev ei ole kinnitatud.
+- **Juhtus (arvutus):** nimivool 1 W / 24 V = 41,7 mA; nimiväärtustest arvutatud mähise takistus 24² / 1 = 576 Ω. Need ei ole multimeetriga mõõdetud tulemused.
+- **Otsustasime:** M5Stack Mini 3A Relay Unit on Sergei kinnitusel olemas, lisafotot ei nõuta. Klappi ega dioodi pole vaja üksnes dokumenteerimiseks uuesti joota. Dioodi täpne mudel on kinnitamata.
+- **Lahti:** kontrollida pingestamata relee COM–ON ja COM–OFF ühendusi; kinnitada klapi vooluta pneumaatiline asend, dioodi polaarsus ja relee DC koormuse sobivus enne 24 V ühendamist. Kogu klapi ja taimeri katse ei ole veel lõpetatud.
