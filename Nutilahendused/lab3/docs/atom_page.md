@@ -27,4 +27,5 @@ Flashed `Nutilahendused/lab3/firmware` (`esptool v5.7.0`, hash verified, 8 MB La
 - `{"cmd":"uv","ms":1000}` → `UV_BURN ms=1000 pin=1 (auto-off armed)`: `STATUS` showed `uv=1` during burn and automatically returned to `uv=0` after 1.2 s with **no off command sent** (proving Atom-side auto-shutoff independent of browser/host).
 - `{"cmd":"uv","ms":99999}` → rejected (`{"ok":false,"error":"UV burn must be 50..15000 ms"}`).
 - `{"cmd":"uv","ms":5000}` followed immediately by `{"cmd":"clear"}` → `{"ok":true,"cmd":"clear"}`, `STATUS` confirmed immediate `uv=0`.
+- **ASUS RT-BE58U LAN verification (`06.12.2026`):** Connected to `asus_28`, assigned static DHCP IP **`192.168.1.20`** (MAC `98:88:E0:0E:EA:EC`), verified HTTP Basic Auth login on `http://192.168.1.20/api/config` (`200 OK`, `wifi_connected: true`, `server_ok: true` against `https://narva3.roboarena.org`).
 - *Still pending:* oscilloscope pin/coil timing measurement once the M5Stack Mini 3A Relay Unit, 3/2 solenoid valve (with flyback diode), and 405 nm UV LED driver are wired.

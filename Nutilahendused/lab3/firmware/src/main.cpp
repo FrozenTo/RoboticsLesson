@@ -899,6 +899,15 @@ void handleSerialLine(const String &line) {
       }
       queueResult(id, st, why);
     }
+  } else if (line.startsWith("SET_WIFI=")) {
+    String rest = line.substring(9);
+    int sep = rest.indexOf('|');
+    if (sep > 0) {
+      wifiSsid = rest.substring(0, sep);
+      wifiPass = rest.substring(sep + 1);
+      saveSettings();
+      connectWifi();
+    }
   }
 }
 
