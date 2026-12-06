@@ -370,3 +370,6 @@ Kõik 20 tehtud tsüklit õnnestusid (10 ringi × 2 klaasi; operaatori kinnitus)
 
 
 **06.12.2026 — 42 mm nihutus:** sisend I2 → I3, tööjaam H2, väljund E2. Üks edukas tsükkel operaatori kinnitusel, ilma uue punkti õpetamiseta. [CSV](docs/moved_holder_test.csv). Arvutatud samm 41,689 mm, füüsiline mõõteviga kinnitamata.
+
+
+**06.12.2026 — sõltumatu E3 XY kontroll:** arvutatud (313,77; −21,63), käsitsi joondatud (315,28; −21,63), viga 1,51 mm. Üle 1 mm sihi. Atomi ja täiskomplekti hoidikute suunavad lehtrid kompenseerivad operaatori sõnul väikseid nihkeid; kompensatsioonivahemik mõõtmata. E3 ei tõenda õpetaja E+3 vastavust ega kaugeima ruudu viga. [Andmed](docs/grid_verification.csv).

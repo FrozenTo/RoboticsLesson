@@ -31,3 +31,6 @@ Kalibreerimisristi, B-2/tegeliku ruudu nihet, kaugema ruudu viga ja Z-d ei salve
 ## 06.12.2026 — ühe ruudu nihutamiskatse
 
 Pärast 20 refit-tsüklit tehti eraldi katse: sisendhoidik I2 → I3, tööjaam H2 ja väljund E2 jäid samaks. Jada I2 → H2 → E2 asendati jadaga I3 → H2 → E2. Operaator kinnitas õnnestumist pärast juhist kasutada olemasolevat kalibreerimist ilma I3 punkti uuesti õpetamata. **Üks lisatsükkel õnnestus.** Nominaalne samm 42 mm; 05.12 afiinse mudeli järgi ΔX = −41,689333 mm, ΔY = +0,070000 mm, pikkus ≈ 41,689 mm. Need on arvutatud, mitte eraldi nihikuga mõõdetud väärtused. Tegelik nihkevea suurus, kiirus ja sõltumatu XY/Z kontroll ei ole mõõdetud. [Katsetabel](moved_holder_test.csv). Ei liideta 20 refit-tsüklile.
+
+
+**06.12.2026 — täpsuse ja mehaanilise joondamise selgitus:** operaatori kinnitusel on Atomi ja täiskomplekti hoidikutel suunavad lehtrid. E3 sõltumatu käsitsi joondamise kontrollis oli XY erinevus 1,51 mm, üle 1 mm sihi. Edukad tsüklid ei tõenda väiksemat XY viga; lehtrid aitavad väikseid nihkeid kompenseerida, nende tegelik kompensatsioonivahemik pole mõõdetud. [Mõõtmine](grid_verification.csv).

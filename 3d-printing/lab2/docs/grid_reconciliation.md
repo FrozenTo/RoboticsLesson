@@ -63,3 +63,6 @@ Operaatori 05.12.2026 saadetud tegelik kalibreerimisvaate ekraanipilt (uuesti We
 
 
 **06.12.2026 — nihutamiskatse:** I2 → I3, jada I3 → H2 → E2 õnnestus operaatori kinnitusel ilma uue punkti õpetamiseta. Afiinse mudeli rea samm (−41,689333; +0,070000) mm, pikkus 41,689 mm; nominaal 42 mm. [CSV](moved_holder_test.csv). Sõltumatu mõõdetud XY viga ja pinna Z jäävad lahti.
+
+
+**06.12.2026 — sõltumatu E3 kontroll:** rakenduses arvutatud XY (313,77; −21,63) mm; pärast käsitsi joondamist XY (315,28; −21,63) mm. ΔX = +1,51 mm, ΔY = 0,00 mm, eukleidiline XY erinevus 1,51 mm (0,51 mm üle 1 mm sihi). E3 ei olnud nelja punkti sobituse sisend; see on sõltumatu sisemise ruudu kontroll, mitte õpetaja E+3 vastavuse või kaugeima ruudu tõend. Käsitsi joondamise mõõtemääramatus ja korduvus pole hinnatud. Telgede suund, sõltumatu kaugema ruudu kontroll ja pinna Z jäävad lahti; kalibreerimist ei muudeta selle mõõtmise põhjal automaatselt. [CSV](grid_verification.csv). Operaatori sõnul on Atomi ja täiskomplekti hoidikutel suunavad lehtrid, mis kompenseerivad väikseid asendinihkeid mehaaniliselt. 20/20 refit ja edukas nihutamiskatse näitavad funktsionaalset töökindlust, mitte alla 1 mm XY täpsust. Lehtrite kompensatsioonivahemikku ei mõõdetud.

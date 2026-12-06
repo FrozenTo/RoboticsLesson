@@ -57,3 +57,10 @@
 - Pärast 20 tsüklit viidi sisendhoidik I2-st I3-sse; tööjaam H2 ja väljund E2 jäid samaks. Jada muudeti I3 → H2 → E2, ilma uue punkti õpetamiseta; operaator kinnitas õnnestumist.
 - Üks eraldi edukas tsükkel, [CSV](lab2/docs/moved_holder_test.csv). Nominaal 42 mm, arvutatud rea samm 41,689 mm. Füüsiline nihe ega mõõteviga ei ole logitud.
 - Lahti: sõltumatu kauge ruudu XY/Z mõõtmine ja kaamera mõõtmised.
+
+
+### 06.12.2026 — E3 sõltumatu XY kontroll (Toomas)
+
+- Rakenduse XY 313,77 / −21,63 mm; käsitsi keskpunkti joondades 315,28 / −21,63 mm. Arvutatud erinevus 1,51 mm, üle 1 mm sihi. [CSV](lab2/docs/grid_verification.csv).
+- Atomi ja täiskomplekti hoidikute lehtrid aitavad operaatori sõnul väikseid nihkeid mehaaniliselt kompenseerida; nende tolerantsivahemik mõõtmata. Edukas koostamisprotsess ei võrdu alla 1 mm XY täpsusega.
+- E3 on sõltumatu, kuid sisemine ruut. Telgede suund, kaugem ruut ja pinna Z veel kontrollida.

@@ -49,3 +49,6 @@ Kuubikatse ja XIAO kinnitus on Sergei kinnitusel tehtud. Varasemad 0,2 ja 0,3 mm
 
 
 06.12.2026 — lisaks edukas ühe ruudu nihutus I2 → I3 (H2/E2 samad), [katsetabel](3d-printing/lab2/docs/moved_holder_test.csv). Funktsionaalne test tehtud, mõõdetud XY viga ja pinna Z puuduvad.
+
+
+06.12.2026 — sõltumatu E3 XY kontroll: 1,51 mm, üle 1 mm sihi. [CSV](3d-printing/lab2/docs/grid_verification.csv). E3 on sisemine ruut; telgede ja kaugema ruudu kontroll ning pinna Z jäävad lahti. Suunavad lehtrid aitavad funktsionaalset joondamist, ei tõenda väiksemat XY viga.

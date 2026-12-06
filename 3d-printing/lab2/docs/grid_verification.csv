@@ -1,0 +1,2 @@
+date,app_cell,teacher_cell,model_x_mm,model_y_mm,measured_x_mm,measured_y_mm,grid_surface_z_mm,tool_r_deg,note
+06.12.2026,E3,,313.77,-21.63,315.28,-21.63,,,"Operaatori käsitsi joondatud keskpunkt; delta X +1.51 mm; delta Y 0.00 mm; XY viga 1.51 mm; üle 1 mm sihi; õpetaja E+3 vastavus kinnitamata; Z ja R mõõtmata"

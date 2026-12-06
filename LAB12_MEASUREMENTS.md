@@ -58,3 +58,6 @@ Offline testid: `python -m unittest discover -s tools -p test_lab12_metrics.py -
 
 
 06.12: refit CSV kajastab tegelikku 10 × 2 katset. Analüüsija vaikimisi protokoll jääb 5 × 4; kasuta tegeliku faili jaoks ülal toodud argumente. Lisatud uus unit-test; selle muudatuse järel testikomplekti ei käivitatud.
+
+
+06.12 sõltumatu E3 mõõtmine: [CSV](3d-printing/lab2/docs/grid_verification.csv), XY viga 1,51 mm. 1 mm siht saavutamata; telgede suund, kaugem ruut ja pinna Z veel kontrollida.
