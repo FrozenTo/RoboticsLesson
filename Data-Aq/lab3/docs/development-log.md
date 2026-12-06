@@ -58,3 +58,7 @@ Sergei kinnitas, et FNIRSI-1013D CH2 näitas klapi impulssi. Täpne amplituud ja
 - **Lahti:** kontaktipõrge, dioodiga pingetipp, kontaktide eluiga, pneumaatiline ohutu olek ja rõhu muutumise viivitus, UV taimer, doseerimine ja IRQ.
 
 - **Kontaktipõrge:** CH2 tõusval frondil nähtav, Sergei mõõdetud kestus 508 µs (0,508 ms). Katset ei korrata üksnes dokumenteerimiseks. Edasi pneumaatilise vooluta oleku kontroll. Dioodiga/ilma dioodita pingetipp ja relee eluea arvutus jäävad eraldi lahti.
+
+### 06.12.2026 — päeva lõpetamine
+
+Päeva kogu tööjärjekord, tõrked, mõõtmised, piirangud ning jätkamise punkt on [koondprotokollis](session_2026-12-06.md). Fotode üleslaadimise kaust ja register: [images/2026-12-06](images/2026-12-06/README.md). Järgmisel korral alustame ohutu pneumaatilise vooluta oleku kontrollist. Uusi mõõtmisi selle dokumenteerimise ajal ei tehtud.

@@ -1,7 +1,7 @@
 # Andmehõive — Labor 3 kontrollnimekiri
 
 **Alus:** [õppejõu originaalne laboriülesanne](docs/assignment_original.md).  
-**Seisuga 14.11.2026:** allpool ükski füüsiline nõue ei ole repo tõendusmaterjaliga kinnitatud. Ruudud on seetõttu märkimata. Valmis mall või kood **ei ole mõõdetud tulemus**.
+**Seisuga 06.12.2026:** ruudud tähistavad ainult kinnitatud osatulemusi; täielik ülevaade [päeva koondprotokollis](docs/session_2026-12-06.md). Valmis mall või kood **ei ole mõõdetud tulemus**.
 
 ## 1. Klapp, taimer, UV LED
 
@@ -9,7 +9,7 @@
 
 - [x] Relee kuivkatse: COM–NC suletud ja COM–NO avatud pingestamata; AtomS3R GPIO2 testprogramm lülitab releed, COM–NO läbivus impulsi ajal kinnitatud multimeetriga. Ajastus mõõdetud 06.12, vt allpool.
 
-- [x] Crouzet 81519 olemas, märgistus DC 24 V / 1 W / 24/44/MM; Sergei kinnitas varasemat klapi kontrolli ja enda joodetud kaitsedioodi. M5Stack Mini 3A Relay Unit olemas. Vt [arenduspäevikut](docs/development-log.md). Täpsed mõõtenumbrid puuduvad; süsteemi ohutu asendi kontroll on eraldi allpool.
+- [x] Crouzet 81519 olemas, märgistus DC 24 V / 1 W / 24/44/MM; Sergei kinnitas varasemat klapi kontrolli ja enda joodetud kaitsedioodi. M5Stack Mini 3A Relay Unit olemas. Vt [arenduspäevikut](docs/development-log.md). Varasema kontrolli mõõtenumbrid puuduvad; 06.12 elektrilised näidud on ülal.
 
 - [ ] Klapi 3/2 asend on multimeetriga ja pneumaatiliselt kontrollitud: vooluta süstal õhku, pump eraldatud.
 - [ ] Klapi mähise pinge/vool, relee kontaktide lubatud DC koormus ning kaitsediood kontrollitud; skeem olemas.
@@ -56,3 +56,5 @@
 **Esimene kaitsmine:** 19.11.2026 veebis. **Hindamine:** 5 p tööfailid, 5 p analüüs, 5 p prototüüp, 5 p dokumentatsioon.
 
 **05.12.2026 vahekontroll:** 6 päris 100 Hz CSV-d, 18 007 rida, 0 seq lünka; 4 faili kalibratsioon kehtetu, seega kalibreeritud rõhu ja filtri/IRQ nõudeid veel täidetuks ei märgita. [Katsepäevik](docs/session_2026-12-05.md).
+
+**06.12.2026 päeva lõpp:** järgmine kord alustada pneumaatilise ohutu oleku kontrollist. [Fotoregister](docs/images/2026-12-06/README.md).

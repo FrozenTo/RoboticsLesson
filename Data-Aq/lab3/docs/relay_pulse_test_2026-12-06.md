@@ -4,7 +4,7 @@
 
 - Crouzet 81519, DC 24 V / 1 W / 24/44/MM; mähisel Sergei joodetud kaitsediood; M5Stack Mini 3A Relay Unit COM–NO; eraldi Tenma 72-2930 toiteallikas. Varasemas sama päeva kuivkatses oli impulsi ajal toiteallika näit 24 V ja 37 mA, pärast impulssi 0 mA.
 - AtomS3R testpüsivara [relay_timer_test](../src/relay_timer_test/), GPIO2 releele ja GPIO6 sama käsusignaali koopiana. FNIRSI-1013D CH1 kollane (GPIO6), CH2 sinine (mähise lülituspinge vastavalt katse kirjeldusele). Kahe jälje kuvamine kinnitati kasutaja tagasisidega. CH2 sondi koefitsiendi ja täpse amplituudi kinnitust ei ole; neid siin ei esitata.
-- COM4 minitermis käsk PULSE 200; 10 ms/div, Single, tõusev ja langev front eraldi. 200 ms kogu impulssi ekraanile ei mahutatud; pikemat ajabaasi ei õnnestunud valida. T-kursoritega mõõdeti sisse- ja väljalülituse viivitus eraldi.
+- COM4 minitermis käsk PULSE 200; 10 ms/div, Single, tõusev ja langev front eraldi. 200 ms kogu impulssi ekraanile ei mahutatud; sel hetkel pikemat ajabaasi ei õnnestunud valida; hilisemal fotol on 50 ms/div, kuid impulssi ei püütud. T-kursoritega mõõdeti sisse- ja väljalülituse viivitus eraldi.
 - PULSE 50 puhul mõõdeti kummalgi kanalil 50 ms; tarkvara ei lubanud alla 50 ms. Seetõttu valiti 50, 60, 70, 80 ja 100 ms. Esmalt kontrolliti iga pikkust; seejärel kinnitas Sergei, et kontrollis kokku 50 kordust (10 iga pikkuse kohta), kõik korras.
 
 ## Tulemused
@@ -35,3 +35,5 @@ FNIRSI-1013D, CH2, Single, tõusev front, 500 µs/div: fotol on nähtavad korduv
 ## Edasine
 
 Dioodiga väljalülituse pinge ja kontaktide eluea põhjendus; ohutu pneumaatiline vooluta olek, rõhu kadumine ja tegelik avanemisviivitus; UV LED-i taimer ning doseerimine. Individuaalse statistika jaoks tuleb vajadusel salvestada kõik eraldi mõõtelugemid. Foto originaalfaili ei ole selle commit'iga lisatud.
+
+[Päeva koondprotokoll](session_2026-12-06.md) ja [fotoregister](images/2026-12-06/README.md).

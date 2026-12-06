@@ -8,7 +8,7 @@ Selles kaustas hakatakse arendama **ainult Labor 3 uut** AtomS3R püsivara, mis 
 - lukustuvat alarmi ning `{"ev":"alarm","why":"clog"}` või `empty` sündmusi;
 - rõhu 100 Hz logimist koos päris ajatempli ja katse ID-ga.
 
-**Integreeritud Lab 3 püsivara pole veel valmis.** Eraldi [relay_timer_test](relay_timer_test/) riistvarataimeri test töötab; 06.12 mõõdeti 5 × 10 impulssi, viivitused 2,6 ms mõlemal frondil ([protokoll](../docs/relay_pulse_test_2026-12-06.md)). Enne täitmist on vaja päris mähise toite- ja vooluandmeid, relee kontaktide ning õhupordi vooluta oleku mõõtmist, LED draiveri parameetreid, komparaatori ohutut väljunditaset ning vaba GPIO/IRQ viigu valikut.
+**Integreeritud Lab 3 püsivara pole veel valmis.** Eraldi [relay_timer_test](relay_timer_test/) riistvarataimeri test töötab; 06.12 mõõdeti 5 × 10 impulssi, viivitused 2,6 ms mõlemal frondil ([protokoll](../docs/relay_pulse_test_2026-12-06.md)). Mähise toide/vool 24 V / 37 mA ja relee kontaktid on kuivkatses kontrollitud; enne integreeritud katset tuleb kinnitada õhupordi vooluta olek, LED draiveri parameetreid, komparaatori ohutut väljunditaset ning vaba GPIO/IRQ viigu valikut.
 
 Varasem [Labor 2 100 Hz püsivara kavand](../../lab2/src/atom_pressure_100hz/) jääb puutumata. **Ära kasuta vana pumbakontrolli automaatselt doseerimiseks**: fail-safe, häire lukk ja päris pumbaoleku tagasiside tuleb eraldi teostada ja kontrollida.
 
