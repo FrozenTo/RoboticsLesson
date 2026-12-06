@@ -1,5 +1,6 @@
 // Lab 3: dry bench relay pulse test. Arduino-ESP32 2.x timer API.
-// GPIO2 = Grove yellow / relay DIN. Active HIGH. No automatic pulses.
+// GPIO2 = Grove yellow / relay DIN. GPIO6 = synchronous scope reference.
+// Both outputs use the same GPIO register write. Active HIGH.
 #include <Arduino.h>
 #include <soc/gpio_reg.h>
 #include <soc/soc.h>
@@ -7,6 +8,8 @@
 #include <string.h>
 
 constexpr uint8_t RELAY = 2;
+constexpr uint8_t SCOPE_REF = 6;
+constexpr uint32_t OUTPUT_MASK = (1UL << RELAY) | (1UL << SCOPE_REF);
 hw_timer_t *pulseTimer = nullptr;
 volatile bool running = false;
 volatile bool finished = false;
@@ -15,13 +18,13 @@ size_t used = 0;
 bool overflow = false;
 
 void IRAM_ATTR endPulse() {
-  REG_WRITE(GPIO_OUT_W1TC_REG, 1UL << RELAY);
+  REG_WRITE(GPIO_OUT_W1TC_REG, OUTPUT_MASK);
   running = false;
   finished = true;
 }
 
 void stopPulse() {
-  digitalWrite(RELAY, LOW);
+  REG_WRITE(GPIO_OUT_W1TC_REG, OUTPUT_MASK);
   timerAlarmDisable(pulseTimer);
   timerStop(pulseTimer);
   running = false;
@@ -59,15 +62,16 @@ void command(char *s) {
   finished = false;
   running = true;
   timerAlarmEnable(pulseTimer);
-  digitalWrite(RELAY, HIGH);
+  REG_WRITE(GPIO_OUT_W1TS_REG, OUTPUT_MASK);
   timerStart(pulseTimer);
   Serial.printf("PULSE_START,%ld\n", ms);
 }
 
 void setup() {
-  digitalWrite(RELAY, LOW);
+  REG_WRITE(GPIO_OUT_W1TC_REG, OUTPUT_MASK);
   pinMode(RELAY, OUTPUT);
-  digitalWrite(RELAY, LOW);
+  pinMode(SCOPE_REF, OUTPUT);
+  REG_WRITE(GPIO_OUT_W1TC_REG, OUTPUT_MASK);
   Serial.begin(230400);
   pulseTimer = timerBegin(0, 80, true); // 1 us tick at 80 MHz APB
   if (!pulseTimer) {
@@ -76,7 +80,7 @@ void setup() {
   }
   timerStop(pulseTimer);
   timerAttachInterrupt(pulseTimer, &endPulse, true);
-  Serial.println("READY: dry relay test; PULSE 200 / STATUS / STOP");
+  Serial.println("READY: GPIO2 relay + GPIO6 scope reference; PULSE 200 / STATUS / STOP");
 }
 
 void loop() {
