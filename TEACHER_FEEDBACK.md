@@ -46,3 +46,6 @@ Kuubikatse ja XIAO kinnitus on Sergei kinnitusel tehtud. Varasemad 0,2 ja 0,3 mm
 
 
 06.12.2026: kahe olemasoleva klaasiga tehti kümme ringi, kõik 20 tsüklit edukad. [Tulemused ja kiiruse/restarti märkused](3d-printing/lab2/docs/refit_test.md). Algset 5 × 4 protokolli ei esitata täidetuna; sõltumatu XY/Z ja 42 mm nihutus jäävad lahti.
+
+
+06.12.2026 — lisaks edukas ühe ruudu nihutus I2 → I3 (H2/E2 samad), [katsetabel](3d-printing/lab2/docs/moved_holder_test.csv). Funktsionaalne test tehtud, mõõdetud XY viga ja pinna Z puuduvad.

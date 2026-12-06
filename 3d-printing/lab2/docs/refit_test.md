@@ -15,7 +15,7 @@ Kasutada oli kaks füüsilist klaasi. Seetõttu tehti kümme ringi × kaks klaas
 
 Katse protseduur: klaas sisendist Atomi mannekeenile, sealt ainult klaas väljundisse; hoidikud ringide vahel välja ja samasse ruutu tagasi ilma punktide ümberõpetamiseta. Pärast esimest ringi robot taaskäivitati; edasi oli juhis robot keelata ja uuesti lubada. Operaator kinnitas, et kolmanda ringi kiiruse muutmisel muid muudatusi ei olnud. Iga vahepealset hoidiku eemaldamist, tegelikku kiirust, koordinaate ja etappide ajatempleid eraldi ei logitud. CSV etappide jah-vastused põhinevad operaatori kinnitatud terviktsüklite õnnestumisel, mitte automaatsel logil.
 
-Kõik 20 tehtud tsüklit õnnestusid. Nelja klaasiga ühes ringis töötamist ei ole tõendatud; muudetud 10 × 2 protokolli sobivus hindamiseks jääb õppejõu kinnitada. Kiiruse erinevus ja taaskäivitus on dokumenteeritud kõrvalekalded; tulemus ei tõenda võrdsete tingimustega kiiruse mõju ega mõõdetud positsioneerimistäpsust. 42 mm nihutamiskatse, sõltumatu kauge ruudu XY viga, ruudustiku pinna Z ja detaili nihe millimeetrites jäävad eraldi kontrollida. 05.12 10/10 I3/J3 lihtsad üleviimised on eraldi L1 katse, neid ei liideta siinse 20 tsükliga.
+Kõik 20 tehtud tsüklit õnnestusid. Nelja klaasiga ühes ringis töötamist ei ole tõendatud; muudetud 10 × 2 protokolli sobivus hindamiseks jääb õppejõu kinnitada. Kiiruse erinevus ja taaskäivitus on dokumenteeritud kõrvalekalded; tulemus ei tõenda võrdsete tingimustega kiiruse mõju ega mõõdetud positsioneerimistäpsust. Sõltumatu kauge ruudu XY viga, ruudustiku pinna Z ja detaili nihe millimeetrites jäävad eraldi kontrollida. 05.12 10/10 I3/J3 lihtsad üleviimised on eraldi L1 katse, neid ei liideta siinse 20 tsükliga.
 
 ## Varasem seis (05.12.2026)
 
@@ -26,3 +26,8 @@ Kalibreerimisristi, B-2/tegeliku ruudu nihet, kaugema ruudu viga ja Z-d ei salve
 
 
 **05.12.2026 uuendus:** prinditud klaasipesa ligikaudu 30,4 mm, sobib ja klaasil on väike külgsuunaline liikumisruum. Nelja punkti kalibreerimine tehtud: [andmed](grid_reconciliation.md#tegelik-nelja-punkti-kalibreerimine--05122026); jäägid 0,58 mm; klaasi Z −151,1 mm; 10/10 üleviimist I3/J3 vahel. 20 klaasi refit-katse, sõltumatu kauge ruudu viga ja ruudustiku pinna Z eraldi veel mõõtmata.
+
+
+## 06.12.2026 — ühe ruudu nihutamiskatse
+
+Pärast 20 refit-tsüklit tehti eraldi katse: sisendhoidik I2 → I3, tööjaam H2 ja väljund E2 jäid samaks. Jada I2 → H2 → E2 asendati jadaga I3 → H2 → E2. Operaator kinnitas õnnestumist pärast juhist kasutada olemasolevat kalibreerimist ilma I3 punkti uuesti õpetamata. **Üks lisatsükkel õnnestus.** Nominaalne samm 42 mm; 05.12 afiinse mudeli järgi ΔX = −41,689333 mm, ΔY = +0,070000 mm, pikkus ≈ 41,689 mm. Need on arvutatud, mitte eraldi nihikuga mõõdetud väärtused. Tegelik nihkevea suurus, kiirus ja sõltumatu XY/Z kontroll ei ole mõõdetud. [Katsetabel](moved_holder_test.csv). Ei liideta 20 refit-tsüklile.

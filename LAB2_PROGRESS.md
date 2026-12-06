@@ -57,3 +57,6 @@
 ## 06.12.2026 — refit
 
 20/20 tegelikku klaasitsüklit edukad, kümme ringi kahe klaasiga. [Tulemused](3d-printing/lab2/docs/refit_test.md). 42 mm nihutus, sõltumatu XY/Z ja asendusprotokolli (5 × 4 asemel 10 × 2) aktsepteerimine veel lahti.
+
+
+06.12 lisakatse: I2 → I3 sisendhoidiku nihutus, H2 ja E2 muutmata, üks edukas tsükkel. [Tõend](3d-printing/lab2/docs/moved_holder_test.csv). XY/Z sõltumatu mõõtmine veel lahti.

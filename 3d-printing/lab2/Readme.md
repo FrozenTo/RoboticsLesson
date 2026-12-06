@@ -367,3 +367,6 @@ Meeskond kinnitas, et XIAO tööriistakaamera kinnitus on füüsiliselt tehtud. 
 ### 06.12.2026 — 20 klaasitsüklit
 
 Kõik 20 tehtud tsüklit õnnestusid (10 ringi × 2 klaasi; operaatori kinnitus). Algne ülesanne nägi ette 5 × 4; kasutada oli ainult kaks klaasi. Esimesed kaks ringi 10%, kolmas 50%, ülejäänud kiirust ei kinnitatud eraldi. Pärast esimest ringi toimus restart. Vt [refit_test.md](docs/refit_test.md) ja [CSV](docs/refit_test.csv). Ei asenda sõltumatut XY/Z ega 42 mm nihutuskatset.
+
+
+**06.12.2026 — 42 mm nihutus:** sisend I2 → I3, tööjaam H2, väljund E2. Üks edukas tsükkel operaatori kinnitusel, ilma uue punkti õpetamiseta. [CSV](docs/moved_holder_test.csv). Arvutatud samm 41,689 mm, füüsiline mõõteviga kinnitamata.

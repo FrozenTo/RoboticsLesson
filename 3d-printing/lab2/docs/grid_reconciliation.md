@@ -60,3 +60,6 @@ Veel mõõtmata: sõltumatu kauge ruudu XY viga, ruudustiku pealispinna Z refere
 Operaatori 05.12.2026 saadetud tegelik kalibreerimisvaate ekraanipilt (uuesti WebP-vormingusse kodeeritud faili suuruse vähendamiseks; samad 827 × 265 pikslit, sisu ei muudetud):
 
 ![MG400 Studio nelja punkti kalibreerimisvaade](images/grid_calibration_2026-12-05.webp)
+
+
+**06.12.2026 — nihutamiskatse:** I2 → I3, jada I3 → H2 → E2 õnnestus operaatori kinnitusel ilma uue punkti õpetamiseta. Afiinse mudeli rea samm (−41,689333; +0,070000) mm, pikkus 41,689 mm; nominaal 42 mm. [CSV](moved_holder_test.csv). Sõltumatu mõõdetud XY viga ja pinna Z jäävad lahti.

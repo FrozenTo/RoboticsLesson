@@ -50,3 +50,10 @@
 - Juhtus: kõik 20 tsüklit õnnestusid (20/20); esimesed kaks ringi 10%, kolmas 50%, hilisemaid kiirusi eraldi ei kinnitatud. Pärast esimest ringi robot taaskäivitati. Kiiruse muutmise ajal muid muudatusi ei tehtud.
 - Otsustasime: dokumenteerida tegelik 10 × 2 protokoll, sest kasutada oli ainult kaks klaasi. [CSV](lab2/docs/refit_test.csv), [aruanne](lab2/docs/refit_test.md).
 - Lahti: õppejõu kinnitus asendusprotokollile; 42 mm nihutamiskatse, sõltumatu kauge ruudu viga ja pinna Z, fotod ja kaamera mõõtmised.
+
+
+### 06.12.2026 — nihutamiskatse (Toomas)
+
+- Pärast 20 tsüklit viidi sisendhoidik I2-st I3-sse; tööjaam H2 ja väljund E2 jäid samaks. Jada muudeti I3 → H2 → E2, ilma uue punkti õpetamiseta; operaator kinnitas õnnestumist.
+- Üks eraldi edukas tsükkel, [CSV](lab2/docs/moved_holder_test.csv). Nominaal 42 mm, arvutatud rea samm 41,689 mm. Füüsiline nihe ega mõõteviga ei ole logitud.
+- Lahti: sõltumatu kauge ruudu XY/Z mõõtmine ja kaamera mõõtmised.

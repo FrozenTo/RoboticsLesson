@@ -153,7 +153,7 @@ Dokumentatsiooni:
   - [ ] õnnestus / ebaõnnestus + märkus
 - [ ] Märgi ebaõnnestumised ja nende põhjus.
 - [ ] Mõõda võimalusel detaili nihe.
-- [ ] Kontrolli, kas hoidik töötab ka teises ruudus +42 mm sammuga.
+- [x] Kontrolli, kas hoidik töötab ka teises ruudus +42 mm sammuga — 06.12 I2 → I3, H2/E2 muutmata, üks edukas tsükkel ([CSV](docs/moved_holder_test.csv)).
 - [ ] Pane kirja korduvtäpsuse tulemus.
 
 ## 11. Tööriista kaamera
