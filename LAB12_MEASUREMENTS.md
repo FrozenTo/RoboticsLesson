@@ -8,7 +8,7 @@ Alus: KKallas ZIP (1), 04.12 õppejõu tagasiside, resolutsiooni konsultatsioon 
 - L2: klaasi tegelik töömõõt 29,7 × 29,7 × 1,55 mm, pesa ~30,4 mm. Varasem 24 mm eeldus ei kehti. [Layout](3d-printing/lab2/docs/layout.md). Teiste pesade tegelikud mõõdud, lõtk ja sobivus tuleb kontrollida.
 - [Kalibreerimise arhiiv](3d-printing/lab2/docs/grid_calibration_2026-12-05.json): neli punkti ja sobitusjääk 0,58 mm. Varunda kohaliku arvuti tegelik config/cells/sequences; ära kasuta arhiivi live-config'ina.
 - Sõltumatu ruut: mõõda tooli keskpunkt samas koordinaatide süsteemis ja R-is, võrdle arvutatud XY-ga, kirjuta x/y viga ja eukleidiline viga. [Mall](3d-printing/lab2/docs/grid_verification_template.csv). Pinna Z on eraldi mõõtmine. Kinnita õpetaja ja rakenduse ruutude nimetuste vastavus füüsiliselt.
-- [Refit 20](3d-printing/lab2/docs/refit_test.csv): 5 ringi × 4 klaasi; sisend → mannekeen tööjaamas → ainult klaas uuesti tõsta → väljund. Liimi ei kasutata. Kõik neli etappi kirja jah/ei; kui eelnev etapp ebaõnnestub, hilisemad jäävad N/A, mitte õnnestunuks. Ringide vahel robot disabled, kõik hoidikud välja ja samasse ruutu tagasi, sama jada ilma ümberõpetuseta. Märgi nihkumine ja põhjus, mitte ainult õnnestunud read.
+- [Refit 20](3d-printing/lab2/docs/refit_test.csv): algne 5 ringi × 4 klaasi; 06.12 tegelikult 10 × 2 ja 20/20 edukad tsüklid ([aruanne](3d-printing/lab2/docs/refit_test.md), asendusprotokolli sobivus õppejõuga kinnitada); sisend → mannekeen tööjaamas → ainult klaas uuesti tõsta → väljund. Liimi ei kasutata. Kõik neli etappi kirja jah/ei; kui eelnev etapp ebaõnnestub, hilisemad jäävad N/A, mitte õnnestunuks. Ringide vahel robot disabled, kõik hoidikud välja ja samasse ruutu tagasi, sama jada ilma ümberõpetuseta. Märgi nihkumine ja põhjus, mitte ainult õnnestunud read.
 - [42 mm nihutus](3d-printing/lab2/docs/moved_holder_template.csv): eraldi katse teise ruutu viidud hoidikuga; kas arvutatud ruudusamm töötab ilma uue punkti õpetamiseta. Märgi mõõdetud viga.
 - Kaamerad: tööriista kaal enne/pärast kaamerat, kaabli vaba liikumine, post kõrgus ning pildi värin pikslites; märgi lahutus ja mõõtkava. Fotod reaalsest kinnitamisest.
 
@@ -47,7 +47,7 @@ python tools/lab12_metrics.py resolution Data-Aq/lab2/data/resolution_5hz.csv --
 python tools/lab12_metrics.py pump Data-Aq/lab1/data/smart_box_01.csv
 python tools/lab12_metrics.py latency Nutilahendused/lab1/docs/latency.csv
 python tools/lab12_metrics.py remote Nutilahendused/lab2/docs/remote_latency.csv
-python tools/lab12_metrics.py refit 3d-printing/lab2/docs/refit_test.csv
+python tools/lab12_metrics.py refit 3d-printing/lab2/docs/refit_test.csv --rounds 10 --glasses-per-round 2
 ```
 
 Näidisfailinimed raw_10s, paired_pulses, resolution_5hz ja smart_box_01 **ei ole veel olemasolevad mõõtmised**. Kopeeri mall vajadusel uue katsenime alla. Pulse vajab `capture_100hz.py` CSV formaati, unikaalset trial_id iga füüsilise impulsi kohta ja sama seq/t_ms mõlemal kanalil. Akna lõpuaeg ei kuulu aknasse. Resolutsioon vajab 5 Hz mõõtmisi veergudega `trial_id,config,t_ms,adc`; 100 Hz püsivara ei ole siin muudetud 5 Hz püsivaraks. Vajadusel eraldi logija või dokumenteeritud tegelike proovide valik; skript ei genereeri aegu. Kogu katseseeria ühes CSV-s sama päise all. Võrdle ainult ühesuguse rõhureferentsi (gauge/absolute) ja kindla katseseadistusega andmeid.
@@ -55,3 +55,6 @@ Näidisfailinimed raw_10s, paired_pulses, resolution_5hz ja smart_box_01 **ei ol
 Tulemused JSON kujul stdout-i; `null` tähendab arvutamata väärtust, mitte 0. Tühjast failist ei arvutata statistikat. `refit` annab ka pooleli oleva 20-realise malli puhul lõpetatud/mõõtmata katsete arvu. Kontrolli arvutus ja sisend graafikul enne hindamise tõendina kasutamist. 100 Hz ajastuse 9–11 ms piir on skripti konservatiivne kvaliteedikontroll, mitte täiendav õpetaja hindamiskriteerium. Spektrid/FFT, müratippude allikakontroll, osalise haarde eristamiskriteerium ja kaamera füüsiline viide vajavad jätkuvalt tegelikke katseid ning eraldi analüüsi.
 
 Offline testid: `python -m unittest discover -s tools -p test_lab12_metrics.py -v`. 05.12.2026 käivitati 7 sünteetilist unit-testi, kõik läbisid; lähtekoodi Git blob kontrolliti testitud koopia vastu. Need ei ole laboritulemused, Flask testid ega MG400/Atom riistvaratest.
+
+
+06.12: refit CSV kajastab tegelikku 10 × 2 katset. Analüüsija vaikimisi protokoll jääb 5 × 4; kasuta tegeliku faili jaoks ülal toodud argumente. Lisatud uus unit-test; selle muudatuse järel testikomplekti ei käivitatud.
