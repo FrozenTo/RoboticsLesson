@@ -10,7 +10,7 @@
 - [x] WireGuard tunnel üleval dropleti (`10.66.66.1`) ja **ASUS RT-BE58U** ruuteri (`10.66.66.2`, marsruudib `192.168.1.0/24`, RTT `27,5–28,4 ms`) vahel; taaskäivituse automaatne taastumine mõõdetud (**`100 s`**): [`docs/vpn_setup.md`](docs/vpn_setup.md).
 - [x] Telefon tunnelis (`10.66.66.3`, WiFi väljas, 4G+ sees): jaama leht `http://10.66.66.2:8765` avanes — tõend [`docs/screenshots/phone_vpn_mobile_data.jpg`](docs/screenshots/phone_vpn_mobile_data.jpg). *(Reaalne roboti liigutamine üle VPN-i ja ohutuspeatus veel testimata.)*
 - [x] Väljast test (VPN väljas + suletud pordid `8765/30003/8080` dropletil filtreeritud): [`docs/vpn_setup.md`](docs/vpn_setup.md).
-- [ ] Üks marsruut meelega katki tehtud (ennustus vs tulemus).
+- [x] Üks marsruut meelega katki tehtud (ennustus vs tulemus — `narva3-wg` välja lülitatud `06.12.2026`, LAN ja internet töötasid, VPN tunnel langes `100%` kaoga ja taastus kohe): [`docs/routing.md`](docs/routing.md).
 - [ ] Latentsus mõõdetud: 30 vajutust labori võrgus ja 30 läbi tunneli (skript [`src/measure_latency.py`](src/measure_latency.py) valmis).
 - [ ] Mõlemad kaamerad läbi tunneli: viide, kaadrisagedus, ribalaius (skript [`src/measure_cameras.py`](src/measure_cameras.py) valmis ja ühiktestitud).
 - [ ] Ühenduse katkemine keset liigutust: kood [`src/disconnect_watchdog.py`](src/disconnect_watchdog.py) valmis ja ühiktestitud; 3× päriskatse `NK-009` peal ootel.

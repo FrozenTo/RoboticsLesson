@@ -93,6 +93,21 @@ Measured from a laptop on the Narva College campus network (`172.26.4.x`, behind
    5     5 ms     4 ms     4 ms  1.1.1.1
   ```
 
-### Route C: Station (`NK-009`) → Robot (`192.168.1.6`) + Station & Router Routing Tables (Pending `NK-009` Access)
+### Route C: Station (`NK-009`) → Robot (`192.168.1.6`) + Station Routing Table (Pending `NK-009` Access)
 - **Prediction for `NK-009` → `192.168.1.6`:** **1 hop** (`< 1 ms`), directly on the `192.168.1.0/24` Ethernet link without passing through any router.
-- [ ] Run `route print` and `tracert -d 192.168.1.6` on `NK-009` (see `docs/nk009_runbook.md`), plus capture the dedicated lab router's routing table once deployed.
+- [ ] Run `route print` and `tracert -d 192.168.1.6` on `NK-009` (see `docs/nk009_runbook.md`).
+
+---
+
+## 5. Intentional Broken-Route Test (`06.12.2026`, ASUS RT-BE58U)
+
+**Action:** Temporarily toggled WireGuard VPN Fusion profile `narva3-wg` **OFF** on the ASUS RT-BE58U router (`192.168.1.1`), removing the `10.66.66.0/24 -> wgc5` tunnel route, while keeping LAN (`br0`) and WAN (`eth0`) up.
+
+| Target | Prediction (before) | Measured (with `narva3-wg` OFF) | After restoring `narva3-wg` ON | Match? |
+|---|---|---|---|---|
+| **LAN / AtomS3R (`192.168.1.20`)** | Still works (`192.168.1.0/24` on `br0`) | **Works** (`2/2` replies, `0%` loss, avg `97 ms`) | Works | Yes |
+| **Public Internet (`1.1.1.1` & `narva3.roboarena.org`)** | Still works (`0.0.0.0/0` via `172.26.0.1` on `eth0` WAN0) | **Works** (`1.1.1.1`: `2/2`, `4 ms`; HTTPS `401` in `0.160 s`) | Works | Yes |
+| **VPN Tunnel (`Narva-VPN3` → `10.66.66.2`)** | Stops working (`100%` loss, `wgc5` route gone) | **Down** (`0/2` replies, `100%` packet loss) | **Restored** (`2/2`, `27.9 ms` avg) | Yes |
+| **VPN → Lab Router (`Narva-VPN3` → `192.168.1.1`)** | Stops working (`100%` loss) | **Down** (`0/2` replies, `100%` packet loss) | **Restored** (`2/2`, `27.3 ms` avg) | Yes |
+
+**Takeaway:** Because `Internet Connection` (`eth0`) is the default route and `192.168.1.0/24` is directly connected on `br0`, tearing down the WireGuard tunnel (`wgc5`) cleanly isolates only the remote VPN path without disrupting local lab devices (AtomS3R/robot LAN) or normal WAN Internet access. Restoration was immediate (`tunnel_48h.csv` recorded a single 10 s dip at `2026-12-06T08:25:36Z` and returned `ok=1, 27.5 ms` at `08:25:46Z`).
