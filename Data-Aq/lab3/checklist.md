@@ -5,6 +5,8 @@
 
 ## 1. Klapp, taimer, UV LED
 
+- [x] Crouzet elektriline kuivkatse: Tenma 72-2930, 24 V, impulsi ajal 37 mA ja klapi klõps, pärast impulssi 0 mA. Pneumaatiline ohutu olek ja ostsilloskoobi ajamõõtmine veel tegemata.
+
 - [x] Relee kuivkatse: COM–NC suletud ja COM–NO avatud pingestamata; AtomS3R GPIO2 testprogramm lülitab releed, COM–NO läbivus impulsi ajal kinnitatud multimeetriga. Täpne ajastus veel mõõtmata.
 
 - [x] Crouzet 81519 olemas, märgistus DC 24 V / 1 W / 24/44/MM; Sergei kinnitas varasemat klapi kontrolli ja enda joodetud kaitsedioodi. M5Stack Mini 3A Relay Unit olemas. Vt [arenduspäevikut](docs/development-log.md). Täpsed mõõtenumbrid puuduvad; süsteemi ohutu asendi kontroll on eraldi allpool.
