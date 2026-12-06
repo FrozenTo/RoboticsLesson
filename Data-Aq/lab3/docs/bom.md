@@ -4,8 +4,8 @@
 
 | Osa | Ülesanne ja kontroll | Päritolu ülesandes | Tegelik olemasolu |
 | --- | --- | --- | --- |
-| 3/2 solenoidklapp — Crouzet 81519 | Märgistus DC 24 V, 1 W, 24/44/MM. Arvutuslik nimivool 41,7 mA ja takistus 576 Ω; mõõdetud väärtusi ei ole talletatud. Vooluta pneumaatiline asend tuleb süsteemis kinnitada. | Õppejõult | Olemas, Sergei kinnitas varasemat kontrolli |
-| M5Stack Mini 3A Relay Unit | Atomi signaali ja klapi mähise koormuse eraldamine; kontrolli COM/ON/OFF vooluta ühendust | Õppejõult | Olemas, Sergei kinnitus 06.12.2026 |
+| 3/2 solenoidklapp — Crouzet 81519 | Märgistus DC 24 V, 1 W, 24/44/MM. Arvutuslik nimivool 41,7 mA ja takistus 576 Ω; 06.12 Tenma toiteallika näit 24 V / 37 mA impulsi ajal, 0 mA pärast impulssi; mõõdetud takistus puudub. Vooluta pneumaatiline asend tuleb süsteemis kinnitada. | Õppejõult | Olemas, Sergei kinnitas varasemat kontrolli |
+| M5Stack Mini 3A Relay Unit | Atomi signaali ja klapi mähise koormuse eraldamine; COM–NC kinni ja COM–NO lahti vooluta, 06.12 elektriline impulss kontrollitud | Õppejõult | Olemas, Sergei kinnitus 06.12.2026 |
 | Kaitsediood | Klapi mähisega rööbiti; katood (triibuga ots) +24 V poole. Täpne diooditüüp kinnitamata. | Vahendite loendis | Olemas, Sergei jootis ise; fotol nähtav |
 | 2 × 4 mm Y-kiirliitmik | Napi haru ja anduri ühendus | Õppejõult | Kinnitamata |
 | Anycubic Standard Resin | 405 nm kõvenev vaigumaterjal, umbes 200–230 mPa·s ülesande järgi | Õppejõult | Kinnitamata |

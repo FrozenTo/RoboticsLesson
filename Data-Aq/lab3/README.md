@@ -17,7 +17,7 @@ Sama MG400 pumbakast peab täitma kahte vastastikku välistavat tööd: enne kla
 
 | Plokk | Ülesanne | Tõendus / väljund | Staatus |
 | --- | --- | --- | --- |
-| 1. Klapp ja impulss | 3/2 klapi vooluta asendi kontroll; relee ja kaitsediood; Atomi riistvarataimer; LED automaatne väljalülitus | Viis käsu pikkust, kümme kordust igaühe kohta; ostsilloskoobi mõõdetud impulsid ja viivitused | **Klapp ja relee olemas; klappi varem kontrollitud, kaitsedioodi jootis Sergei. Relee ja süsteemi mõõtmised veel lahti** |
+| 1. Klapp ja impulss | 3/2 klapi vooluta asendi kontroll; relee ja kaitsediood; Atomi riistvarataimer; LED automaatne väljalülitus | Viis käsu pikkust, kümme kordust igaühe kohta; ostsilloskoobi mõõdetud impulsid ja viivitused | **Elektriline impulss 5 × 10 kontrollitud; viivitused 2,6/2,6 ms. [Katse](docs/relay_pulse_test_2026-12-06.md); individuaalne statistika, pneumaatika ja UV veel lahti** |
 | 2. Tilga suurus | Vähemalt viis impulsi pikkust × kümme tilka; teise otsiku või rõhu katse; kaamera mõõtkava, vahetükid, ekraanimudelid | [`data/drops.csv`](data/drops.csv), [`data/placement.csv`](data/placement.csv), pildid, rõhukõverad ja [`docs/recipe.md`](docs/recipe.md) | **Mõõtmised puuduvad** |
 | 3. Filter ja dP/dt | Toores tuletis, libisev keskmine ja mediaanfilter, spektrid ning filtri müra ja viivitus | [`notebooks/`](notebooks/), samade 100 Hz rõhukõverate kontrollitud analüüs | **100 Hz pilootandmed olemas; filter/dP/dt veel tegemata** |
 | 4. Komparaator ja IRQ | Lävi + hüsterees Falstadis; LM358N komparaator; Atom IRQ; klapi väljalülitus, lukustatud alarm, `clear` | [`docs/latency.csv`](docs/latency.csv): 10× IRQ, 10× polling, 10 ummistust, 10 tühja süstalt, 30 normaalset tilka | **Pole mõõdetud** |
@@ -27,12 +27,12 @@ Sama MG400 pumbakast peab täitma kahte vastastikku välistavat tööd: enne kla
 - [Andmehõive Lab 2](../lab2/README.md): MPX5700AP, parandatud LM358P skeem, [pumbajuhtimise ülevaade](../lab2/docs/pump_control.md), [100 Hz püsivara kavand](../lab2/src/atom_pressure_100hz/). **100 Hz püsivara kontrolliti 05.12 päris seadmel**; pilootlogid Lab 3 data kaustas. Võrreldav kalibreeritud 30+30 ja pooliku haarde ajatemplid veel puuduvad.
 - [Nutilahendused Lab 2](../../Nutilahendused/lab2/README.md): side ja veebiliidese kontekst. Lab 3 Atomi lehe nupud ning alarmi kaudu roboti peatamine tuleb veel kooskõlastada.
 - 3D printimine: süstlahoidik, rõhukindel õhuühendus, kaamera nihe `tool_offsets.md`, mõõteskaalaga tilgaplaat ja päris mõõtudega Atomi ekraanimudel. **Lab 3 faile ega kinnitatud mudeleid repo hetkeülevaates ei olnud**; seni kasutada laual olevat statiivi vaid juhul, kui see on füüsiliselt ohutu.
-- Riistvara: Crouzet 81519, DC 24 V / 1 W, kaitsediood (Sergei joodetud) ning M5Stack Mini 3A Relay Unit on olemas ([BOM](docs/bom.md), [arenduspäevik](docs/development-log.md)). Klapi mähise tegelik vool, relee kontaktide ühendus vooluta olekus, LED draiveri parameetrid ja vaba ADC/IRQ viik **tuleb mõõta/kinnitada enne skeemi ja püsivara lõplikku valikut**.
+- Riistvara: Crouzet 81519, DC 24 V / 1 W, kaitsediood (Sergei joodetud) ning M5Stack Mini 3A Relay Unit on olemas ([BOM](docs/bom.md), [arenduspäevik](docs/development-log.md)). Mähise vool 37 mA (Tenma näit), relee COM–NO/NC kontrollitud. LED draiveri parameetrid, vaba ADC/IRQ viik, pneumaatiline ohutus ja DC koormuse sobivus veel kinnitada.
 
 ## Tööfailid
 
 - [`checklist.md`](checklist.md) — nõuded, kontrollid ja tegelik täitmise seis.
-- [`src/`](src/) — eraldi Lab 3 püsivara, riistvarataimer, käsud, IRQ ja logija; esialgu alles planeeritud.
+- [`src/`](src/) — [eraldi relee/taimeri testprojekt](src/relay_timer_test/) on riistvaral kontrollitud; integreeritud IRQ ja logija veel arendamisel.
 - [`data/`](data/) — kuus päris 100 Hz rõhusignaali pilootfaili ja eraldi päistega tilga/paigutuse mallid; tilgakatseid pole veel tehtud.
 - [`notebooks/`](notebooks/) — filtreerimise, tuletise, FFT ja katseandmete võrdlemise ülesanded.
 - [`docs/bom.md`](docs/bom.md), [`docs/recipe.md`](docs/recipe.md), [`docs/latency.csv`](docs/latency.csv), [`docs/development-log.md`](docs/development-log.md) — dokumentatsioon ja mõõtmisvormid.

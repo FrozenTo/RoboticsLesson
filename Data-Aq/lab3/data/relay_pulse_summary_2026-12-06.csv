@@ -1,0 +1,6 @@
+command_ms,repetitions,ch1_nominal_match_ms,ch2_nominal_match_ms,observed_deviations,source,individual_readings_available
+50,10,50,50,0,user_report,false
+60,10,60,60,0,user_report,false
+70,10,70,70,0,user_report,false
+80,10,80,80,0,user_report,false
+100,10,100,100,0,user_report,false

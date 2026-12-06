@@ -5,16 +5,18 @@
 
 ## 1. Klapp, taimer, UV LED
 
-- [x] Crouzet elektriline kuivkatse: Tenma 72-2930, 24 V, impulsi ajal 37 mA ja klapi klõps, pärast impulssi 0 mA. Pneumaatiline ohutu olek ja ostsilloskoobi ajamõõtmine veel tegemata.
+- [x] Crouzet elektriline kuivkatse: Tenma 72-2930, 24 V, impulsi ajal 37 mA ja klapi klõps, pärast impulssi 0 mA. Pneumaatiline ohutu olek veel tegemata; ajamõõtmine allpool.
 
-- [x] Relee kuivkatse: COM–NC suletud ja COM–NO avatud pingestamata; AtomS3R GPIO2 testprogramm lülitab releed, COM–NO läbivus impulsi ajal kinnitatud multimeetriga. Täpne ajastus veel mõõtmata.
+- [x] Relee kuivkatse: COM–NC suletud ja COM–NO avatud pingestamata; AtomS3R GPIO2 testprogramm lülitab releed, COM–NO läbivus impulsi ajal kinnitatud multimeetriga. Ajastus mõõdetud 06.12, vt allpool.
 
 - [x] Crouzet 81519 olemas, märgistus DC 24 V / 1 W / 24/44/MM; Sergei kinnitas varasemat klapi kontrolli ja enda joodetud kaitsedioodi. M5Stack Mini 3A Relay Unit olemas. Vt [arenduspäevikut](docs/development-log.md). Täpsed mõõtenumbrid puuduvad; süsteemi ohutu asendi kontroll on eraldi allpool.
 
 - [ ] Klapi 3/2 asend on multimeetriga ja pneumaatiliselt kontrollitud: vooluta süstal õhku, pump eraldatud.
 - [ ] Klapi mähise pinge/vool, relee kontaktide lubatud DC koormus ning kaitsediood kontrollitud; skeem olemas.
-- [ ] Riistvarataimer lülitab klapi välja, viie impulsi pikkuse võrdlus kümne kordusega (käsk, Atomi viik, klapi mähis).
-- [ ] Relee sisse-/väljalülituse viivitus, kontaktipõrge ja eluea arvutus dokumenteeritud.
+- [x] Riistvarataimeri elektriline kuivkatse: 50, 60, 70, 80, 100 ms × 10; kasutaja kinnitas 50/50 nominaalile vastavat katset. [Koondtulemus](docs/relay_pulse_test_2026-12-06.md).
+- [ ] Üksikute lugemite salvestus ning arvutatud keskmine ja hajuvus (koondkinnitusega ei saa täpset statistikat taastada).
+- [x] Relee sisse-/väljalülituse viivitus: 200 ms käsul eraldi frontidelt 2,6/2,6 ms.
+- [ ] Kontaktipõrge ja eluea arvutus dokumenteeritud.
 - [ ] UV LED juhtimine draiveriga ja iseseisev ajaline väljalülitus kontrollitud; ohutuskate ning prillid olemas.
 - [ ] Anduri asukoht voolikus valitud ja põhjendatud; klapi väljalülitumisel rõhu kadumine kinnitatud.
 
