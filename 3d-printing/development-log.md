@@ -42,3 +42,11 @@
 - **Juhtus:** kaks samanimelist arhiivi erinevad repos olevatest baitidest; säilitame uued eraldi versioonid. Varasem päeviku meenutus 0,2 mm pärast lahtimurdmist ja 0,3 mm vabalt jääb meeskonna tähelepanekuks, mitte uueks mõõtmiseks. XIAO kinnitus ei ole enam tegemata füüsiline töö.
 - **Otsustasime:** varasemaid päevikukirjeid ei muudeta, aktiivsed README, mudeliregistrid ja TODO täpsustatakse. Faile ei muudeta ega kirjutata üle. Binaarfailid on ette valmistatud repo kaustadesse, käesoleva dokumentatsioonikommiti ajal ootavad eraldi Git'i lisamist (otsene binaarülekanne ei olnud võimalik).
 - **Lahti:** kontrollida arhiivide lisamine kontrollsummade järgi; täpne lõtkuparameetrite ja eksportide vastavus, painde/Z mõõtmised, foto, kaamera toide/kaal ja refit-katsed jäävad kinnitamata. Uusi füüsilisi katseid ei tehtud.
+
+
+## 06.12.2026 — Toomas (teised kohalolijad kinnitamata)
+
+- Tegime: klaasi läbijooksu ja korduvpaigutuse katse, kaks klaasi kümnes ringis.
+- Juhtus: kõik 20 tsüklit õnnestusid (20/20); esimesed kaks ringi 10%, kolmas 50%, hilisemaid kiirusi eraldi ei kinnitatud. Pärast esimest ringi robot taaskäivitati. Kiiruse muutmise ajal muid muudatusi ei tehtud.
+- Otsustasime: dokumenteerida tegelik 10 × 2 protokoll, sest kasutada oli ainult kaks klaasi. [CSV](lab2/docs/refit_test.csv), [aruanne](lab2/docs/refit_test.md).
+- Lahti: õppejõu kinnitus asendusprotokollile; 42 mm nihutamiskatse, sõltumatu kauge ruudu viga ja pinna Z, fotod ja kaamera mõõtmised.
