@@ -232,12 +232,15 @@ def remote(data):
     return output
 
 
-def refit(data):
+def refit(data, rounds=5, glasses_per_round=4):
+    if rounds < 1 or glasses_per_round < 1:
+        raise ValueError('Round and glass counts must be positive')
+    planned = rounds * glasses_per_round
     fields=('picked_from_input','placed_on_workstation','picked_from_workstation','placed_in_output')
     pairs=set(); passed=failed=incomplete=0
     for r in data:
         key=(int(r['round']),int(r['glass_id']))
-        if key in pairs or not (1<=key[0]<=5 and 1<=key[1]<=4):
+        if key in pairs or not (1<=key[0]<=rounds and 1<=key[1]<=glasses_per_round):
             raise ValueError('Duplicate or invalid round/glass pair')
         pairs.add(key)
         s=[r[k].strip().lower() for k in fields]
@@ -246,14 +249,16 @@ def refit(data):
         if all(x=='yes' for x in s): passed+=1
         elif 'no' in s: failed+=1
         else: incomplete+=1
-    return dict(planned=20,passed=passed,failed=failed,unrecorded_or_incomplete=20-passed-failed,
-                complete=passed+failed==20,observed_success_percent=100*passed/(passed+failed) if passed+failed else None)
+    return dict(planned=planned,passed=passed,failed=failed,unrecorded_or_incomplete=planned-passed-failed,
+                complete=passed+failed==planned,observed_success_percent=100*passed/(passed+failed) if passed+failed else None)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode',choices=('timing','pulse','resolution','pump','latency','remote','refit'))
     p.add_argument('csv'); p.add_argument('--windows')
+    p.add_argument('--rounds', type=int, default=5, help='Refit round count')
+    p.add_argument('--glasses-per-round', type=int, default=4, help='Refit glass count per round')
     a=p.parse_args()
     functions={'timing':timing,'pulse':pulse,'resolution':resolution,'pump':pump,
                'latency':latency,'remote':remote,'refit':refit}
@@ -262,6 +267,8 @@ def main():
         if a.mode in ('pulse','resolution'):
             if not a.windows: raise ValueError('--windows is required')
             args.append(rows(a.windows))
+        if a.mode == 'refit':
+            args.extend([a.rounds, a.glasses_per_round])
         print(json.dumps(functions[a.mode](*args),indent=2,allow_nan=False))
     except (ValueError,KeyError,TypeError,OSError) as exc:
         p.exit(2,f'Measurement validation failed: {exc}\n')
