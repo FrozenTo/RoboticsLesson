@@ -56,3 +56,5 @@ Sergei kinnitas, et FNIRSI-1013D CH2 näitas klapi impulssi. Täpne amplituud ja
 - **Tegime:** FNIRSI-1013D kahekanaliline kuivkatse GPIO6 käsusignaali koopial ja klapi mähisel; 10 ms/div. PULSE 200 eraldi tõusva/langeva frondi mõõtmine T-kursoritega. 50 ms mõlemal kanalil; alla 50 ms käsku tarkvara ei lubanud. Valiti 50/60/70/80/100 ms, igaüks 10 korda.
 - **Juhtus:** 2,6 ms sisse ja 2,6 ms välja; Sergei kinnitas 50 kordust ja kõik vastasid käsule kuvatud täpsuse piires. Üksiklugemeid ei salvestatud; keskmist ja standardhälvet ei oletata. [Katseprotokoll](relay_pulse_test_2026-12-06.md), [koond-CSV](../data/relay_pulse_summary_2026-12-06.csv).
 - **Lahti:** kontaktipõrge, dioodiga pingetipp, kontaktide eluiga, pneumaatiline ohutu olek ja rõhu muutumise viivitus, UV taimer, doseerimine ja IRQ.
+
+- **Kontaktipõrge:** CH2 tõusval frondil nähtav, Sergei mõõdetud kestus 508 µs (0,508 ms). Katset ei korrata üksnes dokumenteerimiseks. Edasi pneumaatilise vooluta oleku kontroll. Dioodiga/ilma dioodita pingetipp ja relee eluea arvutus jäävad eraldi lahti.

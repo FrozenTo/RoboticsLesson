@@ -16,7 +16,8 @@
 - [x] Riistvarataimeri elektriline kuivkatse: 50, 60, 70, 80, 100 ms × 10; kasutaja kinnitas 50/50 nominaalile vastavat katset. [Koondtulemus](docs/relay_pulse_test_2026-12-06.md).
 - [ ] Üksikute lugemite salvestus ning arvutatud keskmine ja hajuvus (koondkinnitusega ei saa täpset statistikat taastada).
 - [x] Relee sisse-/väljalülituse viivitus: 200 ms käsul eraldi frontidelt 2,6/2,6 ms.
-- [ ] Kontaktipõrge ja eluea arvutus dokumenteeritud.
+- [x] Kontaktipõrge: mõõdetud 508 µs (0,508 ms), [protokoll](docs/relay_pulse_test_2026-12-06.md).
+- [ ] Relee eluea arvutus ning dioodiga/ilma dioodita pingetipu võrdlus dokumenteeritud.
 - [ ] UV LED juhtimine draiveriga ja iseseisev ajaline väljalülitus kontrollitud; ohutuskate ning prillid olemas.
 - [ ] Anduri asukoht voolikus valitud ja põhjendatud; klapi väljalülitumisel rõhu kadumine kinnitatud.
 

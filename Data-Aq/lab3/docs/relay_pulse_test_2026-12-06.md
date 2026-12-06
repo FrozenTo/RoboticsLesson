@@ -28,6 +28,10 @@
 
 Võrdsete viivituste põhjal ei ilmnenud selles katses impulsi kestuse muutust. 200 ms impulsi kogupikkust ei mõõdetud. Need on elektrilise lülituse viivitused, mitte klapi pneumaatilise avanemise/sulgumise viivitused.
 
+## Kontaktipõrge
+
+FNIRSI-1013D, CH2, Single, tõusev front, 500 µs/div: fotol on nähtavad korduvad lülitused enne signaali stabiliseerumist. Sergei teatas T-kursoritega mõõdetud kontaktipõrke kestuseks 508 µs (0,508 ms). Üksik mõõtmine, mitte korduskatsete statistika. Kaitsediood jäi ühendatuks. Foto originaal pole reposse lisatud.
+
 ## Edasine
 
-Kontaktipõrke lähivaade, dioodiga väljalülituse pinge ja kontaktide eluea põhjendus; ohutu pneumaatiline vooluta olek, rõhu kadumine ja tegelik avanemisviivitus; UV LED-i taimer ning doseerimine. Individuaalse statistika jaoks tuleb vajadusel salvestada kõik eraldi mõõtelugemid. Foto originaalfaili ei ole selle commit'iga lisatud.
+Dioodiga väljalülituse pinge ja kontaktide eluea põhjendus; ohutu pneumaatiline vooluta olek, rõhu kadumine ja tegelik avanemisviivitus; UV LED-i taimer ning doseerimine. Individuaalse statistika jaoks tuleb vajadusel salvestada kõik eraldi mõõtelugemid. Foto originaalfaili ei ole selle commit'iga lisatud.
