@@ -22,6 +22,33 @@ default via 174.138.0.1 dev eth0 proto static
 
 ---
 
+## 1.5. ASUS RT-BE58U Lab Router Routing Table (`System Log → Routing Table`, 06.12.2026)
+
+Screenshot: [`screenshots/asus_routing_table.jpg`](screenshots/asus_routing_table.jpg)
+
+```text
+Destination     Gateway         Genmask         Flags Metric Ref    Use Type Iface
+default         172.26.0.1      0.0.0.0         UG    0      0        0 WAN0 eth0
+10.66.66.0      *               255.255.255.0   U     0      0        0      wgc5
+172.17.0.34     172.26.0.1      255.255.255.255 UGH   0      0        0 WAN0 eth0
+172.26.0.0      *               255.255.254.0   U     0      0        0 WAN0 eth0
+172.26.0.1      *               255.255.255.255 UH    0      0        0 WAN0 eth0
+192.168.1.0     *               255.255.255.0   U     0      0        0 LAN  br0
+193.40.5.99     172.26.0.1      255.255.255.255 UGH   1      0        0 WAN0 eth0
+```
+
+| Row | Explanation |
+| :--- | :--- |
+| `default via 172.26.0.1 (WAN0 eth0)` | All general internet traffic leaves the router's WAN port (`eth0`) to the campus gateway `172.26.0.1`. |
+| `10.66.66.0/24 (wgc5)` | WireGuard VPN subnet: packets for the droplet (`10.66.66.1`) and remote phone (`10.66.66.3`) go directly into the WireGuard client interface `wgc5`. |
+| `172.17.0.34/32 via 172.26.0.1 (WAN0 eth0)` | Host route to the campus internal DNS/network server via the WAN gateway. |
+| `172.26.0.0/23 (WAN0 eth0)` | Directly connected campus WAN subnet (`172.26.0.0–172.26.1.255`, where the router holds `172.26.0.183`). |
+| `172.26.0.1/32 (WAN0 eth0)` | Direct host route to the upstream campus gateway on `eth0`. |
+| `192.168.1.0/24 (LAN br0)` | Directly connected lab LAN bridge (`br0`, Ethernet LAN1–4 + 2.4/5 GHz WiFi) where MG400 (`.6`), `NK-009` (`.10`), AtomS3R (`.20`), and XIAO camera (`.21`) live. |
+| `193.40.5.99/32 via 172.26.0.1 (WAN0 eth0)` | Host route to the University of Tartu / EENet DNS server via the WAN gateway. |
+
+---
+
 ## 2. NAT Observation on `Narva-VPN3`
 
 - **What the droplet sees:** Both WireGuard (`wg show`) and SSH/HTTP connections from the lab arrive with source IP **`193.40.211.66`** (e.g., `NK-009` WireGuard endpoint `193.40.211.66:25511`), **not** `NK-009`'s private LAN IP (`192.168.1.10`) or Atom's hotspot IP (`192.168.137.72`).
