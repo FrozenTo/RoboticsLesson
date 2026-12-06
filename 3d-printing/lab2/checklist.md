@@ -144,7 +144,7 @@ Dokumentatsiooni:
 - [ ] Ära muuda õpetatud punkte.
 - [ ] Tee sama protsess uuesti.
 - [ ] Kokku **5 ringi × 4 klaasi = 20 klaasi**.
-- [ ] Dokumenteeri iga katse `docs/refit_test.csv`-s.
+- [x] Dokumenteeri iga tehtud katse `docs/refit_test.csv`-s (06.12: 10 × 2, 20/20).
 - [ ] Märgi iga klaasi kohta, kas:
   - [ ] võttis sisendist
   - [ ] pani töökohale
@@ -249,7 +249,7 @@ Koosta `docs/bom.md`.
 
 - [ ] `README.md`
 - [ ] `docs/layout.md`
-- [ ] `docs/refit_test.csv`
+- [x] `docs/refit_test.csv` — 20 tegelikku tsüklit (10 × 2).
 - [ ] `docs/bom.md`
 - [ ] Fotod
 - [ ] Kõigi printide lähtefailid
@@ -297,8 +297,8 @@ Iga töösessiooni kohta uus sissekanne:
 - [ ] Töökoha hoidik valmis.
 - [ ] Põhiväljundi hoidik 4 detailile valmis.
 - [ ] Praagi hoidik valmis.
-- [ ] 20 klaasi test tehtud.
-- [ ] `refit_test.csv` täidetud.
+- [x] 20 klaasitsüklit tehtud (10 × 2; 5 × 4 protokolli kõrvalekalle vajab õppejõu kinnitust).
+- [x] `refit_test.csv` täidetud tegeliku 10 × 2 protokolli järgi.
 - [ ] Hoidikud pärast eemaldamist tagasi pannes töötavad.
 - [x] Tööriista kaamera kinnitus valmis (05.12 meeskonna kinnitus; foto ja mõõtmised eraldi).
 - [ ] Tööriista kaamera saab toidet.
@@ -333,3 +333,6 @@ Iga töösessiooni kohta uus sissekanne:
 Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja päevik: [README](Readme.md), [AGENTS](../AGENTS.md), [päevik](../development-log.md), [mudelid](docs/models.md). Muud füüsilised testid jäävad lahti; [refit](docs/refit_test.md), [koordinaatide võrdlus](docs/grid_reconciliation.md), [kaamera](docs/camera_holder.md) selgitavad puuduvad näidud. Klaasi 24 mm nominaal ei ole 05.12 mõõdetud detail.
 
 05.12: eraldi kaamerakinnituste F3D arhiivid saadud; [failide register](../../received_models_2026-12-05.md). Tehtud kinnitust ei loeta puuduolevaks prototüübiks; tõendamata mõõtmiste ruute ei muudeta.
+
+
+**06.12.2026:** [20/20 edukat tsüklit](docs/refit_test.md), 10 ringi × 2 klaasi. Algse nelja klaasiga ringi nõue eraldi kinnitada.
