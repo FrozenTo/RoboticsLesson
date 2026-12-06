@@ -30,3 +30,5 @@
 - **Lahti:** kontrollida pingestamata relee COM–ON ja COM–OFF ühendusi; kinnitada klapi vooluta pneumaatiline asend, dioodi polaarsus ja relee DC koormuse sobivus enne 24 V ühendamist. Kogu klapi ja taimeri katse ei ole veel lõpetatud.
 
 - **Relee kontrolli jätk:** Sergei kontrollis pingestamata M5Stack releed multimeetri läbivustestiga ja kinnitas, et COM–NC on ühendatud (helisignaal). COM–NO lahutatud olek tuleb veel eraldi kinnitada. Klapi juhtimiseks kavandame COM–NO ühenduse, et relee väljalülitamisel katkeks mähise toide; pneumaatiline ohutu olek vajab eraldi kontrolli.
+
+- **Relee läbivustest lõpetatud:** Sergei kinnitas multimeetriga, et pingestamata COM–NO ei anna helisignaali (kontakt lahti); COM–NC annab helisignaali (kontakt kinni). Kasutame COM–NO ahelat. Relee pingestatud olekut, juhtsignaali ja klapi pneumaatilist ohutut olekut pole selle testiga veel kinnitatud.
