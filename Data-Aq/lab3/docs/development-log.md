@@ -38,3 +38,11 @@
 - M5Stack Mini 3A Relay Unit ühendati AtomS3R Grove-porti. Eraldi testprojekt `src/relay_timer_test` kasutab GPIO2 ja riistvarataimerit. Esimesel upload'il tekkis esptooli flash-side viga; hilisem töö kinnitatud päris relee juhtimisega. COM4 avamisel tekkis ka PermissionError (port oli hõivatud); minitermis kasutati käske relee impulssideks.
 - Sergei kuulis käsu järel kahte klõpsu ning kinnitas COM–NO läbivustesti multimeetriga: kontakt sulgub impulsi ajal. Varem oli kinnitatud COM–NC suletud ja COM–NO avatud pingestamata olekus. Täpseid impulsi pikkusi veel ostsilloskoobiga ei mõõdetud.
 - Järgmine samm: Crouzet 24 V mähise eraldi toiteahel COM–NO kaudu, dioodi polaarsuse ja relee DC koormuse sobivuse kontroll; kuivkatse ilma rõhu, süstla ja vaiguta. 24 V katset ei loeta veel tehtuks.
+
+### 06.12.2026 — Crouzet 24 V elektriline kuivkatse
+
+- Ühendasime eraldi Tenma 72-2930 laboritoiteallika: +24 V → relee COM, NO → klapi mähise dioodi katoodi poolne kontakt, teine mähisekontakt → toite 0 V; NC vaba. AtomS3R juhib M5Stack releed Grove kaudu. Katse ilma pumba, rõhu ja vaiguta.
+- Toiteallika OUT ei püsinud algul aktiivne; OCP lülitas väljundi välja ka eemaldatud väljundjuhtmetega. Pärast OCP väljalülitamist töötas väljund. Seadistus 24 V, voolupiir 0,100 A vastavalt katsejuhisele; OCP väljalülitumise täpne põhjus kinnitamata. CC voolupiirangut ei tõstetud.
+- COM4 taasavamisel esines FileNotFoundError; hilisem relee juhtimine kinnitas ühenduse taastumist (taastamise täpne meetod ja pordi number pole kinnitatud).
+- Sergei kinnitas `PULSE 3000` katse: Crouzet klapp klõpsab, Tenma näitab impulsi ajal 24 V ja 0,037 A, pärast impulssi 0,000 A. Arvutuslik võimsus 0,888 W, nimivõimsus 1 W, nimivool 41,7 mA; mõõdetud vool on nimivoolust ligikaudu 11,2% väiksem. Tegemist on toiteallika näitudega, mitte ostsilloskoobi ega täppismultimeetri mõõtmisega.
+- Elektriline lülitus ja väljalülitus kinnitatud; täpne impulsi kestus, relee viivitus, klapi pneumaatiline vooluta asend ja rõhu muutumine veel mõõtmata. Järgmiseks FNIRSI-1013D kahekanaliline mõõtmine: GPIO2 juhtsignaal ning mähise pinge; ühiste sondimaade ohutust tuleb kontrollida enne ühendamist.
