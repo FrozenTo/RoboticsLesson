@@ -52,3 +52,8 @@
 ## 05.12.2026 — ajakohane ülevaade
 
 Ülal 30.10.2026 seis on ajalooline. Kasuta edaspidi [TODO.md](TODO.md), [TEACHER_FEEDBACK.md](TEACHER_FEEDBACK.md) ja [LAB12_MEASUREMENTS.md](LAB12_MEASUREMENTS.md). 10/10 I3/J3 üleviimist ja nelja punkti kalibreerimine on tehtud; 20 klaasi refit-katse ei ole veel tehtud. Op-amp on ehitatud ning arvutus täpsustatud, uued mõõtmised puuduvad. Postkontor on varasema versiooniga HTTPS/pildi katses töötanud; parandatud lähtekoodi deploy ja päris kaugliikumine vajavad kinnitamist.
+
+
+## 06.12.2026 — refit
+
+20/20 tegelikku klaasitsüklit edukad, kümme ringi kahe klaasiga. [Tulemused](3d-printing/lab2/docs/refit_test.md). 42 mm nihutus, sõltumatu XY/Z ja asendusprotokolli (5 × 4 asemel 10 × 2) aktsepteerimine veel lahti.
