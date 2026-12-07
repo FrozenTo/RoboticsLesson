@@ -10,8 +10,8 @@
 // ===========================
 // Camera creates its own Wi-Fi network
 // ===========================
-const char *ssid = "XIAO-Camera";
-const char *password = "xiao12345";
+const char *ssid = "****";
+const char *password = "****";
 
 void startCameraServer();
 void setupLedFlash();
