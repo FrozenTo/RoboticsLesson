@@ -66,3 +66,27 @@ Operaatori 05.12.2026 saadetud tegelik kalibreerimisvaate ekraanipilt (uuesti We
 
 
 **06.12.2026 — sõltumatu E3 kontroll:** rakenduses arvutatud XY (313,77; −21,63) mm; pärast käsitsi joondamist XY (315,28; −21,63) mm. ΔX = +1,51 mm, ΔY = 0,00 mm, eukleidiline XY erinevus 1,51 mm (0,51 mm üle 1 mm sihi). E3 ei olnud nelja punkti sobituse sisend; see on sõltumatu sisemise ruudu kontroll, mitte õpetaja E+3 vastavuse või kaugeima ruudu tõend. Käsitsi joondamise mõõtemääramatus ja korduvus pole hinnatud. Telgede suund, sõltumatu kaugema ruudu kontroll ja pinna Z jäävad lahti; kalibreerimist ei muudeta selle mõõtmise põhjal automaatselt. [CSV](grid_verification.csv). Operaatori sõnul on Atomi ja täiskomplekti hoidikutel suunavad lehtrid, mis kompenseerivad väikseid asendinihkeid mehaaniliselt. 20/20 refit ja edukas nihutamiskatse näitavad funktsionaalset töökindlust, mitte alla 1 mm XY täpsust. Lehtrite kompensatsioonivahemikku ei mõõdetud.
+
+
+## 08.12.2026 — lõplik nelja plaadi / 8 referentsi kalibreerimine
+
+Ühe afiinse mudeli asemel kalibreeriti neli eraldi prinditud ruudustikuplaati, kaks diagonaalset referentspunkti plaadi kohta. Põhjus: kahtlus, et plaatide ühenduskohad ja lokaalne paigutus põhjustavad ühe mudeli puhul süstemaatilisi kõrvalekaldeid. Põhjus ei ole eraldi füüsiliselt tõendatud. Allpool operaatori viimaselt ekraanipildilt loetud referentsid (XY mm), mitte live-config'i varukoopia.
+
+| Plaat | Referents 1 (X; Y) | Referents 2 (X; Y) | Samm (mm) | Pöördenurk |
+| --- | --- | --- | ---: | ---: |
+| Near left | A5 (229,765; −190,618) | E4 (272,289; −20,822) | 42,453 | +0,024° |
+| Near right | J5 (229,800; 191,299) | F4 (272,622; 21,802) | 42,401 | −0,142° |
+| Far left | A2 (355,514; −189,555) | E3 (314,904; −21,268) | 41,987 | +0,469° |
+| Far right | J2 (355,356; 190,232) | F3 (314,934; 21,501) | 42,081 | −0,564° |
+
+Kaks punkti plaadi kohta sobituvad konstruktsiooni tõttu täpselt; sõltumatu kontroll on seetõttu vajalik.
+
+| Ruut | Arvutatud XY (mm) | Käsitsi joondatud XY (mm) | XY erinevus (mm) |
+| --- | --- | --- | ---: |
+| C2 | 356,20; -105,58 | 356,28; -105,40 | 0,197 |
+| H1 | 398,26; 106,49 | 397,14; 105,96 | 1,239 |
+| C4 | 272,25; -105,73 | 272,42; -105,66 | 0,184 |
+| H4 | 272,41; 106,60 | 272,70; 106,35 | 0,383 |
+| H3 | 314,27; 105,50 | 314,41; 105,66 | 0,213 |
+
+**Tulemus:** keskmine XY erinevus 0,443 mm, 4/5 kontrollpunkti 1 mm piires, vähemalt üks igal plaadil. H1 (1,239 mm) ületab sihti; asub väljaspool oma plaadi referentsridade vahemikku, mis võib viga suurendada. Tulemus ei tõenda kogu ruudustiku ≤1 mm täpsust. Manuaalse joondamise määramatust ei hinnatud eraldi. Varasem 06.12 E3 kontroll kuulub nelja punkti mudelile. [CSV](grid_verification.csv). Atomi ja täiskomplekti hoidikute suunavad lehtrid kompenseerivad väikseid nihkeid; kompensatsioonivahemik mõõtmata. Pinna Z referents ning tegelik config'i eksport jäävad eraldi ülesandeks; Z tööpresette siin ei käsitleta.

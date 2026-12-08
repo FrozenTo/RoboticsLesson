@@ -1,2 +1,7 @@
 date,app_cell,teacher_cell,model_x_mm,model_y_mm,measured_x_mm,measured_y_mm,grid_surface_z_mm,tool_r_deg,note
 06.12.2026,E3,,313.77,-21.63,315.28,-21.63,,,"Operaatori käsitsi joondatud keskpunkt; delta X +1.51 mm; delta Y 0.00 mm; XY viga 1.51 mm; üle 1 mm sihi; õpetaja E+3 vastavus kinnitamata; Z ja R mõõtmata"
+08.12.2026,C2,,356.20,-105.58,356.28,-105.40,,,"Lõplik 8-punkti kalibreerimine; käsitsi keskpunkti joondamine; XY erinevus 0.197 mm; 1 mm piires; Z/R eraldi logimata"
+08.12.2026,H1,,398.26,106.49,397.14,105.96,,,"Lõplik 8-punkti kalibreerimine; käsitsi keskpunkti joondamine; XY erinevus 1.239 mm; üle 1 mm sihi; Z/R eraldi logimata"
+08.12.2026,C4,,272.25,-105.73,272.42,-105.66,,,"Lõplik 8-punkti kalibreerimine; käsitsi keskpunkti joondamine; XY erinevus 0.184 mm; 1 mm piires; Z/R eraldi logimata"
+08.12.2026,H4,,272.41,106.60,272.70,106.35,,,"Lõplik 8-punkti kalibreerimine; käsitsi keskpunkti joondamine; XY erinevus 0.383 mm; 1 mm piires; Z/R eraldi logimata"
+08.12.2026,H3,,314.27,105.50,314.41,105.66,,,"Lõplik 8-punkti kalibreerimine; käsitsi keskpunkti joondamine; XY erinevus 0.213 mm; 1 mm piires; Z/R eraldi logimata"

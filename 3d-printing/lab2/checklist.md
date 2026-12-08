@@ -55,7 +55,7 @@ Fusionis:
 - [ ] Paiguta hoidik ruutu **B-2**.
 - [ ] Mõõda roboti keskpunkti koordinaadid.
 - [ ] Arvuta nihe: `nihe = mõõdetud − arvutatud`.
-- [ ] Kontrolli kauget ruutu, nt **E+3** (06.12 sõltumatu E3 sisemise ruudu kontroll: 1,51 mm; õpetaja tähistuse vastavus kinnitamata).
+- [x] Kontrolli sõltumatuid ruute: 08.12 C2, H1, C4, H4, H3; 4/5 alla 1 mm, H1 1,239 mm. Õpetaja E+3 tähistuse vastavus kinnitamata.
 - [ ] Kui viga > 1 mm, kontrolli telgede suunda.
 - [ ] Kalibreeri Z ruudustiku pinnalt.
 - [ ] Dokumenteeri nihe.
@@ -339,3 +339,6 @@ Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja p�
 
 
 - [x] Sõltumatu E3 XY kontroll tehtud: [1,51 mm](docs/grid_verification.csv), üle 1 mm sihi; telgede suuna ja kaugema ruudu kontroll jääb lahti.
+
+
+**08.12.2026:** [lõplik 8-punkti kalibreerimine ja sõltumatud kontrollid](docs/grid_reconciliation.md), keskmine 0,443 mm, 4/5 punkti 1 mm piires; H1 üle sihi. Pinna Z referents ja 1 mm nõue kogu ruudustikule veel kinnitamata.

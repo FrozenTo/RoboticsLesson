@@ -26,7 +26,8 @@
   - [x] Record 20/20 successful refit cycles on 06.12: 10 rounds × 2 glasses (only two available); [actual results](3d-printing/lab2/docs/refit_test.md).
   - [ ] Confirm teacher accepts 10 × 2 instead of original 5 × 4; four glasses per round were not tested.
   - [x] 42 mm moved-holder functional test: I2 → I3, H2/E2 unchanged; one successful cycle on 06.12 ([CSV](3d-printing/lab2/docs/moved_holder_test.csv)); calculated displacement is not a measured error.
-  - [x] Independent E3 XY check on 06.12: 1.51 mm error, above 1 mm target ([CSV](3d-printing/lab2/docs/grid_verification.csv)); mechanical guide funnels compensate small offsets, range unmeasured.
+  - [x] Independent XY verification after final eight-point calibration (08.12): 4/5 within 1 mm, mean 0.443 mm, H1 1.239 mm ([CSV](3d-printing/lab2/docs/grid_verification.csv)); every tile has a passing point. Guide funnels compensate small offsets, range unmeasured. Historical four-point E3 check retained.
+  - [ ] H1 exceeds 1 mm; overall accuracy target not fully met. Teacher cell-name mapping and grid-surface Z reference remain open.
   - [ ] Verify axis directions and a genuinely far independent cell (teacher E+3 mapping unresolved); grid surface Z reference, tool weight before/after camera, webcam height & vibration in pixels.
   - [ ] Verify actual physical holder layout and correspondence of teacher/app cell names; complete missing STL/3MF/Fusion exports for printed parts and confirm work/output/reject fixtures.
 
