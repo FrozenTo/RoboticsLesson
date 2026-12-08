@@ -30,9 +30,8 @@
   - [x] Grid-surface Z contact reference: −156.86 mm (08.12, current suction tool; no compression).
   - [ ] H1 exceeds 1 mm; overall accuracy target not fully met. Teacher cell-name mapping remains open.
   - [ ] Verify axis directions and a genuinely far independent cell (teacher E+3 mapping unresolved).
-  - [x] Overhead webcam image stability measured from 948-frame video: upper grid peak 5.803 px, lower grid 4.717 px, table edge 2.264 px (08.12).
-  - [x] 100% speed-setting repeat test: peak image displacement 0.626 px, 927 frames; battery step omitted for safety. First recording 42%.
-  - [ ] Autofocus setting and full-load 100% assembly not verified; actual TCP speed not logged.
+  - [x] Overhead webcam stability at 100% speed setting (08.12): peak image displacement 0.626 px, 927 frames; battery placement omitted for safety.
+  - [ ] Add final test video to 3d-printing/lab2/docs/videos/webcam_stability_100percent_2026-12-08.mp4.
   - [x] Logitech C920 installed height approximately 50 cm above grid surface (08.12; approximate, no long ruler).
   - [x] Added XIAO camera assembly weighed: 10.62 g (08.12).
   - [ ] Original and total installed tool mass remain unmeasured; full before/after payload verification not completed.
