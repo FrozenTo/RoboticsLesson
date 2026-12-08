@@ -122,7 +122,7 @@ Dokumentatsiooni:
 - [ ] Tegelik mõõt nihikuga kirjas.
 - [ ] Kasutatud lõtk kirjas.
 - [ ] Labor 1 lõtku number ja põhjendus kirjas.
-- [ ] Foto hoidikutest Gridfinity ruudustikus.
+- [x] Foto hoidikutest Gridfinity ruudustikus tehtud (08.12; üleslaadimine ootel).
 
 ## 9. Klaasi läbijooksu test
 
@@ -203,8 +203,8 @@ Valitud lahendusega:
 - [ ] Juhe ei tõmba pistikut välja.
 - [ ] Juhtme kinnitus on osa prindist.
 - [ ] Tõmbetõke on olemas.
-- [ ] Tee foto tööriistast.
-- [ ] Tee foto kaamera vaatest töökohale.
+- [x] Foto tööriistast tehtud (08.12; üleslaadimine ootel).
+- [x] XIAO kaamera vaade salvestatud (08.12; üleslaadimine ootel).
 - [ ] Dokumenteeri, miks selle toite valisid.
 
 ## 13. Laua kohal olev veebikaamera
@@ -228,7 +228,7 @@ Valitud lahendusega:
 - [ ] Testi roboti täiskiirusel.
 - [x] Mõõda pildi värisemist 100% kiiruse seadistusega: maksimum 0,626 px (08.12; aku paigaldamine jäeti ohutuse tõttu välja).
 - [ ] Kontrolli, et pärast eemaldamist/tagasipanekut pilt säilib.
-- [ ] Tee foto, kus kogu ruudustik + robot on näha.
+- [x] C920 kaader eraldatud katsevideost, ruudustiku välispiir kaadris (robot osaliselt näha; üleslaadimine ootel).
 
 ## 14. Tellimus 16.10
 
@@ -346,3 +346,6 @@ Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja p�
 **08.12.2026:** [lõplik 8-punkti kalibreerimine ja sõltumatud kontrollid](docs/grid_reconciliation.md), keskmine 0,443 mm, 4/5 punkti 1 mm piires; H1 üle sihi. 1 mm nõue kogu ruudustikule veel kinnitamata.
 
 - [x] Ruudustiku pinna Z kontaktreferents −156,86 mm (08.12; iminapp kokku surumata). [Mõõtmine](docs/grid_reconciliation.md).
+
+
+- [ ] Laadi kuus ettevalmistatud fotofaili kausta `docs/images/`.

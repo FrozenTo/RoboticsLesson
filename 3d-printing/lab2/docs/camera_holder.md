@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | Tööriista kaal enne/pärast kaamerat | lisatav kaamerakomplekt 10,62 g; algne ja paigaldatud kogumass mõõtmata | 500 g kogukoormuse varu | lisatav mass 2,124% kogupiirist; tegelik varu teadmata |
 | Lauakaamera kõrgus ja värin | kõrgus u 500 mm; 1920 × 1080 video, 100% kiiruse seadistus, maksimaalne pildinihe 0,626 px | täielik vaateväli ja stabiilsus | torni v2/v3 sliceri ajad; USB seaded tarkvaras 1280×720, 15 fps (taotlus, mitte mõõdetud) |
-| XIAO nurk, kõrgus, korduvus, toide | mõõtetulemused ja paigaldusfoto puuduvad | vaba iminapp, ohutu liikumine, terav pilt | füüsiline kinnitus meeskonna järgi valmis; kaamerakood ja STL olemas, eraldi F3D saadud |
+| XIAO nurk, kõrgus, korduvus, toide | paigaldusfoto tehtud, üleslaadimine ootel; nurga/kõrguse/korduvuse mõõtmised puuduvad | vaba iminapp, ohutu liikumine, terav pilt | füüsiline kinnitus meeskonna järgi valmis; kaamerakood ja STL olemas, eraldi F3D saadud |
 | Fotod | prinditud detaili/robotil kinnituse fotod puuduvad repos | tegelik paigaldus ja läbivus | mudelifailid olemas; ei asenda fotot |
 
 [Saadud kaamerakinnituste Fusioni arhiivid ja kontrollsummad](../../received_models_2026-12-05.md). Uut kinnitust ei projekteerita üksnes varasema dokumentatsioonipuuduse tõttu.
@@ -30,4 +30,16 @@
 
 **Tulemus:** kõigi kolme piirkonna maksimaalne pildinihe jäi alla ühe piksli; suurim 0,626 px. Pilt oli katse ajal stabiilne. Mõõdeti pildinihet, mitte eraldi mehaanilist vibratsiooni; tegelikku TCP kiirust ei logitud.
 
-Video analüüsiti algfailist. Video lisamiseks ettenähtud asukoht: `docs/videos/webcam_stability_100percent_2026-12-08.mp4` (lisamine ootel).
+Video analüüsiti algfailist. [Katsevideo](videos/webcam_stability_100percent_2026-12-08.mp4) on repos (tihendatud 1080p koopia).
+
+
+**08.12.2026 — fototõendid:** operaator edastas viis fotot; C920 video esimesest kaadrist eraldati lisaks üks pilt. Failid on valmis üleslaadimiseks kausta `3d-printing/lab2/docs/images/`; praegu ei ole fotode binaarfaile repos. Täpne loend kaamera dokumentatsioonis.
+
+| Failinimi | Sisu |
+| --- | --- |
+| `xiao_snapshot_2026-12-08.webp` | XIAO kaamera vaade töökohale (iminapp ja ruudustik) |
+| `xiao_mount_side_2026-12-08.webp` | XIAO kinnitus tööriista küljel |
+| `logitech_mount_side_2026-12-08.webp` | Logitech C920 post ja ülemine kinnitus, külgvaade |
+| `logitech_mount_front_2026-12-08.webp` | Logitech C920 posti alus ja paigutus, eestvaade |
+| `mg400_setup_2026-12-08.webp` | MG400 tööjaam, neljaosaline ruudustik, hoidikud ja hädaseiskamisnupp |
+| `logitech_snapshot_2026-12-08.png` | C920 originaalvideo esimene kaader (1920 × 1080), ruudustiku välispiir kaadris, robot varjab osa ruute ja ei ole tervikuna näha |

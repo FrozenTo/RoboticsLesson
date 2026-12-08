@@ -81,3 +81,6 @@ Ruudustik kalibreeriti nelja plaadi kaupa, kahe referentsiga plaadi kohta (8 pun
 
 
 08.12.2026 — lauakaamera stabiilsuskatse 100% kiiruse seadistusega: 1920 × 1080, 927 kaadrit, maksimaalne pildinihe 0,626 px. Aku paigaldamise etapp jäeti ohutuse tõttu välja. Operaator vähendas katse ajal autofookuse mõju. Tegelikku TCP kiirust ei logitud. Täpsem meetod ja tulemused kaamera dokumentatsioonis.
+
+
+**08.12.2026 — fototõendid:** operaator edastas viis fotot; C920 video esimesest kaadrist eraldati lisaks üks pilt. Failid on valmis üleslaadimiseks kausta `3d-printing/lab2/docs/images/`; praegu ei ole fotode binaarfaile repos. Täpne loend kaamera dokumentatsioonis.
