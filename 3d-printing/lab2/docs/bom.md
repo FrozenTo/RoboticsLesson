@@ -13,7 +13,7 @@ Iga rea juures on üks lause, **milline osa seda küsib**.
 | 4 | Polükarbonaatklaasid: mõõdetud töömõõt 29,7 × 29,7 × 1,55 mm | ≥ 4 + varu | Klaasi sisendhoidik, test | Töölehe kavandatud kogus ≥4 + varu; tegelik tellimus/kogus kinnitamata |
 | 5 | 6 × 2 mm magnetid | | Hoidiku jalg | Kui jala lõtk on liiga suur ja hoidik loksub |
 | 6 | Seeed XIAO ESP32S3 Sense (113991115) | 1 | Tööriista kaamera | Kaameramoodul iminapa kõrvale |
-| 7 | Kaamera toide — USB-C juhe ja/või aku ja/või pingemuundur | | Tööriista kaamera toide | Sõltub valitud lahendusest (vt allpool) |
+| 7 | USB-C–USB-C kaabel | 1 | Tööriista kaamera toide | Tööjaama monitori USB-C pesast |
 | 8 | USB veebikaamera (UHD) | 1 | Laua kohal olev kaamera | Teine kaamera, näeb kogu lauda |
 | 9 | USB pikenduskaabel | 1 | Veebikaamera | Peab ulatuma posti otsast jaamani |
 | 10 | Juhtme kinnitus / tõmbetõke | | Tööriista kaamera toide | Kinnitus on osa prindist, mitte kleeplint |
@@ -22,11 +22,11 @@ Iga rea juures on üks lause, **milline osa seda küsib**.
 
 Vali üks kolmest (vt [`../Readme.md`](../Readme.md) osa 4) ja kirjuta, miks:
 
-- [ ] USB-C juhe mööda kätt — lihtsaim, aga juhe peab kaasa tulema; kinnitus ja tõmbetõke vajalikud.
+- [x] USB-C juhe — lihtsaim, aga juhe peab kaasa tulema; kinnitus ja tõmbetõke vajalikud.
 - [ ] Aku kaamera juures — juhet ei ole, aga aku on kaal käe otsas ja saab tühjaks.
 - [ ] Roboti enda toide käe otsast — mõõda pinge enne ühendamist; vale pinge katkestab mooduli.
 
-**Valik ja põhjendus:** tööriistakaamera tegelikku toitevalikut ega kaabli liikumist ei ole dokumenteeritud. USB-C on võimalik variant, mitte kinnitatud valik. Labori 2 kaamerate kood ja BOM on [Nutilahendused](../../../Nutilahendused/lab2/docs/bom.md).
+**Valik ja põhjendus:** USB-C–USB-C kaabel monitori USB-C pesast; lihtne ja labori monitoridel kättesaadav. Kaabli liikumisulatuse ja tõmbetõkke kontroll eraldi kinnitamata. Labori 2 kaamerate kood ja BOM on [Nutilahendused](../../../Nutilahendused/lab2/docs/bom.md).
 
 ## Kasutatud vahendid (kinnituseks)
 

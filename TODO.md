@@ -22,7 +22,7 @@
 - [ ] **L2 (physical/CAD):**
   - [ ] Verify/increase camera tube `socketClearance` (currently `0.2 mm` diameter = `0.1 mm/side`).
   - [x] XIAO tool-camera mount physically made (team confirmation).
-  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`); confirm XIAO mounting photo, source/STL/3MF correspondence, power and measurements.
+  - [ ] Add `.f3d` for the 1×1 calibration box (`41.2 × 41.2 × 20`); confirm XIAO mounting photo, source/STL/3MF correspondence and remaining measurements.
   - [x] Record 20/20 successful refit cycles on 06.12: 10 rounds × 2 glasses (only two available); [actual results](3d-printing/lab2/docs/refit_test.md).
   - [ ] Confirm teacher accepts 10 × 2 instead of original 5 × 4; four glasses per round were not tested.
   - [x] 42 mm moved-holder functional test: I2 → I3, H2/E2 unchanged; one successful cycle on 06.12 ([CSV](3d-printing/lab2/docs/moved_holder_test.csv)); calculated displacement is not a measured error.
@@ -32,7 +32,7 @@
   - [ ] Verify axis directions and a genuinely far independent cell (teacher E+3 mapping unresolved).
   - [x] Overhead webcam stability at 100% speed setting (08.12): peak image displacement 0.626 px, 927 frames; battery placement omitted for safety.
   - [x] Final test video uploaded and verified in `3d-printing/lab2/docs/videos/webcam_stability_100percent_2026-12-08.mp4`.
-  - [ ] Upload ten prepared L2 photographs to `3d-printing/lab2/docs/images/` (actual camera snapshots, mounts, workstation, holders and calibration holder).
+  - [x] Upload ten prepared L2 photographs to `3d-printing/lab2/docs/images/` (actual camera snapshots, mounts, workstation, holders and calibration holder).
   - [x] Logitech C920 installed height approximately 50 cm above grid surface (08.12; approximate, no long ruler).
   - [x] Added XIAO camera assembly weighed: 10.62 g (08.12).
   - [ ] Original and total installed tool mass remain unmeasured; full before/after payload verification not completed.
@@ -141,3 +141,7 @@
 ### CAD files received 2026-12-05
 - [x] Six Fusion archives received from team; correct repository paths and exact blob hashes recorded in [received_models_2026-12-05.md](3d-printing/received_models_2026-12-05.md).
 - [ ] Copy six binary files from prepared archive into repo, commit and verify hashes; do not overwrite existing versions.
+
+
+- [x] XIAO camera power selected and in use: USB-C to USB-C from workstation monitor (08.12); rationale documented.
+- [ ] Verify XIAO cable routing, strain relief and clearance throughout intended motion.

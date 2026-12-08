@@ -83,4 +83,7 @@ Ruudustik kalibreeriti nelja plaadi kaupa, kahe referentsiga plaadi kohta (8 pun
 08.12.2026 — lauakaamera stabiilsuskatse 100% kiiruse seadistusega: 1920 × 1080, 927 kaadrit, maksimaalne pildinihe 0,626 px. Aku paigaldamise etapp jäeti ohutuse tõttu välja. Operaator vähendas katse ajal autofookuse mõju. Tegelikku TCP kiirust ei logitud. Täpsem meetod ja tulemused kaamera dokumentatsioonis.
 
 
-**08.12.2026 — fototõendid:** operaator edastas kümme pilti, sh XIAO ja C920 kaameravaated, kinnitused, tööjaam, hoidikud ja kalibreerimishoidik. C920 tegelik 1280 × 720 ekraanipilt asendab varem ettevalmistatud videokaadri. Failid on valmis üleslaadimiseks kausta `3d-printing/lab2/docs/images/`; praegu ei ole uute fotode binaarfaile repos. Täpne loend kaamera dokumentatsioonis.
+**08.12.2026 — fototõendid:** operaator edastas kümme pilti, sh XIAO ja C920 kaameravaated, kinnitused, tööjaam, hoidikud ja kalibreerimishoidik. C920 tegelik 1280 × 720 ekraanipilt asendab varem ettevalmistatud videokaadri. Failid on üles laaditud kausta `3d-printing/lab2/docs/images/`; kõik kümme fotot on repos. Täpne loend kaamera dokumentatsioonis.
+
+
+**08.12.2026 — XIAO kaamera toide:** valiti USB-C–USB-C kaabel tööjaama monitori USB-C pesast. Lahendus on lihtne ja kättesaadav, sest labori monitoridel on USB-C pesa olemas. Aku lisaks käe otsa massi ja vajaks laadimist; roboti tööriistapordist toitmine eeldaks pinge ja ühenduse sobivuse kontrolli ning vajadusel pingemuundurit. Need on alternatiivide tehnilised puudused, mitte eraldi tehtud võrdluskatsed. Kaamera töötab valitud toitega; kaabli kinnituse, tõmbetõkke, lõtku ja kogu liikumisulatuse kontrolli ei ole eraldi kinnitatud.

@@ -122,7 +122,7 @@ Dokumentatsiooni:
 - [ ] Tegelik mõõt nihikuga kirjas.
 - [ ] Kasutatud lõtk kirjas.
 - [ ] Labor 1 lõtku number ja põhjendus kirjas.
-- [x] Foto hoidikutest Gridfinity ruudustikus tehtud (08.12; üleslaadimine ootel).
+- [x] Foto hoidikutest Gridfinity ruudustikus tehtud (08.12; üles laaditud).
 
 ## 9. Klaasi läbijooksu test
 
@@ -185,7 +185,7 @@ Kinnitus:
 
 Vali üks lahendus:
 
-- [ ] USB-C juhe mööda robotkätt
+- [x] USB-C–USB-C juhe monitori USB-C pesast (valitud lahendus)
 - [ ] Aku kaamera juures
 - [ ] Roboti tööriistapordi toide
 
@@ -205,7 +205,7 @@ Valitud lahendusega:
 - [ ] Tõmbetõke on olemas.
 - [x] Foto tööriistast tehtud (08.12; üleslaadimine ootel).
 - [x] XIAO kaamera vaade salvestatud (08.12; üleslaadimine ootel).
-- [ ] Dokumenteeri, miks selle toite valisid.
+- [x] Dokumenteeri, miks selle toite valisid (lihtne, monitori USB-C olemas).
 
 ## 13. Laua kohal olev veebikaamera
 
@@ -238,8 +238,8 @@ Koosta `docs/bom.md`.
 - [ ] Atomi mannekeen on olemas.
 - [ ] Akumooduleid on piisavalt testimiseks.
 - [ ] 6 × 2 mm magnetid — kui vaja.
-- [ ] Kaamera valitud toitelahenduse komponendid.
-- [ ] Vajalik USB-C juhe/pikendus.
+- [x] Kaamera valitud toitelahenduse komponendid: USB-C–USB-C kaabel, monitori USB-C pesa.
+- [x] Vajalik USB-C juhe olemas.
 - [ ] Vajalik aku või pingemuundur.
 - [ ] Veebikaamera USB-kaabel ulatub jaamani.
 - [ ] Klaase on vähemalt 4 + varu.
@@ -303,7 +303,7 @@ Iga töösessiooni kohta uus sissekanne:
 - [x] `refit_test.csv` täidetud tegeliku 10 × 2 protokolli järgi.
 - [ ] Hoidikud pärast eemaldamist tagasi pannes töötavad.
 - [x] Tööriista kaamera kinnitus valmis (05.12 meeskonna kinnitus; foto ja mõõtmised eraldi).
-- [ ] Tööriista kaamera saab toidet.
+- [x] Tööriista kaamera saab toidet.
 - [ ] Kaamera + juhe läbivad roboti liikumise testi.
 - [ ] Laua kohal olev veebikaamera näeb kogu lauda.
 - [ ] Mõlemad kaamerad on kindlalt paigas.
@@ -311,7 +311,7 @@ Iga töösessiooni kohta uus sissekanne:
 - [ ] `bom.md` valmis.
 - [ ] `README.md` valmis.
 - [ ] Arenduspäevik valmis.
-- [ ] Fotod lisatud.
+- [x] Fotod lisatud.
 - [ ] STL + 3MF failid olemas.
 - [ ] `AGENTS.md` uuendatud.
 - [ ] Git repo korras.
@@ -348,6 +348,6 @@ Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja p�
 - [x] Ruudustiku pinna Z kontaktreferents −156,86 mm (08.12; iminapp kokku surumata). [Mõõtmine](docs/grid_reconciliation.md).
 
 
-- [ ] Laadi kümme ettevalmistatud fotofaili kausta `docs/images/`.
+- [x] Laadi kümme ettevalmistatud fotofaili kausta `docs/images/`.
 
 - [x] Hoidikute pealtvaade joonlauaga ja kaldvaade tehtud; kalibreerimishoidiku pealt- ja külgvaade tehtud (08.12; üleslaadimine ootel).

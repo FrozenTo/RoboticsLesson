@@ -2,14 +2,14 @@
 
 Õppejõu sliceri kontroll: v2 2 h 28 min → v3 3 h 51 min, vahe 83 min (+56,1% hinnangulisest ajast), massi kasv +10 g (sliceri hinnang, mitte kaalumine). Failid [models](../models/) ja [mudeliregister](models.md). Tugevuse/vibratsiooni mõõtmine pole säilinud, seega suurem mass ei tõesta stabiilsuse paranemist. Täpne geomeetriline erinevus tuleb Fusionis vaadata; direct mudelil pole parameetrilist ajalugu.
 
-Õppejõu märkus: socketClearance=0,2 mm **läbimõõdule** = 0,1 mm/külg, sama mis L1 kinnisulanud kuubis. 0,2 mm/külg = 0,4 mm läbimõõdule on ainult kavandatud alguspunkt; toru geomeetria, materjal, kinnitus ja tegelik tolerants võivad erineda. Enne uut printi mõõta toru ja pesa; mudelit ei muudetud. XIAO füüsiline kinnitus on meeskonna 05.12 kinnituse järgi valmis; tegelik toitevalik ja mõõtetulemused pole kirjas. [BOM](bom.md).
+Õppejõu märkus: socketClearance=0,2 mm **läbimõõdule** = 0,1 mm/külg, sama mis L1 kinnisulanud kuubis. 0,2 mm/külg = 0,4 mm läbimõõdule on ainult kavandatud alguspunkt; toru geomeetria, materjal, kinnitus ja tegelik tolerants võivad erineda. Enne uut printi mõõta toru ja pesa; mudelit ei muudetud. XIAO füüsiline kinnitus on meeskonna 05.12 kinnituse järgi valmis; toitevalik ja mõõtetulemused vt 08.12 sissekanded. [BOM](bom.md).
 
 | Puuduv näit | Miks | Mida näitaks | Mida teame |
 | --- | --- | --- | --- |
 | Tööriista kaal enne/pärast kaamerat | lisatav kaamerakomplekt 10,62 g; algne ja paigaldatud kogumass mõõtmata | 500 g kogukoormuse varu | lisatav mass 2,124% kogupiirist; tegelik varu teadmata |
 | Lauakaamera kõrgus ja värin | kõrgus u 500 mm; 1920 × 1080 video, 100% kiiruse seadistus, maksimaalne pildinihe 0,626 px | täielik vaateväli ja stabiilsus | torni v2/v3 sliceri ajad; USB seaded tarkvaras 1280×720, 15 fps (taotlus, mitte mõõdetud) |
-| XIAO nurk, kõrgus, korduvus, toide | paigaldusfoto tehtud, üleslaadimine ootel; nurga/kõrguse/korduvuse mõõtmised puuduvad | vaba iminapp, ohutu liikumine, terav pilt | füüsiline kinnitus meeskonna järgi valmis; kaamerakood ja STL olemas, eraldi F3D saadud |
-| Fotod | prinditud detaili/robotil kinnituse fotod puuduvad repos | tegelik paigaldus ja läbivus | mudelifailid olemas; ei asenda fotot |
+| XIAO nurk, kõrgus, korduvus, toide | paigaldusfoto tehtud, üles laaditud; nurga/kõrguse/korduvuse mõõtmised puuduvad | vaba iminapp, ohutu liikumine, terav pilt | füüsiline kinnitus meeskonna järgi valmis; kaamerakood ja STL olemas, eraldi F3D saadud |
+| Fotod | prinditud detaili ja robotil kinnituse fotod repos | tegelik paigaldus ja läbivus | mudelifailid olemas; ei asenda fotot |
 
 [Saadud kaamerakinnituste Fusioni arhiivid ja kontrollsummad](../../received_models_2026-12-05.md). Uut kinnitust ei projekteerita üksnes varasema dokumentatsioonipuuduse tõttu.
 
@@ -33,17 +33,20 @@
 Video analüüsiti algfailist. [Katsevideo](videos/webcam_stability_100percent_2026-12-08.mp4) on repos (tihendatud 1080p koopia).
 
 
-**08.12.2026 — fototõendid:** operaator edastas kümme pilti, sh XIAO ja C920 kaameravaated, kinnitused, tööjaam, hoidikud ja kalibreerimishoidik. C920 tegelik 1280 × 720 ekraanipilt asendab varem ettevalmistatud videokaadri. Failid on valmis üleslaadimiseks kausta `3d-printing/lab2/docs/images/`; praegu ei ole uute fotode binaarfaile repos. Täpne loend kaamera dokumentatsioonis.
+**08.12.2026 — fototõendid:** operaator edastas kümme pilti, sh XIAO ja C920 kaameravaated, kinnitused, tööjaam, hoidikud ja kalibreerimishoidik. C920 tegelik 1280 × 720 ekraanipilt asendab varem ettevalmistatud videokaadri. Failid on üles laaditud kausta `3d-printing/lab2/docs/images/`; kõik kümme fotot on repos. Täpne loend kaamera dokumentatsioonis.
 
 | Failinimi | Sisu |
 | --- | --- |
-| `xiao_snapshot_2026-12-08.webp` | XIAO kaamera vaade töökohale (iminapp ja ruudustik) |
-| `xiao_mount_side_2026-12-08.webp` | XIAO kinnitus tööriista küljel |
-| `logitech_mount_side_2026-12-08.webp` | Logitech C920 post ja ülemine kinnitus, külgvaade |
-| `logitech_mount_front_2026-12-08.webp` | Logitech C920 posti alus ja paigutus, eestvaade |
-| `mg400_setup_2026-12-08.webp` | MG400 tööjaam, neljaosaline ruudustik, hoidikud ja hädaseiskamisnupp |
-| `logitech_snapshot_2026-12-08.webp` | C920 tegelik ekraanipilt (1280 × 720), ruudustiku välispiir kaadris, robot varjab osa ruute ja ei ole tervikuna näha |
-| `holders_angle_2026-12-08.webp` | Täiskomplekti, Atomi ja klaasi hoidikud koos detailidega, kaldvaade |
-| `holders_top_2026-12-08.webp` | Samad hoidikud pealtvaates, joonlaud kõrval |
-| `calibration_holder_top_2026-12-08.webp` | Kalibreerimishoidik pealtvaates |
-| `calibration_holder_side_2026-12-08.webp` | Kalibreerimishoidik kaldkülgvaates |
+| [xiao_snapshot_2026-12-08.webp](images/xiao_snapshot_2026-12-08.webp) | XIAO kaamera vaade töökohale (iminapp ja ruudustik) |
+| [xiao_mount_side_2026-12-08.webp](images/xiao_mount_side_2026-12-08.webp) | XIAO kinnitus tööriista küljel |
+| [logitech_mount_side_2026-12-08.webp](images/logitech_mount_side_2026-12-08.webp) | Logitech C920 post ja ülemine kinnitus, külgvaade |
+| [logitech_mount_front_2026-12-08.webp](images/logitech_mount_front_2026-12-08.webp) | Logitech C920 posti alus ja paigutus, eestvaade |
+| [mg400_setup_2026-12-08.webp](images/mg400_setup_2026-12-08.webp) | MG400 tööjaam, neljaosaline ruudustik, hoidikud ja hädaseiskamisnupp |
+| [logitech_snapshot_2026-12-08.webp](images/logitech_snapshot_2026-12-08.webp) | C920 tegelik ekraanipilt (1280 × 720), ruudustiku välispiir kaadris, robot varjab osa ruute ja ei ole tervikuna näha |
+| [holders_angle_2026-12-08.webp](images/holders_angle_2026-12-08.webp) | Täiskomplekti, Atomi ja klaasi hoidikud koos detailidega, kaldvaade |
+| [holders_top_2026-12-08.webp](images/holders_top_2026-12-08.webp) | Samad hoidikud pealtvaates, joonlaud kõrval |
+| [calibration_holder_top_2026-12-08.webp](images/calibration_holder_top_2026-12-08.webp) | Kalibreerimishoidik pealtvaates |
+| [calibration_holder_side_2026-12-08.webp](images/calibration_holder_side_2026-12-08.webp) | Kalibreerimishoidik kaldkülgvaates |
+
+
+**08.12.2026 — XIAO kaamera toide:** valiti USB-C–USB-C kaabel tööjaama monitori USB-C pesast. Lahendus on lihtne ja kättesaadav, sest labori monitoridel on USB-C pesa olemas. Aku lisaks käe otsa massi ja vajaks laadimist; roboti tööriistapordist toitmine eeldaks pinge ja ühenduse sobivuse kontrolli ning vajadusel pingemuundurit. Need on alternatiivide tehnilised puudused, mitte eraldi tehtud võrdluskatsed. Kaamera töötab valitud toitega; kaabli kinnituse, tõmbetõkke, lõtku ja kogu liikumisulatuse kontrolli ei ole eraldi kinnitatud.
