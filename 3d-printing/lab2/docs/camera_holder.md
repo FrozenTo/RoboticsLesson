@@ -33,7 +33,7 @@
 Video analüüsiti algfailist. [Katsevideo](videos/webcam_stability_100percent_2026-12-08.mp4) on repos (tihendatud 1080p koopia).
 
 
-**08.12.2026 — fototõendid:** operaator edastas viis fotot; C920 video esimesest kaadrist eraldati lisaks üks pilt. Failid on valmis üleslaadimiseks kausta `3d-printing/lab2/docs/images/`; praegu ei ole fotode binaarfaile repos. Täpne loend kaamera dokumentatsioonis.
+**08.12.2026 — fototõendid:** operaator edastas kümme pilti, sh XIAO ja C920 kaameravaated, kinnitused, tööjaam, hoidikud ja kalibreerimishoidik. C920 tegelik 1280 × 720 ekraanipilt asendab varem ettevalmistatud videokaadri. Failid on valmis üleslaadimiseks kausta `3d-printing/lab2/docs/images/`; praegu ei ole uute fotode binaarfaile repos. Täpne loend kaamera dokumentatsioonis.
 
 | Failinimi | Sisu |
 | --- | --- |
@@ -42,4 +42,8 @@ Video analüüsiti algfailist. [Katsevideo](videos/webcam_stability_100percent_2
 | `logitech_mount_side_2026-12-08.webp` | Logitech C920 post ja ülemine kinnitus, külgvaade |
 | `logitech_mount_front_2026-12-08.webp` | Logitech C920 posti alus ja paigutus, eestvaade |
 | `mg400_setup_2026-12-08.webp` | MG400 tööjaam, neljaosaline ruudustik, hoidikud ja hädaseiskamisnupp |
-| `logitech_snapshot_2026-12-08.png` | C920 originaalvideo esimene kaader (1920 × 1080), ruudustiku välispiir kaadris, robot varjab osa ruute ja ei ole tervikuna näha |
+| `logitech_snapshot_2026-12-08.webp` | C920 tegelik ekraanipilt (1280 × 720), ruudustiku välispiir kaadris, robot varjab osa ruute ja ei ole tervikuna näha |
+| `holders_angle_2026-12-08.webp` | Täiskomplekti, Atomi ja klaasi hoidikud koos detailidega, kaldvaade |
+| `holders_top_2026-12-08.webp` | Samad hoidikud pealtvaates, joonlaud kõrval |
+| `calibration_holder_top_2026-12-08.webp` | Kalibreerimishoidik pealtvaates |
+| `calibration_holder_side_2026-12-08.webp` | Kalibreerimishoidik kaldkülgvaates |

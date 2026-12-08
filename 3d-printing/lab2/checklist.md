@@ -228,7 +228,7 @@ Valitud lahendusega:
 - [ ] Testi roboti täiskiirusel.
 - [x] Mõõda pildi värisemist 100% kiiruse seadistusega: maksimum 0,626 px (08.12; aku paigaldamine jäeti ohutuse tõttu välja).
 - [ ] Kontrolli, et pärast eemaldamist/tagasipanekut pilt säilib.
-- [x] C920 kaader eraldatud katsevideost, ruudustiku välispiir kaadris (robot osaliselt näha; üleslaadimine ootel).
+- [x] C920 tegelik ekraanipilt salvestatud (1280 × 720; ruudustiku välispiir kaadris, robot osaliselt näha ja varjab osa ruute; üleslaadimine ootel).
 
 ## 14. Tellimus 16.10
 
@@ -348,4 +348,6 @@ Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja p�
 - [x] Ruudustiku pinna Z kontaktreferents −156,86 mm (08.12; iminapp kokku surumata). [Mõõtmine](docs/grid_reconciliation.md).
 
 
-- [ ] Laadi kuus ettevalmistatud fotofaili kausta `docs/images/`.
+- [ ] Laadi kümme ettevalmistatud fotofaili kausta `docs/images/`.
+
+- [x] Hoidikute pealtvaade joonlauaga ja kaldvaade tehtud; kalibreerimishoidiku pealt- ja külgvaade tehtud (08.12; üleslaadimine ootel).

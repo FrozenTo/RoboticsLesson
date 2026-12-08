@@ -158,3 +158,6 @@ mitte hoidik vale. Kõik hilisemad õpetused kirjuta kujul **ruut + nihe**, mitt
 ## 8. 05.12.2026 kalibreerimise tulemus
 
 Nelja punkti kalibreerimine tehtud: A2 (356,046; −189,863), J2 (354,724; 188,651), A5 (231,083; −190,808), J5 (229,551; 190,016) mm. Sobitusjääk 0,58 mm igas punktis, samm 42,19 × 41,69 mm. Arvutuslik alguspunkti nihe vana rakenduse suhtes ΔX −3,403 mm, ΔY +0,682 mm. Klaasi Z tööseadistus −151,1 mm. Kõik 10 üleviimist I3/J3 vahel õnnestusid. Täielik arvutus ning eraldi mõõtmata B-2/E+3 ja Z referents: [grid_reconciliation.md](grid_reconciliation.md). Ülejäänud paigutus ja 20 klaasi katse veel kinnitamata.
+
+
+**08.12.2026 — hoidikute fotod:** täiskomplekti, Atomi ja klaasi hoidikud on pildistatud koos detailidega kald- ja pealtvaates, viimases on joonlaud kõrval. Kalibreerimishoidikust on pealt- ja kaldkülgvaade. Fotod kinnitavad prinditud detailide olemasolu ning näitavad suunavaid pindu, mitte mõõdetud lõtku ega täpseid mõõtmeid. Failid `holders_angle_2026-12-08.webp`, `holders_top_2026-12-08.webp`, `calibration_holder_top_2026-12-08.webp`, `calibration_holder_side_2026-12-08.webp` on ette valmistatud kausta `docs/images/` üleslaadimiseks.
