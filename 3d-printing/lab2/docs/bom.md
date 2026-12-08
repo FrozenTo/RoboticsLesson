@@ -26,7 +26,7 @@ Vali üks kolmest (vt [`../Readme.md`](../Readme.md) osa 4) ja kirjuta, miks:
 - [ ] Aku kaamera juures — juhet ei ole, aga aku on kaal käe otsas ja saab tühjaks.
 - [ ] Roboti enda toide käe otsast — mõõda pinge enne ühendamist; vale pinge katkestab mooduli.
 
-**Valik ja põhjendus:** USB-C–USB-C kaabel monitori USB-C pesast; lihtne ja labori monitoridel kättesaadav. Kaabli liikumisulatuse ja tõmbetõkke kontroll eraldi kinnitamata. Labori 2 kaamerate kood ja BOM on [Nutilahendused](../../../Nutilahendused/lab2/docs/bom.md).
+**Valik ja põhjendus:** USB-C–USB-C kaabel monitori USB-C pesast; lihtne, sest monitoride juures olid USB-C–USB-C kaablid juba olemas ning eraldi kaablit ei olnud vaja otsida. Kaabli liikumisulatuse ja tõmbetõkke kontroll eraldi kinnitamata. Labori 2 kaamerate kood ja BOM on [Nutilahendused](../../../Nutilahendused/lab2/docs/bom.md).
 
 ## Kasutatud vahendid (kinnituseks)
 

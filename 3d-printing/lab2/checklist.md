@@ -205,7 +205,7 @@ Valitud lahendusega:
 - [ ] Tõmbetõke on olemas.
 - [x] Foto tööriistast tehtud (08.12; üleslaadimine ootel).
 - [x] XIAO kaamera vaade salvestatud (08.12; üleslaadimine ootel).
-- [x] Dokumenteeri, miks selle toite valisid (lihtne, monitori USB-C olemas).
+- [x] Dokumenteeri, miks selle toite valisid (lihtne, monitoride juures olid USB-C kaablid juba olemas).
 
 ## 13. Laua kohal olev veebikaamera
 
