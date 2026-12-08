@@ -227,7 +227,7 @@ Valitud lahendusega:
 - [ ] Juhe ei ripu üle laua.
 - [ ] Testi roboti täiskiirusel.
 - [x] Mõõda pildi värisemist: video põhjal maksimaalne pildinihe 5,803 px (08.12; kiirus ja autofookus kinnitamata).
-- [ ] Kinnita täiskiiruse katsetingimus.
+- [x] Täiskiiruse seadistusega korduskatse: 100%, maksimum 0,626 px; aku paigaldamine jäeti ohutuse tõttu välja. Esimene video 42%. Autofookus ja tegelik TCP kiirus kinnitamata.
 - [ ] Kontrolli, et pärast eemaldamist/tagasipanekut pilt säilib.
 - [ ] Tee foto, kus kogu ruudustik + robot on näha.
 

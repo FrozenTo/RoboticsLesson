@@ -79,3 +79,6 @@ Ruudustik kalibreeriti nelja plaadi kaupa, kahe referentsiga plaadi kohta (8 pun
 
 
 08.12.2026 — lauakaamera videoanalüüs: 948 kaadrit, 1920 × 1080, maksimaalne pildinihe 5,803 px. Täiskiirus ja autofookuse olek kinnitamata; mehaanilist ja optilist mõju eraldi ei hinnatud. Täpsemad piirkonnad ja meetod kaamera dokumentatsioonis.
+
+
+08.12.2026 — lauakaamera korduskatse 100% kiiruse seadistusega (aku paigaldamise etapp ohutuse tõttu välja jäetud): 927 kaadrit, maksimaalne pildinihe 0,626 px. Esimene katse 42%, maksimum 5,803 px. Mõlemad videod 1920 × 1080; autofookuse olek ja tegelik TCP kiirus kinnitamata. Erinev liikumisjada ei võimalda omistada erinevust üksnes kiirusele. Täpsemad andmed kaamera dokumentatsioonis.
