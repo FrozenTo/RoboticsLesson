@@ -61,3 +61,6 @@ Kuubikatse ja XIAO kinnitus on Sergei kinnitusel tehtud. Varasemad 0,2 ja 0,3 mm
 
 
 **08.12.2026 — lauakaamera kõrgus:** Logitech C920 objektiivi keskpunkt on ruudustiku pinnast ligikaudu 50 cm (500 mm) kõrgusel. Operaatori ligikaudne mõõtmine; piisavalt pikka joonlauda ei olnud, täpsem mõõtemääramatus teadmata. Kogu ruudustiku nähtavus, roboti maksimaalne kõrgus, vibratsioon ja eemaldamise-järgse paigutuse korduvus vajavad eraldi kontrolli.
+
+
+08.12.2026 — lauakaamera videoanalüüs: 948 kaadrit, 1920 × 1080, maksimaalne pildinihe 5,803 px. Täiskiirus ja autofookuse olek kinnitamata; mehaanilist ja optilist mõju eraldi ei hinnatud. Täpsemad piirkonnad ja meetod kaamera dokumentatsioonis.

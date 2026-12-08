@@ -226,7 +226,8 @@ Valitud lahendusega:
 - [ ] USB juhe on posti küljes.
 - [ ] Juhe ei ripu üle laua.
 - [ ] Testi roboti täiskiirusel.
-- [ ] Mõõda pildi värisemist.
+- [x] Mõõda pildi värisemist: video põhjal maksimaalne pildinihe 5,803 px (08.12; kiirus ja autofookus kinnitamata).
+- [ ] Kinnita täiskiiruse katsetingimus.
 - [ ] Kontrolli, et pärast eemaldamist/tagasipanekut pilt säilib.
 - [ ] Tee foto, kus kogu ruudustik + robot on näha.
 

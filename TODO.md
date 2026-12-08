@@ -29,7 +29,9 @@
   - [x] Independent XY verification after final eight-point calibration (08.12): 4/5 within 1 mm, mean 0.443 mm, H1 1.239 mm ([CSV](3d-printing/lab2/docs/grid_verification.csv)); every tile has a passing point. Guide funnels compensate small offsets, range unmeasured. Historical four-point E3 check retained.
   - [x] Grid-surface Z contact reference: −156.86 mm (08.12, current suction tool; no compression).
   - [ ] H1 exceeds 1 mm; overall accuracy target not fully met. Teacher cell-name mapping remains open.
-  - [ ] Verify axis directions and a genuinely far independent cell (teacher E+3 mapping unresolved); webcam vibration in pixels.
+  - [ ] Verify axis directions and a genuinely far independent cell (teacher E+3 mapping unresolved).
+  - [x] Overhead webcam image stability measured from 948-frame video: upper grid peak 5.803 px, lower grid 4.717 px, table edge 2.264 px (08.12).
+  - [ ] Full-speed condition and autofocus setting not verified.
   - [x] Logitech C920 installed height approximately 50 cm above grid surface (08.12; approximate, no long ruler).
   - [x] Added XIAO camera assembly weighed: 10.62 g (08.12).
   - [ ] Original and total installed tool mass remain unmeasured; full before/after payload verification not completed.
