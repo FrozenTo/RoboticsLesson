@@ -70,3 +70,6 @@
 
 Ruudustik kalibreeriti nelja plaadi kaupa, kahe referentsiga plaadi kohta (8 punkti), sest ühe afiinse mudeli korral esines lokaalseid nihkeid ja kahtlustati plaatide ühenduskohti. Lõplikus kontrollis C2, H1, C4, H4 ja H3: 4/5 punkti 1 mm piires, keskmine 0,443 mm; H1 1,239 mm. [Referentsid ja tulemused](lab2/docs/grid_reconciliation.md). Vahepealseid kalibreerimiskatseid ega Z preset'ide muudatusi eraldi ei loetletud. Pinna Z referents mõõdeti samal päeval: −156,86 mm (iminapa esmakontakt).
 
+
+
+**08.12.2026 — kaamerakomplekti kaal:** operaatori kaalutud XIAO kaamerakomplekt 10,62 g (2,124% 500 g kogukoormuse piirist). Kaaluti lisatav komplekt eraldi, mitte kogu tööriista enne ja pärast. Algse tööriista massi, paigaldatud kogumassi ja koormusvaru ei mõõdetud; komplekti täpset osade loetelu ega kaalu mõõtemääramatust ei logitud. Varasem 15–25 g hinnang hõlmas ka kaablit; võrreldavus pole kinnitatud.

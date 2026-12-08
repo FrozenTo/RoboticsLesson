@@ -376,3 +376,6 @@ Kõik 20 tehtud tsüklit õnnestusid (10 ringi × 2 klaasi; operaatori kinnitus)
 
 
 **08.12.2026 — lõplik kalibreerimine:** nelja plaadi 8 referentsiga kalibreerimine ühe globaalse afiinse mudeli asemel. Sõltumatud kontrollid: 4/5 1 mm piires, keskmine 0,443 mm; H1 1,239 mm. [Tulemused](docs/grid_reconciliation.md) ja [CSV](docs/grid_verification.csv). Kõigi ruutude alla 1 mm täpsus ei ole tõendatud; pinna Z kontaktreferents −156,86 mm (iminapa esmakontakt, kokku surumata).
+
+
+**08.12.2026 — kaamerakomplekti kaal:** operaatori kaalutud XIAO kaamerakomplekt 10,62 g (2,124% 500 g kogukoormuse piirist). Kaaluti lisatav komplekt eraldi, mitte kogu tööriista enne ja pärast. Algse tööriista massi, paigaldatud kogumassi ja koormusvaru ei mõõdetud; komplekti täpset osade loetelu ega kaalu mõõtemääramatust ei logitud. Varasem 15–25 g hinnang hõlmas ka kaablit; võrreldavus pole kinnitatud. [Kaamera dokumentatsioon](docs/camera_holder.md).

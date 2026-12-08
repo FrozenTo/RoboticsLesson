@@ -177,8 +177,9 @@ Kinnitus:
 - [ ] USB-C jääb ligipääsetavaks.
 - [ ] Kaamera saab eemaldada ilma midagi lõhkumata.
 - [ ] Kaamera ei ole PLA sisse kinni ehitatud.
-- [ ] Mõõda tööriista kaal enne.
-- [ ] Mõõda tööriista kaal pärast.
+- [x] Kaalu lisatav XIAO kaamerakomplekt: 10,62 g (08.12).
+- [ ] Mõõda tööriista kaal enne (eraldi mõõtmata).
+- [ ] Mõõda tööriista kaal pärast (kogumass mõõtmata).
 
 ## 12. Kaamera toide
 

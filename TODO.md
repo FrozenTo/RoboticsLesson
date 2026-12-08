@@ -29,7 +29,9 @@
   - [x] Independent XY verification after final eight-point calibration (08.12): 4/5 within 1 mm, mean 0.443 mm, H1 1.239 mm ([CSV](3d-printing/lab2/docs/grid_verification.csv)); every tile has a passing point. Guide funnels compensate small offsets, range unmeasured. Historical four-point E3 check retained.
   - [x] Grid-surface Z contact reference: −156.86 mm (08.12, current suction tool; no compression).
   - [ ] H1 exceeds 1 mm; overall accuracy target not fully met. Teacher cell-name mapping remains open.
-  - [ ] Verify axis directions and a genuinely far independent cell (teacher E+3 mapping unresolved); tool weight before/after camera, webcam height & vibration in pixels.
+  - [ ] Verify axis directions and a genuinely far independent cell (teacher E+3 mapping unresolved); webcam height & vibration in pixels.
+  - [x] Added XIAO camera assembly weighed: 10.62 g (08.12).
+  - [ ] Original and total installed tool mass remain unmeasured; full before/after payload verification not completed.
   - [ ] Verify actual physical holder layout and correspondence of teacher/app cell names; complete missing STL/3MF/Fusion exports for printed parts and confirm work/output/reject fixtures.
 
 ### 2. Smart Solutions (`Nutilahendused` L1 & L2) — Hardware / measurements still needed for maximum marks

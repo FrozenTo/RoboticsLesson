@@ -55,3 +55,6 @@ Kuubikatse ja XIAO kinnitus on Sergei kinnitusel tehtud. Varasemad 0,2 ja 0,3 mm
 
 
 08.12.2026: lõplik nelja plaadi / 8 referentsi kalibreerimine, 5 sõltumatut kontrollpunkti; 4/5 ≤ 1 mm, keskmine 0,443 mm, H1 1,239 mm. [Referentsid ja mõõtmised](3d-printing/lab2/docs/grid_reconciliation.md). Pinna Z kontaktreferents −156,86 mm mõõdetud; õpetaja ruudunimede vastavus ja kogu ruudustiku 1 mm täpsus veel kinnitamata.
+
+
+08.12.2026 — lisatav XIAO kaamerakomplekt kaaluti: 10,62 g. Enne/pärast kogu tööriista massi ei mõõdetud, seega 500 g piiri järgimine pole selle katsega tõendatud. [Kaamera mõõtmised](3d-printing/lab2/docs/camera_holder.md).
