@@ -341,4 +341,6 @@ Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja p�
 - [x] Sõltumatu E3 XY kontroll tehtud: [1,51 mm](docs/grid_verification.csv), üle 1 mm sihi; telgede suuna ja kaugema ruudu kontroll jääb lahti.
 
 
-**08.12.2026:** [lõplik 8-punkti kalibreerimine ja sõltumatud kontrollid](docs/grid_reconciliation.md), keskmine 0,443 mm, 4/5 punkti 1 mm piires; H1 üle sihi. Pinna Z referents ja 1 mm nõue kogu ruudustikule veel kinnitamata.
+**08.12.2026:** [lõplik 8-punkti kalibreerimine ja sõltumatud kontrollid](docs/grid_reconciliation.md), keskmine 0,443 mm, 4/5 punkti 1 mm piires; H1 üle sihi. 1 mm nõue kogu ruudustikule veel kinnitamata.
+
+- [x] Ruudustiku pinna Z kontaktreferents −156,86 mm (08.12; iminapp kokku surumata). [Mõõtmine](docs/grid_reconciliation.md).

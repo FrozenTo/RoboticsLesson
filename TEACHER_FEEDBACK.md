@@ -54,4 +54,4 @@ Kuubikatse ja XIAO kinnitus on Sergei kinnitusel tehtud. Varasemad 0,2 ja 0,3 mm
 06.12.2026 — sõltumatu E3 XY kontroll: 1,51 mm, üle 1 mm sihi. [CSV](3d-printing/lab2/docs/grid_verification.csv). E3 on sisemine ruut; telgede ja kaugema ruudu kontroll ning pinna Z jäävad lahti. Suunavad lehtrid aitavad funktsionaalset joondamist, ei tõenda väiksemat XY viga.
 
 
-08.12.2026: lõplik nelja plaadi / 8 referentsi kalibreerimine, 5 sõltumatut kontrollpunkti; 4/5 ≤ 1 mm, keskmine 0,443 mm, H1 1,239 mm. [Referentsid ja mõõtmised](3d-printing/lab2/docs/grid_reconciliation.md). Pinna Z referents, õpetaja ruudunimede vastavus ja kogu ruudustiku 1 mm täpsus veel kinnitamata.
+08.12.2026: lõplik nelja plaadi / 8 referentsi kalibreerimine, 5 sõltumatut kontrollpunkti; 4/5 ≤ 1 mm, keskmine 0,443 mm, H1 1,239 mm. [Referentsid ja mõõtmised](3d-printing/lab2/docs/grid_reconciliation.md). Pinna Z kontaktreferents −156,86 mm mõõdetud; õpetaja ruudunimede vastavus ja kogu ruudustiku 1 mm täpsus veel kinnitamata.

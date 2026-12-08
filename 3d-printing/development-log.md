@@ -68,4 +68,5 @@
 
 ## 08.12.2026 — Toomas
 
-Ruudustik kalibreeriti nelja plaadi kaupa, kahe referentsiga plaadi kohta (8 punkti), sest ühe afiinse mudeli korral esines lokaalseid nihkeid ja kahtlustati plaatide ühenduskohti. Lõplikus kontrollis C2, H1, C4, H4 ja H3: 4/5 punkti 1 mm piires, keskmine 0,443 mm; H1 1,239 mm. [Referentsid ja tulemused](lab2/docs/grid_reconciliation.md). Vahepealseid kalibreerimiskatseid ega Z preset'ide muudatusi eraldi ei loetletud. Pinna Z referents jääb eraldi mõõta.
+Ruudustik kalibreeriti nelja plaadi kaupa, kahe referentsiga plaadi kohta (8 punkti), sest ühe afiinse mudeli korral esines lokaalseid nihkeid ja kahtlustati plaatide ühenduskohti. Lõplikus kontrollis C2, H1, C4, H4 ja H3: 4/5 punkti 1 mm piires, keskmine 0,443 mm; H1 1,239 mm. [Referentsid ja tulemused](lab2/docs/grid_reconciliation.md). Vahepealseid kalibreerimiskatseid ega Z preset'ide muudatusi eraldi ei loetletud. Pinna Z referents mõõdeti samal päeval: −156,86 mm (iminapa esmakontakt).
+
