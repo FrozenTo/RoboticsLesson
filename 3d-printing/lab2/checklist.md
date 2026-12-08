@@ -211,7 +211,8 @@ Valitud lahendusega:
 
 - [ ] Mõõda roboti maksimaalne kõrgus.
 - [ ] Mõõda kõige kaugem ulatus.
-- [ ] Leia kaamera kõrgus, millega kogu laud jääb kaadrisse.
+- [x] Mõõda paigaldatud lauakaamera kõrgus: u 50 cm (08.12; ligikaudne).
+- [ ] Kinnita, et kogu laud jääb kaadrisse.
 - [ ] Kontrolli kaamerat reaalselt laua kohal.
 - [ ] Mõõda kaamera kinnituse/statiivikeere.
 - [ ] Disaini kinnitus.

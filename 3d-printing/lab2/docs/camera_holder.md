@@ -7,7 +7,7 @@
 | Puuduv näit | Miks | Mida näitaks | Mida teame |
 | --- | --- | --- | --- |
 | Tööriista kaal enne/pärast kaamerat | lisatav kaamerakomplekt 10,62 g; algne ja paigaldatud kogumass mõõtmata | 500 g kogukoormuse varu | lisatav mass 2,124% kogupiirist; tegelik varu teadmata |
-| Lauakaamera kõrgus ja värin | kaadrimõõdu ja video katse puudub | täielik vaateväli ja stabiilsus | torni v2/v3 sliceri ajad; USB seaded tarkvaras 1280×720, 15 fps (taotlus, mitte mõõdetud) |
+| Lauakaamera kõrgus ja värin | kõrgus u 500 mm; kaadrimõõdu ja video katse puudub | täielik vaateväli ja stabiilsus | torni v2/v3 sliceri ajad; USB seaded tarkvaras 1280×720, 15 fps (taotlus, mitte mõõdetud) |
 | XIAO nurk, kõrgus, korduvus, toide | mõõtetulemused ja paigaldusfoto puuduvad | vaba iminapp, ohutu liikumine, terav pilt | füüsiline kinnitus meeskonna järgi valmis; kaamerakood ja STL olemas, eraldi F3D saadud |
 | Fotod | prinditud detaili/robotil kinnituse fotod puuduvad repos | tegelik paigaldus ja läbivus | mudelifailid olemas; ei asenda fotot |
 
@@ -15,3 +15,6 @@
 
 
 **08.12.2026 — kaamerakomplekti kaal:** operaatori kaalutud XIAO kaamerakomplekt 10,62 g (2,124% 500 g kogukoormuse piirist). Kaaluti lisatav komplekt eraldi, mitte kogu tööriista enne ja pärast. Algse tööriista massi, paigaldatud kogumassi ja koormusvaru ei mõõdetud; komplekti täpset osade loetelu ega kaalu mõõtemääramatust ei logitud. Varasem 15–25 g hinnang hõlmas ka kaablit; võrreldavus pole kinnitatud.
+
+
+**08.12.2026 — lauakaamera kõrgus:** Logitech C920 objektiivi keskpunkt on ruudustiku pinnast ligikaudu 50 cm (500 mm) kõrgusel. Operaatori ligikaudne mõõtmine; piisavalt pikka joonlauda ei olnud, täpsem mõõtemääramatus teadmata. Kogu ruudustiku nähtavus, roboti maksimaalne kõrgus, vibratsioon ja eemaldamise-järgse paigutuse korduvus vajavad eraldi kontrolli.

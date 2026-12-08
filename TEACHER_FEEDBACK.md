@@ -58,3 +58,6 @@ Kuubikatse ja XIAO kinnitus on Sergei kinnitusel tehtud. Varasemad 0,2 ja 0,3 mm
 
 
 08.12.2026 — lisatav XIAO kaamerakomplekt kaaluti: 10,62 g. Enne/pärast kogu tööriista massi ei mõõdetud, seega 500 g piiri järgimine pole selle katsega tõendatud. [Kaamera mõõtmised](3d-printing/lab2/docs/camera_holder.md).
+
+
+**08.12.2026 — lauakaamera kõrgus:** Logitech C920 objektiivi keskpunkt on ruudustiku pinnast ligikaudu 50 cm (500 mm) kõrgusel. Operaatori ligikaudne mõõtmine; piisavalt pikka joonlauda ei olnud, täpsem mõõtemääramatus teadmata. Kogu ruudustiku nähtavus, roboti maksimaalne kõrgus, vibratsioon ja eemaldamise-järgse paigutuse korduvus vajavad eraldi kontrolli.
