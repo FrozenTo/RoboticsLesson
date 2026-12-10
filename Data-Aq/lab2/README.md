@@ -57,7 +57,7 @@ Mõõteprotseduur, fotode tähendus ja piirangud: [`docs/oscilloscope_2026-11-14
 | AtomS3R rõhumonitor | [`main.cpp`](../../Nutilahendused/lab1/sketch_sep12a/src/main.cpp), teise aine kaustas |
 | Python jadaliidese logija | [`log_serial.py`](../../Nutilahendused/lab1/sketch_sep12a/tools/log_serial.py) |
 | Pumba juhtimise Python-kood | [`suck_until_pressure.py`](../../Nutilahendused/lab1/sketch_sep12a/tools/suck_until_pressure.py) |
-| MG400 kohalik veebirakendus | [`server.py`](../../MG400%20python%20apps/mg400_grid_website_v18/server.py) |
+| MG400 kohalik veebirakendus | [Praegune v20 server.py](../../MG400%20python%20apps/mg400_grid_website_v20/server.py) |
 | Labor 2 lähtekood ja ajaloolise Atomi püsivara koopia | [`src/README.md`](src/README.md), [`src/atom_pressure_original/`](src/atom_pressure_original/) |
 | **Eraldi 100 Hz Lab 2 püsivara (USB andmevoog proovitud, rõhumõõtmine kinnitamata)** | [`src/atom_pressure_100hz/`](src/atom_pressure_100hz/), [`src/capture_100hz.py`](src/capture_100hz.py). Originaalset Nutilahendused programmi ei muudeta. |
 | 25.10 tekstlogist taastatud 145-realine CSV | [`data/pressure_20261025_legacy.csv`](data/pressure_20261025_legacy.csv), [`data/README.md`](data/README.md); `config=unverified`, puuduvad ajatemplid |
@@ -183,7 +183,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 * **Kuidas op-amp töötab** — sama sari, sama tase. Vaata enne osa 2, siis ei ole Falstadis kolmnurk lihtsalt kolmnurk.
   [https://www.youtube.com/watch?v=kbVqTMy8HMg](https://www.youtube.com/watch?v=kbVqTMy8HMg)
 * **Op-amp konsultatsioon** — nihke ja skaleerimise ahel, tüüpilised vead, ostsilloskoobi kasutamine. Aeg lepitakse meeskondadega jooksvalt kokku. Tule sinna mõõdetud numbritega: "ei tööta" ei ole küsimus, "arvutasin X V, mõõdan Y V, siin on mõlemad" on.
-  [Ainepassi kontakttunnid](../../Data%20Acquisition/SVNC.00.325_SO%20EST%20v2.md#kontakttundide-ajakava)
+  Ainepassi kontakttundide ajakava
 * **scipy.fft ja `scipy.signal.welch`**
   [https://docs.scipy.org/doc/scipy/reference/fft.html](https://docs.scipy.org/doc/scipy/reference/fft.html)
 * **Pingejagur ja võimendus.** Kaks valemit, mille peal kogu see labor seisab. Kirjuta mõlemad oma käega paberile välja, enne kui Falstadi avad. Kui sa neid ise välja kirjutada ei oska, ei oska sa ka öelda, kas Falstad valetab.
@@ -388,3 +388,27 @@ Märkus mõõtelogide kohta: Lab 2 logides nähtavaid umbes `300 mV` väärtusi 
 ## 05.12 lõplik dokumentide järelkontroll
 
 [Gain'i täpsustus](docs/gain_review_2026-12-05.md), [käivitatud arhiivianalüüsi notebook](notebooks/pressure_analysis.ipynb), [USB logija üleandmine](docs/handoff_2026-11-14_csv_logger.md). 14.11 USB test G5 lahti; 05.12 kood A≈1,341014, mitte mõõdetud gain. 129+983 raw kirjet ja 145 teadmata konfiguratsiooniga kirjet ei ole 30+30 kontrollitud 100 Hz katset. Puuduvad mõõtmised põhjendatud; ei nõuta uue riistvara ühendamist dokumentatsiooni järelkontrolliks.
+
+
+## Täiendav mõõteseeria 05.12.2026
+
+Labor 3 töösessioonil kontrolliti uuesti Labor 2 võimendit ja salvestati sama anduriga 100 Hz signaale. [Algandmed](../lab3/data/), [mõõteprotokoll ja arvutused](../lab3/docs/session_2026-12-05.md), [analüüsimärkmik](../lab3/notebooks/session_2026-12-05.ipynb).
+
+| Rõhuolukord | RAW (ostsilloskoobi Vavg) | OPAMP (ostsilloskoobi Vavg) |
+| --- | ---: | ---: |
+| Vaakum | 0,280–0,301 V | 0,243–0,282 V |
+| Atmosfäär | 0,840–0,860 V | 0,999–1,030 V |
+| Puhumine | 2,080 V | 2,700 V |
+
+Mõõdetud ulatuste suhe on ligikaudu 1,362; takistite ja potentsiomeetri mudeli järgi arvutatud võimendus 1,341. Ideaalne lahutusvõime 125,1 → 93,3 Pa/LSB.
+
+Kuus 30 s salvestust: kokku 18 007 rida, keskmiselt 100 Hz, 0 järjenumbri lünka. 6002 OPAMP rida on kehtiva rõhureferentsiga. Ülejäänud 12 005 rea pinge ja ADC on kasutatavad, kPa väärtusi ei taastata oletusega.
+
+| Pilootanalüüs | RAW | OPAMP |
+| --- | ---: | ---: |
+| Atmosfääri stabiilne lõik, pinge standardhälve | 11,157 mV | 15,066 mV |
+| ADC standardhälve | 12,740 LSB | 17,139 LSB |
+| Perioodogrammi suurim mitte-DC tipp | 4,25 Hz | 22,75 Hz |
+| Vaakumi illustratiivne pinge-SNR | 34,02 dB | 33,11 dB |
+
+Katsed tehti järjestikku, erineva algse rõhuga. SNR on pilootvõrdlus, mitte sama impulsi kalibreeritud 30 + 30 katse tulemus. Pumba olekut ei logitud, mistõttu käivituste sagedust ja pooliku haarde tuvastamise aega ei arvutata neist failidest.

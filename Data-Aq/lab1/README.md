@@ -170,7 +170,7 @@ Kirjuta üles: Pa ühe ADC sammu kohta, müra LSB-des pump väljas ja pump sees,
 
 Falstadi algus: andur on vahelduvpingeallikas 0,2–5 V, ADC sisend on modelleeritud järgurina, mis lõikab 0 ja 3,3 V vahele. See on ADC mudel, mitte signaaliaste. Skoop ADC viigul näitab, kus signaal ära lõigatakse. Lisa sellele oma müraallikas. [Ava simulatsioon](https://www.falstad.com/circuit/circuitjs.html?ctz=DwYwlgTgBAZgvAIgAwKgFwM6KQOiUgRlTBEQNwCZ8KB2GgZiQA4KA2ATnZtRACNEArCigAHfgiGoAbhEGoAtpkEBTALQEiAPgBQUKMClQAHmVZIojACxQCZmzVap4yVAHdnRWLISf5AQyMpRAocS1ReMD8sBBDHAHodPWAAc2NTcysbO3p6R1hsBATdfVc0nzsCBwska0q85xQipL8yzNtzS3ws4WcmBT9Eehx6BTACqGSBn3wZwsSS1pqbS2s2ggonAqaFkwQ1iihO8w0N-Jdt4FLdo5t1w672zfP5y7Kb9sP2Vm6nxpeAeTeX26UAEKx+Z08GFIz2KwCMb3MFHBGm+yO4Z2EGDGPlOaGUiAAggA7AAmAFdoEgADQUQDIBAIoAA1OZwhG7CjAihUQ62KDckaY1DYsh4gkIQkAEQAwlB5OTyWTKVAkHT6NT6MzWUl2YhLMCCMCwQdDexfsKcetUPiiTKoFIwGAANba-QAeygymJiD6UAwIlMTyMpwDLnmSRE9vG0Lk2wjnvGQRcfphAldwDibp0GfAEB0QA)
 
-![Falstad: andur 0,2–5 V → ADC mudel 0–3,3 V](lab1_falstad_adc.png)
+Falstadi skeemi eesmärk: anduri väljundi teisendamine ADC sobivasse vahemikku. Algse L1 joonise asemel on hilisema võimendi [simulatsioon ja skeem](../lab2/README.md#falstadi-simulatsiooni-areng).
 
 #### 3. Tark kast
 
@@ -180,7 +180,7 @@ Kirjuta üles: väljalülitusrõhk, sisselülitusrõhk, pumba tööaeg, seisuaeg
 
 Kuidas asjad omavahel töötavad: arvuti, robot, pumbakast, andur, Atom ja haarats. [Ava draw.io skeem](https://drive.google.com/file/d/1YczRgRYat7b16Y7tdC8Wtg52FTfknlgd/view?usp=sharing)
 
-![draw.io: arvuti, MG400, pumbakast, andur, AtomS3, haarats](lab1_drawio_tark_kast.png)
+Süsteemi ühendused on kirjeldatud [pumba juhtimise dokumentatsioonis](docs/pump_control.md); [Nutilahenduste skeem](../../Nutilahendused/lab1/First%20diagram.drawio) kirjeldab jaama sideahelat.
 
 #### 4. Sinu kast
 
@@ -269,3 +269,10 @@ Repos on kaustas `data-acquisition/lab1/`: `src/` püsivara ja logijaga, `data/`
 ## Järelkontroll 05.12
 
 [Notebook](notebooks/legacy_review.ipynb) sisaldab salvestatud Python/Jupyter väljundit, [graafikud ja mõõtmata nõuete selgitused](docs/legacy_analysis.md). Ei väida 100 Hz mõõtmist ega ON/OFF müra, sest ajalooline logi on 1,351 Hz ja DO olekud puuduvad.
+
+
+## Täiendavad 05.12.2026 mõõtmised
+
+Labor 3 töösessioonil kasutati sama MPX5700AP rõhuandurit ja Labor 2 100 Hz püsivara. Kolm toorsignaali salvestust sisaldavad igaüks 3001 rida, keskmine proovivõtuintervall 10 ms. [Algandmed](../lab3/data/) ja [mõõteprotokoll](../lab3/docs/session_2026-12-05.md).
+
+Stabiilse atmosfäärilõigu (5–25 s, 2000 proovi) toorpinge keskmine oli 859,910 mV, standardhälve 11,157 mV ning ADC standardhälve 12,740 LSB. Perioodogrammi suurim mitte-DC tipp oli 4,25 Hz; müraallikas ei ole eraldi kindlaks tehtud. RAW failides oli automaatne rõhureferents kehtetu jääkrõhu tõttu; ADC ja pingeandmed on siiski kasutatavad. Vana Labor 1 logi sagedus oli 1,35 Hz. Uut mõõteseeriat ei esitata vana logi ega kalibreeritud kPa mõõtmisena.

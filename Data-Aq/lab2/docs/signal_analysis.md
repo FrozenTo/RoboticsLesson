@@ -53,7 +53,7 @@ Standardhälve võib sisaldada rõhu aeglast muutust, elektrilist müra, ADC kva
 
 ## 5. ADC teoreetiline lahutusvõime
 
-Kasutatud eeldused: MPX5700AP nominaalne tundlikkus `0,0012858 × Vs V/kPa`, `Vs=5,06 V`, 12-bitine ADC nominaalse vahemikuga 0–3,3 V ja parandatud LM358P võimendus `1,37×`.
+Varasema arvutuse eeldused: MPX5700AP nominaalne tundlikkus `0,0012858 × Vs V/kPa`, `Vs=5,06 V`, 12-bitine ADC nominaalse vahemikuga 0–3,3 V ja parandatud LM358P võimendus `1,37×`.
 
 ```text
 ADC LSB = 3,3 V / 4096 ≈ 0,8057 mV
@@ -104,3 +104,6 @@ Labor 2 võimendi **füüsilised pingemõõtmised, skeemid ja Falstadi simulatsi
 ## 05.12.2026 — viide Labor 3 päris 100 Hz mõõteseeriale (uuem seis)
 
 Kuus CSV-d on nüüd repos ja kontrollitud. 18 007 rida, 0 seq lünka, keskmine 100 Hz; nelja faili cal_ok=0. [Täpsed andmed, aknad ja piirangud](../../lab3/docs/session_2026-12-05.md). Atmosfäär 5–25 s: RAW 859,910 ±11,157 mV (std), OPAMP 979,461 ±15,066 mV (std). Vpp 71/76 mV CSV-s, ostsilloskoobi eraldi AC katses 54/78 mV. Nominaalne Hann FFT: suurim mitte-DC bin 4,25/22,75 Hz; müraallikaid pole tuvastatud. Vaakum 0–2 s baseline, 13–18 s plateau: illustratiivne pinge-SNR 34,02/33,11 dB. Eri algtingimused ja RAW kalibratsiooni puudumine ei luba järeldada lõplikku SNR muutust. [Uus notebook](../../lab3/notebooks/session_2026-12-05.ipynb) sisaldab pingegraafikuid, FFT/Welch ja arvutusi; lahtrid on ette valmistatud, GitHubi CSV-de arvuline kontroll tehti eraldi. Varasemad arhiivitulemused jäävad alles.
+
+
+**05.12 täiendav signaalianalüüs:** [uus mõõteprotokoll](../../lab3/docs/session_2026-12-05.md) sisaldab 18 007 päris 100 Hz lugemit ning pinge-FFT ja illustratiivse SNR-i analüüsi. Stabiilses atmosfäärilõigus RAW 11,157 mV ja OPAMP 15,066 mV standardhälve; vaakumi pinge-SNR 34,02 ja 33,11 dB. Need ei ole kalibreeritud paariskatse tulemused. Käesoleva dokumendi varasemad järeldused käsitlevad vanemaid logisid.

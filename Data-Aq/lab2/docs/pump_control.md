@@ -98,7 +98,7 @@ Ridade 6–19 pinge jääb peamiselt ligikaudu 0,46–0,49 V lähedale, seejäre
 | Näitaja | Labor 1 / toorsignaal | Labor 2 / LM358P |
 | --- | --- | --- |
 | Signaalitee | MPX5700AP → AtomS3R ADC | MPX5700AP → LM358P → AtomS3R ADC |
-| Signaali skaleerimine | Anduri algne väljund | Parandatud skeemi arvutuslik võimendus 1,37× |
+| Signaali skaleerimine | Anduri algne väljund | Parandatud skeemi nominaalne võimendus 1,37×; täpsustatud mudel 1,341× |
 | Näit atmosfääril | Anduril umbes 0,832–0,836 V | Võimendi väljund 0,963 V |
 | Vaakumi- ja puhumisnäidud | Vt varasemaid logisid ning Lab 2 lähteandmeid | 0,300 V ja 2,800 V parandatud variandis |
 | ON/OFF rõhupiirid | Käsitletud Lab 1 juhtimiskoodis; tegelikud katseargumendid taastamata | Uue signaali jaoks kasutatud piirid pole logis eraldi fikseeritud |
@@ -148,3 +148,6 @@ Laboris 2 ehitati ja mõõdeti MPX5700AP signaali jaoks kaks LM358P võimendusah
 | USB tõrge | uus kontrollitud katse puudub | pump OFF sidekaol | vana skripti finally, puudub tõend 500 ms watchdogist |
 
 Uute juhtimisparameetrite valimiseks tuleb koguda tegelikud kPa+DO ajatemplid, mitte täita lahtrid oletatud sekundite või käivituste arvuga. 14.11 CSV transport töötas, kuid G5 oli lahti. Potentsiomeetriga täpsustatud gain on [eraldi arvutus](gain_review_2026-12-05.md), mitte mõõdetud.
+
+
+**05.12 mõõteseeria:** [Labor 3 rõhusignaali protokoll](../../lab3/docs/session_2026-12-05.md) sisaldab uusi 100 Hz pingeandmeid; pumba DO ajalugu selles seerias ei salvestatud.

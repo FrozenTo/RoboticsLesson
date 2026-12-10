@@ -18,3 +18,6 @@ Graafikud: [15:43](../../lab2/notebooks/lab1_raw_154318.svg), [16:47](../../lab2
 - Multimeeter vs ADC kolmes punktis: puuduvad samal ajal salvestatud paarid; näitaks ADC teisenduse viga ja 2% kriteeriumi; Lab 1 logis on ADC ja mV, kuid mitte multimeetri paralleelnäit; Lab 2 anduri atmosfäärinäit 0,832–0,836 V ei ole Lab 1 samaaegne kontroll.
 - Pump väljas/sees müra ning spekter: logis pole pumbaolekut ja proovivõtt on aeglane; näitaks allikate mõju ja juhtimisriba valikut; tabelis on ainult märgistamata lõikude tegelik kirjeldav std.
 - Falstadi müra võrdlus: algne ülesande simulatsioonilink on README-s, meie Lab 1 ekspordi ja vastava mõõtepaari tõend puudub; võrdlus näitaks ADC piiride ja müra mõju; Lab 2 Falstadi simulatsioon on olemas, mitte Lab 1 mõõtmine.
+
+
+**05.12.2026 täiendavad andmed:** [päris 100 Hz toor- ja võimendatud signaalid](../../lab3/docs/session_2026-12-05.md) on salvestatud Labor 3 kaustas. Eelnev analüüs käsitleb ainult ajaloolisi 1,35 Hz faile. Uue toorsignaali stabiilse atmosfäärilõigu std 11,157 mV ja 12,740 LSB; rõhureferents oli kehtetu. Vt [L1 kokkuvõtet](../README.md#täiendavad-05122026-mõõtmised).

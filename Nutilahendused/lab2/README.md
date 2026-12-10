@@ -309,7 +309,7 @@ Repos on kaustas `smart-solutions/lab2/`:
   * Serveri API leping: [`docs/server_api.md`](docs/server_api.md)
   * Ahela skeem (`draw.io`): [`docs/postkontor_chain.drawio`](docs/postkontor_chain.drawio)
   * AtomS3R Labor 2 püsivara (HTTPS ISRG Root X1 + Basic Auth seadete leht + rõhuanduri test): [`firmware/`](firmware/), [`docs/atom_page.md`](docs/atom_page.md)
-  * Jaama serial-sild (`COM5`): [`src/atom_bridge.py`](src/atom_bridge.py) (jaama kaamerate/roboti äpp: [`../../MG400 python apps/mg400_grid_website_v19/`](../../MG400%20python%20apps/mg400_grid_website_v19/))
+  * Jaama serial-sild (`COM5`): [`src/atom_bridge.py`](src/atom_bridge.py) (jaama kaamerate/roboti äpp: [`../../MG400 python apps/mg400_grid_website_v20/`](../../MG400%20python%20apps/mg400_grid_website_v20/))
   * Ohutuskokkulepe ja BOM: [`docs/safety_agreement.md`](docs/safety_agreement.md), [`docs/bom.md`](docs/bom.md)
   * Arenduspäevik: [`../development-log.md`](../development-log.md)
 * **Numbrid, mille see labor andis, ühikutega:**
@@ -318,13 +318,13 @@ Repos on kaustas `smart-solutions/lab2/`:
   * Postkontori parameetrid: töö aegumine `120 s`, Atomi vaikuse piir `30 s`, pildi piir `512 KB` → `128×128` baseline JPEG (~`5 KB`), Atomi edukaid HTTPS postilkäike testil `285` (intervall `5 s`).
   * **Mõõtmata / pooleli (3-realised selgitused):**
     * *Latentsus (30 sõnumit `1 s` ja `5 s`/`10 s` intervalliga):* **Miks mõõtmata:** päris MG400 tähejoonistaja ei ole veel `atom_bridge.py` külge ühendatud (sild tagastab live-režiimis ausalt `refused`, et mitte võltsida `"done"`). **Mida näitaks:** Postkontori keskmist ja maksimaalset viidet võrreldes L1-ga. **Mida selle asemel teame:** arvutuslikult on keskmine ooteaeg `N/2 + HTTPS RTT` (`~0,6 s` 1 s intervallil ja `~2,6 s` 5 s intervallil; postilkäike tunnis `3600/h` vs `720/h` — arvutus, mitte mõõtmine).
-    * *`data/sequences.json` (`{}`):* **Miks tühi:** `mg400_grid_website_v19` eelseadistatud jadasid ei salvestatud veel labori laual. **Mida näitaks:** kaugelt käivitatava `preset` töö täitmist. **Mida selle asemel teame:** lubatud tööde nimekirja ja keeldumise kontroll (`400`/`refused`) on Postkontoris ja sillas testitud.
+    * *Salvestatud jadad:* [v20 sequences.json](../../MG400%20python%20apps/mg400_grid_website_v20/data/sequences.json) sisaldab klaasi- ja montaažijadasid. Kohalikult salvestatud jada ei tähenda automaatselt lubatud või ühendatud kaugkäsku.
     * *Kaamerate viide, FPS ja ribalaius + katkestustestid:* **Miks mõõtmata:** 04.12 keskenduti dropleti HTTPS-i ja Atomi postilkäimise töölesaamisele; süstemaatilised kaamera- ja 3× katkestustestid jäid järgmisse sessiooni. **Mida näitaks:** kaamerate võrgukoormust ja pildi kvaliteedi/FPS-i kompromissi enne L3 VPN-i. **Mida selle asemel teame:** Labor 3 VPN-i testis liikus `NK-009` veebilehe ja kaamera kaudu ~`223 MiB` andmeid üle 4G+ tunneli (`RTT ~29 ms`).
 * **Mida me teeksime teisiti:** Kontrolliksime kohe pildiformaadi ühilduvust (progressiivne vs baseline JPEG `M5GFX`-is) ja lisaksime Atomi lehele parooli esimesest versioonist alates.
 * **Mida järgmine labor peaks enne alustamist teadma:** Droplet `narva3.roboarena.org` ja Postkontor töötavad HTTPS-i peal (`22/80/443`); kaamerad jäävad `NK-009` peale; L3 VPN tuleb eraldi `wg0` liidesele.
 
 ### Tagasiside
 
-## 05.12 dokumentide ja lähtekoodi järelkontroll
+## Jaama ja Postkontori seis — 10.12.2026
 
-[API](docs/server_api.md), [Atomi leht](docs/atom_page.md), [latentsus ja kaamerad](docs/latency_and_cameras.md), [BOM](docs/bom.md). [Jaama v1.9.4 salvestatud jadad](../../MG400%20python%20apps/mg400_grid_website_v19_3/data/sequences.json) sisaldavad Full ja Full sequence; see ei kinnita, et dropleti allowlist või silla live-täitmine töötab. Teise jada H2/H3 erinevus vajab kohalikku kontrolli. Vana tühja sequences.json märge puudutas varasemat versiooni. Preset vaikimisi keelatud; bridge tagastab ausa refused nii kaugkirjale kui kaugpresetile kuni päris integratsioon on kohapeal valideeritud. Dry-run ei tõesta liikumist. Uus firmware kontrollib TTL-i, ei väljasta kaugkirja korral kohalikku PRINT sündmust ning võimaldab veebiparooli muuta; lähtekood salvestatud, ei ole flashitud. Serveri offline testid lisatud (Flask puudus kontrollkeskkonnas; ei käivitatud). Dropletit ega roboti töötavat seadistust ei muudetud.
+[MG400 Studio v20](../../MG400%20python%20apps/mg400_grid_website_v20/) sisaldab kaht kaameravoogu, nelja plaadi kalibreerimist, hoidikuid ja [salvestatud jadasid](../../MG400%20python%20apps/mg400_grid_website_v20/data/sequences.json). [Kaameravaated](../../3d-printing/lab2/docs/camera_holder.md) on dokumenteeritud. Postkontori serveri, Atomi püsivara ja kaugkäskude protokoll on eraldi: [API](docs/server_api.md), [Atomi leht](docs/atom_page.md), [latentsus ja kaamerad](docs/latency_and_cameras.md). Praegune sild keeldub kaugliikumisest kuni kohaliku täitmise valideerimiseni. Pildi kuvamine HTTPS-i kaudu on tõendatud; varasema tähe kuivtesti ei käsitleta päris liikumisena.

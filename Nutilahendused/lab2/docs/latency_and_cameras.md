@@ -6,7 +6,7 @@ Arvutuslik postilkäigu ooteaeg ühtlaselt saabuvatel töödel: T/2, ülempiir T
 - Mida näitaks: tegelik kasutaja→robot latentsus, keskmine/maksimum, kaamerate koormus ning taastumine.
 - Mida teame: 04.12 HTTPS ja Atomi poll, dry-run K/P; L3 tunneli ~29 ms RTT ja ~223 MiB on teise katse näidud, mitte L2 kaamera mõõtmised.
 
-Kaamerad: USB laua kaamera ja WiFi XIAO ESP32S3 Sense tööriista kaamera → kohalik jaam. Pilte ei avaldata dropletis. Mõlema kaamera tegelik resolutsioon/FPS, viide ja ribalaius, sama hetke pildid ning ühe/kahe kaameraga juhtimise võrdlus on mõõtmata; ei esita välja mõeldud numbreid.
+Kaamerad: USB laua kaamera ja WiFi XIAO ESP32S3 Sense tööriista kaamera → kohalik jaam. Pilte ei avaldata dropletis. [Kaameravaated ja C920 stabiilsuskatse](../../../3d-printing/lab2/docs/camera_holder.md) on lisatud. C920 tegelik ekraanipilt 1280 × 720, eraldi katsevideo 1920 × 1080; videofaili kaadrisagedus ei ole jaama võrgukaamera voo FPS. Voo viide, FPS ja ribalaius kuuluvad eraldi võrgumõõtmise juurde.
 
 Kui labori katse jätkub: kohalolev operaator hädastopi juures, ainult eelnevalt kontrollitud tööd, registreeri ajad ja ühikud. Esmalt testida võrku/HTTP-d ilma liikumiseta. Ei tohi käivitada uut jada ainuüksi dokumendis oleva arvutuse põhjal.
 
