@@ -203,8 +203,8 @@ Valitud lahendusega:
 - [ ] Juhe ei tõmba pistikut välja.
 - [ ] Juhtme kinnitus on osa prindist.
 - [ ] Tõmbetõke on olemas.
-- [x] Foto tööriistast tehtud (08.12; üleslaadimine ootel).
-- [x] XIAO kaamera vaade salvestatud (08.12; üleslaadimine ootel).
+- [x] Foto tööriistast tehtud (08.12; üles laaditud).
+- [x] XIAO kaamera vaade salvestatud (08.12; üles laaditud).
 - [x] Dokumenteeri, miks selle toite valisid (lihtne, monitoride juures olid USB-C kaablid juba olemas).
 
 ## 13. Laua kohal olev veebikaamera
@@ -228,7 +228,7 @@ Valitud lahendusega:
 - [ ] Testi roboti täiskiirusel.
 - [x] Mõõda pildi värisemist 100% kiiruse seadistusega: maksimum 0,626 px (08.12; aku paigaldamine jäeti ohutuse tõttu välja).
 - [ ] Kontrolli, et pärast eemaldamist/tagasipanekut pilt säilib.
-- [x] C920 tegelik ekraanipilt salvestatud (1280 × 720; ruudustiku välispiir kaadris, robot osaliselt näha ja varjab osa ruute; üleslaadimine ootel).
+- [x] C920 tegelik ekraanipilt salvestatud (1280 × 720; ruudustiku välispiir kaadris, robot osaliselt näha ja varjab osa ruute; üles laaditud).
 
 ## 14. Tellimus 16.10
 
@@ -253,7 +253,7 @@ Koosta `docs/bom.md`.
 - [ ] `docs/layout.md`
 - [x] `docs/refit_test.csv` — 20 tegelikku tsüklit (10 × 2).
 - [ ] `docs/bom.md`
-- [ ] Fotod
+- [x] Fotod
 - [ ] Kõigi printide lähtefailid
 - [ ] Kõigi printide STL-id
 - [ ] Kõigi printide `.3mf` failid
@@ -334,7 +334,7 @@ Iga töösessiooni kohta uus sissekanne:
 
 Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja päevik: [README](Readme.md), [AGENTS](../AGENTS.md), [päevik](../development-log.md), [mudelid](docs/models.md). Muud füüsilised testid jäävad lahti; [refit](docs/refit_test.md), [koordinaatide võrdlus](docs/grid_reconciliation.md), [kaamera](docs/camera_holder.md) selgitavad puuduvad näidud. Klaasi 24 mm nominaal ei ole 05.12 mõõdetud detail.
 
-05.12: eraldi kaamerakinnituste F3D arhiivid saadud; [failide register](../../received_models_2026-12-05.md). Tehtud kinnitust ei loeta puuduolevaks prototüübiks; tõendamata mõõtmiste ruute ei muudeta.
+05.12: eraldi kaamerakinnituste F3D arhiivid saadud; [failide register](../received_models_2026-12-05.md). Tehtud kinnitust ei loeta puuduolevaks prototüübiks; tõendamata mõõtmiste ruute ei muudeta.
 
 
 **06.12.2026:** [20/20 edukat tsüklit](docs/refit_test.md), 10 ringi × 2 klaasi. Algse nelja klaasiga ringi nõue eraldi kinnitada.
@@ -350,4 +350,4 @@ Märgitud nihikumõõdud: [layout](docs/layout.md). Repo, kaustad, juhised ja p�
 
 - [x] Laadi kümme ettevalmistatud fotofaili kausta `docs/images/`.
 
-- [x] Hoidikute pealtvaade joonlauaga ja kaldvaade tehtud; kalibreerimishoidiku pealt- ja külgvaade tehtud (08.12; üleslaadimine ootel).
+- [x] Hoidikute pealtvaade joonlauaga ja kaldvaade tehtud; kalibreerimishoidiku pealt- ja külgvaade tehtud (08.12; üles laaditud).

@@ -50,5 +50,3 @@ Näiteks paned detaili serva peale, hoiad paksu otsa kinni ja mõõdad joonlauag
 Veel parem oleks teha 3 sama kujuga varianti eri paksusega, näiteks 1.5 mm, 2.0 mm ja 2.5 mm. Siis näete kohe, kui palju paksus mõjutab jäikust.
 
 Ma ei teeks esimeseks testiks mingit keerulist spiraalvedru või print-in-place hinge. Lihtne tala annab palju selgemad mõõdetavad tulemused ja aitab otseselt pastakahoidiku disaini teha.
-
-Kui tahad, võin sulle ka kohe joonistada täpsed mõõdud Fusion 360 jaoks, et saaksid selle 5 minutiga valmis teha.

@@ -13,7 +13,7 @@
 
 ### Eesmärk
 
-Töölaua annab õppejõud ja selle disain on olemas: Fusioni fail [MG 400 rakis.f3z](MG%20400%20rakis.f3z) ja selle kirjeldus [MG 400 rakis.md](MG%20400%20rakis.md). Laud on PLA-st prinditud. Robot seisab oma aluses ja tema ees on **Gridfinity ruudustik**, 7 × 10 ruutu, samm 42 mm. Kõik, mis laua peal elab, on Gridfinity hoidik, mis kukub ruudustikku. See ruudustik on ainus liides, mille vastu sa disainid.
+Töölaua annab õppejõud ja selle disain on olemas: Fusioni fail [MG 400 rakis.f3z](models/MG%20400%20rakis.f3z) ja selle kirjeldus [MG 400 rakis.md](MG%20400%20rakis.md). Laud on PLA-st prinditud. Robot seisab oma aluses ja tema ees on **Gridfinity ruudustik**, 7 × 10 ruutu, samm 42 mm. Kõik, mis laua peal elab, on Gridfinity hoidik, mis kukub ruudustikku. See ruudustik on ainus liides, mille vastu sa disainid.
 
 Aasta lõpuks paneb MG400 kokku sildi: AtomS3 (ESP32), mille ekraani peale on liimitud polükarbonaatklaas ja mille all on akumoodul. See on väike tootmisliin, ja tootmisliinil on alati sama kuju:
 
@@ -60,7 +60,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 
 ### Sisendid
 
-* Õppejõult: töölaud koos disainiga. Fusioni fail [MG 400 rakis.f3z](MG%20400%20rakis.f3z) ja kirjeldus [MG 400 rakis.md](MG%20400%20rakis.md). Lühikokkuvõte allpool, osas "Töölaud".
+* Õppejõult: töölaud koos disainiga. Fusioni fail [MG 400 rakis.f3z](models/MG%20400%20rakis.f3z) ja kirjeldus [MG 400 rakis.md](MG%20400%20rakis.md). Lühikokkuvõte allpool, osas "Töölaud".
 * Riiulilt: printerid, PLA, nihik.
 * 3D printimise L1-st: lõtk, paindumise ja murdumise numbrid, pastakahoidik.
 * Nutikate Lahenduste L1-st: jaam, millega punkte õpetada ja üle mängida, ja `data/positions.json`.
@@ -116,7 +116,7 @@ Esimesel päeval uusi osi ei ole. Ehita sellest, mis riiulil on, ja kirjuta puud
 
 Siin on see, mida sul hoidiku disainimiseks vaja on. Kõik ülejäänu, ka iga ruudu koordinaadid tabelina, on failis [MG 400 rakis.md](MG%20400%20rakis.md).
 
-Seda kirjeldust on hea kasutada oma AI agendile seletamiseks, mis Fusionis praegu juba tehtud on. Agent ei näe Fusioni faili sisse; kirjeldus ütleb talle sõnade ja numbritega sama, mida [MG 400 rakis.f3z](MG%20400%20rakis.f3z) ütleb sulle pildina: kus on robot, kus on ruudustik, mis mõõdud ja mis koordinaadid. Pane see oma repo juurde ja viita sellele `AGENTS.md`-st, siis ei pea sa lauda igas vestluses uuesti kirjeldama.
+Seda kirjeldust on hea kasutada oma AI agendile seletamiseks, mis Fusionis praegu juba tehtud on. Agent ei näe Fusioni faili sisse; kirjeldus ütleb talle sõnade ja numbritega sama, mida [MG 400 rakis.f3z](models/MG%20400%20rakis.f3z) ütleb sulle pildina: kus on robot, kus on ruudustik, mis mõõdud ja mis koordinaadid. Pane see oma repo juurde ja viita sellele `AGENTS.md`-st, siis ei pea sa lauda igas vestluses uuesti kirjeldama.
 
 **Miks Gridfinity**
 
@@ -332,64 +332,26 @@ Repos on kaustas `3d-print/lab2/`: lähtefailid, STL ja `.3mf` iga prindi kohta,
 * Nutikad Lahendused L2: kaks kaamerat oma kohal — veebikaamera, mis näeb kogu lauda, ja tööriista kaamera, mis näeb otsikut ja on toite all — ja hoidikud, mille asukoht on teada ruudu nimena.
 * 3D printimine L3: hoidiku standard (Gridfinity jalg ja lõtk), mille peale järgmised moodulid käivad, ja korduvtäpsuse number.
 
-**KAARDISTA ISE, lõpus.**
-* **Git repo ja tag:** https://github.com/FrozenTo/RoboticsLesson (`3d-print-lab2`)
-* **Failide inventuur ja teadaolevad lahknevused (05.12.2026):**
-  * Arenduspäevik: [`../development-log.md`](../development-log.md) | Paigutus ja mõõdetud komponendid: [`docs/layout.md`](docs/layout.md) | BOM: [`docs/bom.md`](docs/bom.md) | Prindinimekiri: [`docs/print_todo.md`](docs/print_todo.md)
-  * **`models/f3z/lab2_models.f3z` (koost `lab2_2x2_grid vol2Toomas`, 6 disaini):** (1) klaasi sisendhoidik (`Lab2_Glass_Input_Holder`), (2) `lab2_bin_1x1_gridify` (`lab2_bin_1x1_legs.stl`), (3) `Kamera holder` (`Kamera holder.stl`, mudelis peidetud tühi keha — prooviversioon), (4–6) kolm 2×2 Atomi/aku hoidiku iteratsiooni (`aku ja atom`, `(~recovered) (Copy)`, `vol2Toomas`, veel printimata).
-  * **Ilma ajaloota (direct) mudelid:** `big_cameraholder_alumine_copy` ja `L_front_pos` on eksportitud ilma parameetrilise ajalooota.
-  * **Teadaolevad lahknevused (vajavad parandamist/uuesti printimist):**
-    1. *Klaasihoidiku pesa:* Fusioni mudelis ja `Lab2_Glass_Input_Holder.stl`-is on `glass_width = 30 mm` (pesa `30,6 mm`), õppejõu esialgne 24 mm eeldus ei vasta 05.12 Toomase nihikumõõtmistele (29,67 × 29,67 ja 29,58 × 29,67 mm). Töömõõt 29,7 mm annab 30,6 mm CAD-pesas arvutuslikult 0,45 mm/külg. 24 mm peale ei muudeta; tegelik pesa ≈30,4 mm, sobib klaasiga; arvutuslik külglõtk ≈0,35 mm.
-    2. *Ruudustik `layout.md` vs `config.json`/`cells.json`:* `layout.md` ja roboti tarkvara kasutavad erinevaid ruute ning Rida 1 `X = 401,19 mm` erineb valemist `391,5 mm` — vaja ühtlustada ühiseks tõeks labori laual.
-    3. *Kaameratoru lõtk:* `socketClearance = 0,2 mm` läbimõõdule (`0,1 mm`/külg) on sama lõtk, mis L1 kuubis kinni sulas — vajab kontrolli/suurendamist.
-* **Mõõtmata asjad (3-realised selgitused):**
-  * *`refit_test.csv` (06.12.2026):* 20/20 edukat tsüklit, 10 ringi × 2 klaasi, sest kasutada oli ainult kaks klaasi. Algse 5 × 4 protokolli asenduse sobivus jääb õppejõu kinnitada. [Katsetabel](docs/refit_test.csv) ja [katsearuanne](docs/refit_test.md). 42 mm nihutamiskatse ning mõõdetud nihe eraldi veel lahti.
-  * *Kalibreerimiskasti nihe/Z, tööriista kaal enne/pärast kaamerat, veebikaamera kõrgus ja värisemine pikslites, XIAO kinnitusfoto ja mõõtmised:* **Miks mõõtmata:** 04.–05.12 fookus oli komponentide mõõtmisel ja Nutilahendused L2/L3 süsteemil; XIAO kinnitus on meeskonna 05.12 kinnituse järgi valmis; foto ja mõõteprotokollid puuduvad. **Mida näitaksid:** positsioneerimistäpsust, roboti kandevõime varu ja kaamera stabiilsust. **Mida selle asemel teame:** MG400 kandevõime on `500 g` (XIAO Sense + kaabel on ~`15–25 g`, arvutuslikult < 5 % varust); laua veebikaamera torn v2 → v3 suurenes `+10 g` ja `+1 h 23 min` stabiilsuse parandamiseks.
-* **Mida me teeksime teisiti:** Kontrolliksime kõik parameetrid (klaasi tegelik töömõõt 29,7 mm, `socketClearance` läbimõõdu ja külje ühikud) vastu `layout.md`-d enne eksporti ja lisaksime iga prindi kohta foto kohe pärast printimist.
-* **Mida järgmine labor peaks enne alustamist teadma:** Enne L3 tööriistakinnituse printimist tuleb lõtk (`≥ 0,2 mm`/külg) ja `layout.md` ↔ `config.json` ruudud ühtlustada.
+## Meeskonna tulemused — 10.12.2026
 
-## Meeskonna täiendavad vastused (05.12.2026)
+**Git repo ja tag:** https://github.com/FrozenTo/RoboticsLesson (`3d-print-lab2`).
 
-Eesmärk: Gridfinity sisend/töökoht/väljund, kaks kaamerat ja korratav paigutus. [Mudelite register](docs/models.md), [kaamerakinnituse versioonid](docs/camera_holder.md), [katsemalli selgitus](docs/refit_test.md), [BOM](docs/bom.md), [päevik](../development-log.md). Allikaks ka [õppejõu tööleht](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/3D%20Printing%20%5BLab%202%5D%20EST.md) ja [rakis](MG%20400%20rakis.md). Mõõdetud klaas, Atom ja aku: [layout](docs/layout.md). Tarkvara koordinaatide eraldi, arvutuslik võrdlus: [grid reconciliation](docs/grid_reconciliation.md). Töölaua lõplikku füüsilist paigutust ei kinnita ilma kalibreerimiskatseta; robotifailid jäid muutmata.
+| Töö / mõõtmine | Tulemus |
+| --- | --- |
+| Klaas | 29,7 × 29,7 × 1,55 mm (ümardatud töömõõt); CAD-pesa 30,6 mm, prinditud pesa u 30,4 mm |
+| Atom ja akumoodul | Mõõdetud nihikuga, vt paigutuse tabelit |
+| Korduvpaigutus 06.12 | 20/20 edukat tsüklit, 10 ringi × 2 klaasi, sest kasutada oli kaks klaasi |
+| Hoidiku nihutus | I2 → I3, üks edukas lisatsükkel ilma uue punkti õpetamiseta; nominaalne samm 42 mm |
+| Lõplik kalibreerimine 08.12 | Neli plaati, 8 referentsi; 4/5 sõltumatut kontrolli 1 mm piires, keskmine 0,443 mm, H1 1,239 mm |
+| Ruudustiku pinna Z | −156,86 mm, iminapa esmakontakt |
+| XIAO kaamerakomplekti lisamass | 10,62 g |
+| C920 kõrgus | u 50 cm ruudustiku kohal |
+| C920 pildi stabiilsus | 100% kiiruse seadistus, maksimaalne pildinihe 0,626 px; aku paigaldamine jäeti ohutuse tõttu välja |
+| XIAO toide | USB-C–USB-C kaabel monitorist; kaablid olid juba monitoride juures olemas |
 
-### Tagasiside
+**Tööfailid ja tõendid:** [paigutus](docs/layout.md), [mudelite register](docs/models.md), [kalibreerimine](docs/grid_reconciliation.md), [XY kontroll](docs/grid_verification.csv), [korduvpaigutuse katsetabel](docs/refit_test.csv), [katse kirjeldus](docs/refit_test.md), [nihutuskatse](docs/moved_holder_test.csv), [kaamerad ja toide](docs/camera_holder.md), [fotod](docs/images/), [100% katsevideo](docs/videos/webcam_stability_100percent_2026-12-08.mp4), [BOM](docs/bom.md), [arenduspäevik](../development-log.md).
 
+**Jaama varukoopia:** [MG400 Studio v20](../../MG400%20python%20apps/mg400_grid_website_v20/) sisaldab lõplikku kaheksapunkti kalibreerimist, hoidikuid ja salvestatud jadasid.
 
-### 05.12.2026 — füüsiline kalibreerimine ja proov
+Mõõtmiste meetodid, varasemad versioonid ning mõõtmata arvude põhjused on vastavates dokumentides. 10 × 2 katse erineb tööjuhendi 5 × 4 protokollist; kaamerakomplekti lisamass ei ole kogu tööriista mass. Edaspidi kasutame ruudustiku nelja plaadi eraldi kalibreerimist ning säilitame iga prindi lähte-, STL- ja 3MF-faili.
 
-Nelja punkti kalibreerimine MG400 Studios: sobitusjääk 0,58 mm, samm 42,19 × 41,69 mm; arvutatud alguspunkti nihe vana rakenduse suhtes −3,403 mm X ja +0,682 mm Y. Klaasi Z −151,1 mm. Pärast parandust õnnestusid 10/10 üleviimist I3 ja J3 vahel. [Mõõtepunktid ja arvutus](docs/grid_reconciliation.md). See ei asenda 5 × 4 refit-katset, sõltumatut kauge ruudu vea mõõtmist ega ruudustiku Z referentsi.
-
-### 05.12 — kaamerakinnituste täpsustus
-
-Meeskond kinnitas, et XIAO tööriistakaamera kinnitus on füüsiliselt tehtud. Saadud `Kamera holder.f3d`, `C920 Holder Only - Fit Test 2.f3d` ja uus `camera_holder_upper_complite.f3d`. Eelvaated näitavad klambrikujulist hoidikut, C920 sobivusproovi ja ülemist kinnitust koos ühenduspesaga. [Saadud mudelite register](../received_models_2026-12-05.md) kirjeldab sihtteid, kontrollsummasid ja GitHubi lisamise seisu. Vana samanimeline fail jääb alles. Täpset STL/3MF vastavust, kaamera toidet, kaalu, paigalduskõrgust ja vibratsiooni ei väideta mõõdetuks.
-
-
-### 06.12.2026 — 20 klaasitsüklit
-
-Kõik 20 tehtud tsüklit õnnestusid (10 ringi × 2 klaasi; operaatori kinnitus). Algne ülesanne nägi ette 5 × 4; kasutada oli ainult kaks klaasi. Esimesed kaks ringi 10%, kolmas 50%, ülejäänud kiirust ei kinnitatud eraldi. Pärast esimest ringi toimus restart. Vt [refit_test.md](docs/refit_test.md) ja [CSV](docs/refit_test.csv). Ei asenda sõltumatut XY/Z ega 42 mm nihutuskatset.
-
-
-**06.12.2026 — 42 mm nihutus:** sisend I2 → I3, tööjaam H2, väljund E2. Üks edukas tsükkel operaatori kinnitusel, ilma uue punkti õpetamiseta. [CSV](docs/moved_holder_test.csv). Arvutatud samm 41,689 mm, füüsiline mõõteviga kinnitamata.
-
-
-**06.12.2026 — sõltumatu E3 XY kontroll:** arvutatud (313,77; −21,63), käsitsi joondatud (315,28; −21,63), viga 1,51 mm. Üle 1 mm sihi. Atomi ja täiskomplekti hoidikute suunavad lehtrid kompenseerivad operaatori sõnul väikseid nihkeid; kompensatsioonivahemik mõõtmata. E3 ei tõenda õpetaja E+3 vastavust ega kaugeima ruudu viga. [Andmed](docs/grid_verification.csv).
-
-
-**08.12.2026 — lõplik kalibreerimine:** nelja plaadi 8 referentsiga kalibreerimine ühe globaalse afiinse mudeli asemel. Sõltumatud kontrollid: 4/5 1 mm piires, keskmine 0,443 mm; H1 1,239 mm. [Tulemused](docs/grid_reconciliation.md) ja [CSV](docs/grid_verification.csv). Kõigi ruutude alla 1 mm täpsus ei ole tõendatud; pinna Z kontaktreferents −156,86 mm (iminapa esmakontakt, kokku surumata).
-
-
-**08.12.2026 — kaamerakomplekti kaal:** operaatori kaalutud XIAO kaamerakomplekt 10,62 g (2,124% 500 g kogukoormuse piirist). Kaaluti lisatav komplekt eraldi, mitte kogu tööriista enne ja pärast. Algse tööriista massi, paigaldatud kogumassi ja koormusvaru ei mõõdetud; komplekti täpset osade loetelu ega kaalu mõõtemääramatust ei logitud. Varasem 15–25 g hinnang hõlmas ka kaablit; võrreldavus pole kinnitatud. [Kaamera dokumentatsioon](docs/camera_holder.md).
-
-
-**08.12.2026 — lauakaamera kõrgus:** Logitech C920 objektiivi keskpunkt on ruudustiku pinnast ligikaudu 50 cm (500 mm) kõrgusel. Operaatori ligikaudne mõõtmine; piisavalt pikka joonlauda ei olnud, täpsem mõõtemääramatus teadmata. Kogu ruudustiku nähtavus, roboti maksimaalne kõrgus, vibratsioon ja eemaldamise-järgse paigutuse korduvus vajavad eraldi kontrolli.
-
-
-
-
-08.12.2026 — lauakaamera stabiilsuskatse 100% kiiruse seadistusega: 1920 × 1080, 927 kaadrit, maksimaalne pildinihe 0,626 px. Aku paigaldamise etapp jäeti ohutuse tõttu välja. Operaator vähendas katse ajal autofookuse mõju. Tegelikku TCP kiirust ei logitud. Täpsem meetod ja tulemused kaamera dokumentatsioonis.
-
-
-**08.12.2026 — fototõendid:** operaator edastas kümme pilti, sh XIAO ja C920 kaameravaated, kinnitused, tööjaam, hoidikud ja kalibreerimishoidik. C920 tegelik 1280 × 720 ekraanipilt asendab varem ettevalmistatud videokaadri. Failid on üles laaditud kausta `3d-printing/lab2/docs/images/`; kõik kümme fotot on repos. Täpne loend kaamera dokumentatsioonis.
-
-
-**08.12.2026 — XIAO kaamera toide:** valiti USB-C–USB-C kaabel tööjaama monitori USB-C pesast. Lahendus on lihtne, sest kõigi labori monitoride juures oli USB-C–USB-C kaabel juba olemas ning eraldi kaablit ei olnud vaja otsida. Aku lisaks käe otsa massi ja vajaks laadimist; roboti tööriistapordist toitmine eeldaks pinge ja ühenduse sobivuse kontrolli ning vajadusel pingemuundurit. Need on alternatiivide tehnilised puudused, mitte eraldi tehtud võrdluskatsed. Kaamera töötab valitud toitega; kaabli kinnituse, tõmbetõkke, lõtku ja kogu liikumisulatuse kontrolli ei ole eraldi kinnitatud. [Kaamera dokumentatsioon](docs/camera_holder.md).

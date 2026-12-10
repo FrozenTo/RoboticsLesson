@@ -4,4 +4,7 @@
 
 03.10.2026 [Nutilahenduste päevik](../../../Nutilahendused/development-log.md): Atom saatis PRINT=K, IK ja pen-up eelkatse läbis, MG400 joonistas 20 mm K; pärast rajaparandust PRINT=M, 8-segmendiline pen-up katse, MG400 joonistas 20 mm M. See kinnitab roboti joonistamist, mitte konkreetse prinditud hoidiku versiooni ega mõõdetud 20 mm tähe tegelikku mõõtu. Paberikontakti Z=-198 mm ja tõstetud Z=-188 mm vahe 10 mm on programmeeritud liikumine, mitte vedru käik.
 
-Miks mõõtmata: hoidiku Z-järeleandmist ega robotile kinnitatud hoidiku fotot ei salvestatud. Mida näitaks: kui suure Z-vea saab kompenseerida ilma liigse kontaktjõuta. Mida teame: joonistamise päevik ja kaks STL-versiooni; tegelik käik jääb kinnitamata. Enne uut hoidikut või liikumist kalibreerida Z kohapeal, väike kiirus ja hädastopp.
+Miks mõõtmata: hoidiku Z-järeleandmist ei mõõdetud. Mida näitaks: kui suure Z-vea saab kompenseerida ilma liigse kontaktjõuta. Mida teame: joonistamise päevik ja kaks STL-versiooni; tegelik käik jääb kinnitamata. Enne uut hoidikut või liikumist kalibreerida Z kohapeal, väike kiirus ja hädastopp.
+
+
+**10.12.2026 — foto:** MG400 flantsi külge paigaldatud must pastakahoidik ja kollane pastakas paberil (operaatori foto `pen_holder_mg400_2026-12-10.webp`). Foto näitab paigaldust; hoidiku versiooni ega vedrukäiku ei määrata pildi järgi.
