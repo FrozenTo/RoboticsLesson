@@ -1,0 +1,283 @@
+{
+  "holders": [
+    {
+      "anchor": "A2",
+      "corrections": {},
+      "id": "6229dbb8-f93c-4852-8132-6efada15fc0c",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "calibration"
+    },
+    {
+      "anchor": "A5",
+      "corrections": {},
+      "id": "520be13d-6e04-4dbe-a37f-ea4d239baee9",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "calibration"
+    },
+    {
+      "anchor": "J5",
+      "corrections": {},
+      "id": "550e5012-24d8-4b61-a248-a93b87af3066",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "calibration"
+    },
+    {
+      "anchor": "C2",
+      "corrections": {},
+      "id": "6dea2376-8e4c-43f3-afe4-138e33295ac8",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "calibration"
+    },
+    {
+      "anchor": "H4",
+      "corrections": {},
+      "id": "e0956bb3-677c-467d-9e39-6d0c13762123",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "calibration"
+    },
+    {
+      "anchor": "I2",
+      "corrections": {},
+      "id": "bfa6df8f-bbd8-4f98-a87a-f8f0f7ed6ba7",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "glass"
+    },
+    {
+      "anchor": "G2",
+      "corrections": {},
+      "id": "fefd087c-bf35-494c-a3cc-113afc2f90d9",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "atom"
+    },
+    {
+      "anchor": "E2",
+      "corrections": {},
+      "id": "04844d39-68c9-4b6e-8e5d-1f769cdb007d",
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "rotation": 0,
+      "type": "battery"
+    },
+    {
+      "id": "08580676-f0e2-4669-a451-f3ec0db59c1b",
+      "type": "calibration",
+      "anchor": "H1",
+      "rotation": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "corrections": {}
+    },
+    {
+      "id": "9b3bdad4-327d-43d3-b394-08d6d9c2cd96",
+      "type": "calibration",
+      "anchor": "C4",
+      "rotation": 0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "corrections": {}
+    }
+  ],
+  "legacy_enabled": false,
+  "revision": 12,
+  "templates": {
+    "atom": {
+      "name": "Atom holder",
+      "pick": {
+        "preset": "atom",
+        "z": null
+      },
+      "place": {
+        "preset": "atom",
+        "z": null
+      },
+      "pockets": {
+        "BL": {
+          "pick": [
+            -20.875,
+            -20.875
+          ],
+          "place": [
+            -20.875,
+            -20.875
+          ]
+        },
+        "BR": {
+          "pick": [
+            20.875,
+            -20.875
+          ],
+          "place": [
+            20.875,
+            -20.875
+          ]
+        },
+        "TL": {
+          "pick": [
+            -20.875,
+            20.875
+          ],
+          "place": [
+            -20.875,
+            20.875
+          ]
+        },
+        "TR": {
+          "pick": [
+            20.875,
+            20.875
+          ],
+          "place": [
+            20.875,
+            20.875
+          ]
+        }
+      },
+      "press": false,
+      "verified": true
+    },
+    "battery": {
+      "name": "Battery holder",
+      "pick": {
+        "preset": "full_pick",
+        "z": null
+      },
+      "place": {
+        "preset": "full_place",
+        "z": null
+      },
+      "pockets": {
+        "BL": {
+          "pick": [
+            -21.0,
+            -21.0
+          ],
+          "place": [
+            -21.0,
+            -21.0
+          ]
+        },
+        "BR": {
+          "pick": [
+            21.0,
+            -21.0
+          ],
+          "place": [
+            21.0,
+            -21.0
+          ]
+        },
+        "TL": {
+          "pick": [
+            -21.0,
+            21.0
+          ],
+          "place": [
+            -21.0,
+            21.0
+          ]
+        },
+        "TR": {
+          "pick": [
+            21.0,
+            21.0
+          ],
+          "place": [
+            21.0,
+            21.0
+          ]
+        }
+      },
+      "press": true,
+      "verified": true
+    },
+    "glass": {
+      "name": "Glass holder",
+      "pick": {
+        "preset": "glass",
+        "z": null
+      },
+      "place": {
+        "preset": "glass",
+        "z": null
+      },
+      "pockets": {
+        "BL": {
+          "pick": [
+            -21.0,
+            -21.0
+          ],
+          "place": [
+            -21.0,
+            -21.0
+          ]
+        },
+        "BR": {
+          "pick": [
+            21.0,
+            -21.0
+          ],
+          "place": [
+            21.0,
+            -21.0
+          ]
+        },
+        "TL": {
+          "pick": [
+            -21.0,
+            21.0
+          ],
+          "place": [
+            -21.0,
+            21.0
+          ]
+        },
+        "TR": {
+          "pick": [
+            21.0,
+            21.0
+          ],
+          "place": [
+            21.0,
+            21.0
+          ]
+        }
+      },
+      "press": false,
+      "verified": true
+    }
+  }
+}

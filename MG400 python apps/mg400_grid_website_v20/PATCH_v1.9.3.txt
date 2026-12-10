@@ -1,0 +1,26 @@
+MG400 Studio v1.9.3 — readiness and recovery fix
+Based on the user's actual installed v1.9.2 archive.
+
+Install: stop the server while stationary, extract the complete ZIP into a new
+folder (or extract the optional patch over the installed v1.9.2 folder), restart
+START_WEBSITE.bat, then refresh with Ctrl+F5. All saved configuration and cell
+data from the submitted archive are preserved in the full ZIP; the patch does
+not include data files.
+
+Readiness: fresh feedback mode 5, no busy/stopping/recovery latch. Enable/recover
+available in modes 4, 5 and 9; explicitly clears errors and waits for mode 4/5
+before sending EnableRobot if needed. No position stability or velocity threshold
+blocks either control. The position-stable field remains for diagnostics only.
+Movement completion still requires fresh mode 5 feedback within configured
+XYZ/R target tolerances over at least 0.2 s, resetting the dwell after a gap
+of more than 0.75 s. These are software checks, not safety-rated functions.
+No automatic enable or movement on startup. STOP cancellation and duplicate
+rejection retained. No change to physical paths or configured speed.
+
+Before hardware tests: keep the physical E-stop accessible, clear the fixture,
+set speed to 10% and Apply. Test Enable, Move above on a known reachable cell,
+then STOP and recovery. Do not start a transfer until these checks pass.
+If blocked, copy /api/state (includes readiness_reason and position_stable).
+
+Offline: 22 unittest tests passed, Python compilation and JS syntax checks passed.
+Flask not installed in test runtime; full HTTP/hardware behavior not verified.

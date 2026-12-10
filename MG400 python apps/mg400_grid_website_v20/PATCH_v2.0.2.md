@@ -1,0 +1,9 @@
+# MG400 Studio v2.0.2 — shared holder and cell editor
+
+Apply to v2.0.1 by extracting into the application folder, replacing files, restarting the server and refreshing the browser (Ctrl+F5). Back up your working folder first. This patch contains no JSON configuration or model replacements.
+
+- Calibration and Layout now display the same live holder-template editor and instance corrections, not separate copies. Choosing a pocket automatically selects its capture position. Save from either tab. Manual relative jog is available during a draft, provided normal robot readiness conditions are met; ordinary tasks are still disabled until the draft is saved/discarded.
+- The Operation grid displays assigned candidate presets even when the template has not yet been physically verified. Verify the three template types once after checking their real pocket positions and heights, then save. Unverified templates still cannot pick/place.
+- In Layout use Edit individual cells to edit uncovered cells using the same legacy editor as Calibration. In holder-only mode old values remain editable but inactive. Covered cells show previous settings as reference only, not automatic overrides of the holder geometry. To activate old assignments on uncovered cells, explicitly enable the legacy checkbox in Layout and save, only if the physical setup matches.
+- Existing corner calibration, cell settings, sequences, holder definitions and models are not replaced. No motion routing, speed limits or recovery backend changes.
+- Tests: all 52 offline Python tests passed on the uploaded v2.0.1 copy, including four added cases for legacy data and pending presets. JavaScript syntax checked. Browser exercised through injected mocked API responses (not live Flask): shared editor, selected pocket, draft preservation, manual jog availability, verification, hidden legacy edits; only configuration POSTs sent. Physical robot and full Flask integration not tested.

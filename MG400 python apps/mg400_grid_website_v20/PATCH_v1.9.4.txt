@@ -1,0 +1,39 @@
+MG400 Studio v1.9.4 — update for v1.9.3
+
+INSTALL (preserves your actual local configuration)
+1. Finish any active operation and leave the robot physically stationary.
+2. Close the Python server and make a backup of your current v1.9.3 folder.
+3. Extract this ZIP directly INTO the current folder containing server.py.
+   Replace the matching files. The archive intentionally contains no config.json,
+   data/cells.json, or data/sequences.json. Keep your existing JSON files.
+4. Start START_WEBSITE.bat; refresh the browser with Ctrl+F5.
+5. With a clear fixture and physical E-stop available, select 5% or 10% and
+   wait for Last sent to confirm the command before testing movement.
+
+CHANGES
+- Speed slider applies automatically on release or after brief keyboard debounce.
+  Presets: 1, 5, 10, 20, 50%. While a task is active, the change waits in the
+  browser until the controller is enabled/idle, no task is active and recovery
+  is complete. Pending changes are not persisted until acknowledged. A failed
+  speed request can be retried or replaced by another selection.
+- Last sent means the controller acknowledged the last SpeedFactor command;
+  it is not a measurement of actual TCP speed. Approach caps and jog speed
+  never exceed the saved main speed. New pickup/placement caps default to 100%
+  (old ordinary speed behavior); optionally lower them in Settings.
+- Completion still requires fresh actual XYZ/R within tolerance and mode 5.
+  Timeout baseline is scaled by 100 / commanded speed, capped at 1800 s unless
+  baseline is higher. Lack of measurable progress for 12–45 s (depending on
+  speed) still aborts. These are software heuristics, not certified safety limits.
+- Configure from Operation via button or right click; named presets, custom Z,
+  unassign, advanced options. Calibration cell selection loads automatically;
+  edits stay in local drafts until saved. Batch saves only edited fields.
+- Logs include target, start/final pose/joints, speed and command replies on
+  failed/cancelled movement; GetErrorID is attempted after a fault stop request
+  (availability and preservation of alarm data depend on firmware).
+- Existing grid alignment, movement routing, recovery logic, cameras and
+  assembly sequence behavior retained. No new CAD/3D features.
+
+VERIFICATION
+30 offline Python tests passed on original v1.9.3 data, JS syntax and Python
+compilation passed; browser tests of mock API with bundled JS passed. No
+physical MG400, Flask HTTP integration, live cameras or Windows startup tested.

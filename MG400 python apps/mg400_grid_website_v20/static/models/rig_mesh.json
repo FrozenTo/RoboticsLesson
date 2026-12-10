@@ -1,0 +1,482 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "name": "2204132100_1:1",
+      "robot": true,
+      "bounds": [
+        -95.0,
+        -95.0,
+        -0.0,
+        95.0,
+        95.0,
+        113.0
+      ],
+      "vertexOffset": 0,
+      "vertexCount": 12173,
+      "indexOffset": 146076,
+      "indexCount": 43272,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "J2_J3_1:1",
+      "robot": true,
+      "bounds": [
+        -79.0,
+        -79.0,
+        109.0,
+        81.0,
+        75.5,
+        261.0
+      ],
+      "vertexOffset": 319164,
+      "vertexCount": 47498,
+      "indexOffset": 889140,
+      "indexCount": 162693,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2205006400-20210110001_8:1",
+      "robot": true,
+      "bounds": [
+        -9.529,
+        -30.5,
+        240.499,
+        36.471,
+        30.5,
+        435.501
+      ],
+      "vertexOffset": 1539912,
+      "vertexCount": 48190,
+      "indexOffset": 2118192,
+      "indexCount": 206826,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2205006300202101160001_10:1",
+      "robot": true,
+      "bounds": [
+        -58.621,
+        -40.725,
+        205.039,
+        -18.5,
+        35.775,
+        413.001
+      ],
+      "vertexOffset": 2945496,
+      "vertexCount": 54960,
+      "indexOffset": 3605016,
+      "indexCount": 260337,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2205006600--2021010001_9:1",
+      "robot": true,
+      "bounds": [
+        -77.425,
+        9.0,
+        393.0,
+        10.471,
+        24.0,
+        458.0
+      ],
+      "vertexOffset": 4646364,
+      "vertexCount": 22644,
+      "indexOffset": 4918092,
+      "indexCount": 103086,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2205006700--2021010001_12:1",
+      "robot": true,
+      "bounds": [
+        -77.425,
+        -24.0,
+        393.0,
+        10.471,
+        -9.0,
+        458.0
+      ],
+      "vertexOffset": 5330436,
+      "vertexCount": 21697,
+      "indexOffset": 5590800,
+      "indexCount": 98808,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2205006900-20210110001_4:1",
+      "robot": true,
+      "bounds": [
+        -223.482,
+        -9.0,
+        389.0,
+        9.483,
+        9.0,
+        412.982
+      ],
+      "vertexOffset": 5986032,
+      "vertexCount": 14595,
+      "indexOffset": 6161172,
+      "indexCount": 65766,
+      "color": "#8c969f"
+    },
+    {
+      "name": "=>[0:1:1:11]",
+      "robot": true,
+      "bounds": [
+        -2.995,
+        3.16,
+        398.25,
+        11.995,
+        7.0,
+        411.5
+      ],
+      "vertexOffset": 6424236,
+      "vertexCount": 882,
+      "indexOffset": 6434820,
+      "indexCount": 2628,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "=>[0:1:1:12]",
+      "robot": true,
+      "bounds": [
+        -5.5,
+        -1.5,
+        219.0,
+        14.5,
+        9.0,
+        413.0
+      ],
+      "vertexOffset": 6445332,
+      "vertexCount": 3526,
+      "indexOffset": 6487644,
+      "indexCount": 10392,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2204159500_22:1",
+      "robot": true,
+      "bounds": [
+        -48.5,
+        -3.725,
+        218.0,
+        13.5,
+        6.775,
+        238.0
+      ],
+      "vertexOffset": 6529212,
+      "vertexCount": 3170,
+      "indexOffset": 6567252,
+      "indexCount": 9432,
+      "color": "#8c969f"
+    },
+    {
+      "name": "2205007000-20210110001_5:1",
+      "robot": true,
+      "bounds": [
+        -252.425,
+        -25.0,
+        416.471,
+        -57.424,
+        25.0,
+        456.972
+      ],
+      "vertexOffset": 6604980,
+      "vertexCount": 55887,
+      "indexOffset": 7275624,
+      "indexCount": 246264,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2205006800-20210110001_17:1",
+      "robot": true,
+      "bounds": [
+        -300.0,
+        -22.0,
+        362.0,
+        -202.5,
+        22.0,
+        448.472
+      ],
+      "vertexOffset": 8260680,
+      "vertexCount": 31073,
+      "indexOffset": 8633556,
+      "indexCount": 131184,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "J4_MOTOR_1:1",
+      "robot": true,
+      "bounds": [
+        -299.5,
+        -20.0,
+        349.001,
+        -259.5,
+        20.0,
+        434.001
+      ],
+      "vertexOffset": 9158292,
+      "vertexCount": 4984,
+      "indexOffset": 9218100,
+      "indexCount": 19428,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "2206058300-1:1",
+      "robot": true,
+      "bounds": [
+        -301.5,
+        -22.0,
+        362.001,
+        -257.5,
+        22.0,
+        443.001
+      ],
+      "vertexOffset": 9295812,
+      "vertexCount": 7444,
+      "indexOffset": 9385140,
+      "indexCount": 31956,
+      "color": "#d9dce1"
+    },
+    {
+      "name": "nest_back (1):1",
+      "robot": false,
+      "bounds": [
+        0.0,
+        -126.712,
+        -16.721,
+        128.5,
+        126.712,
+        7.279
+      ],
+      "vertexOffset": 9512964,
+      "vertexCount": 1803,
+      "indexOffset": 9534600,
+      "indexCount": 4590,
+      "color": "#e6e5df"
+    },
+    {
+      "name": "nest_front (1):1",
+      "robot": false,
+      "bounds": [
+        -128.5,
+        -126.712,
+        -16.721,
+        0.0,
+        126.712,
+        7.279
+      ],
+      "vertexOffset": 9552960,
+      "vertexCount": 1803,
+      "indexOffset": 9574596,
+      "indexCount": 4590,
+      "color": "#e6e5df"
+    },
+    {
+      "name": "grid_pos_0:1",
+      "robot": false,
+      "bounds": [
+        -286.5,
+        0.0,
+        -16.721,
+        -118.5,
+        210.0,
+        7.279
+      ],
+      "vertexOffset": 9592956,
+      "vertexCount": 20336,
+      "indexOffset": 9836988,
+      "indexCount": 63840,
+      "color": "#e8e7e1"
+    },
+    {
+      "name": "=>[0:1:1:22]_0",
+      "robot": false,
+      "bounds": [
+        -286.5,
+        -210.0,
+        -16.721,
+        -118.5,
+        0.0,
+        7.279
+      ],
+      "vertexOffset": 10092348,
+      "vertexCount": 20336,
+      "indexOffset": 10336380,
+      "indexCount": 63840,
+      "color": "#33383d"
+    },
+    {
+      "name": "=>[0:1:1:22]_1",
+      "robot": false,
+      "bounds": [
+        -412.5,
+        0.0,
+        -16.721,
+        -286.5,
+        210.0,
+        7.279
+      ],
+      "vertexOffset": 10591740,
+      "vertexCount": 15348,
+      "indexOffset": 10775916,
+      "indexCount": 48084,
+      "color": "#33383d"
+    },
+    {
+      "name": "=>[0:1:1:22]_2",
+      "robot": false,
+      "bounds": [
+        -412.5,
+        -210.0,
+        -16.721,
+        -286.5,
+        0.0,
+        7.279
+      ],
+      "vertexOffset": 10968252,
+      "vertexCount": 15348,
+      "indexOffset": 11152428,
+      "indexCount": 48084,
+      "color": "#e8e7e1"
+    },
+    {
+      "name": "=>[0:1:1:22]_3",
+      "robot": false,
+      "bounds": [
+        -521.5,
+        102.512,
+        -15.121,
+        148.5,
+        118.512,
+        0.879
+      ],
+      "vertexOffset": 11344764,
+      "vertexCount": 282,
+      "indexOffset": 11348148,
+      "indexCount": 828,
+      "color": "#9da6ac"
+    },
+    {
+      "name": "=>[0:1:1:22]_4",
+      "robot": false,
+      "bounds": [
+        -521.5,
+        -118.512,
+        -15.121,
+        148.5,
+        -102.512,
+        0.879
+      ],
+      "vertexOffset": 11351460,
+      "vertexCount": 282,
+      "indexOffset": 11354844,
+      "indexCount": 828,
+      "color": "#9da6ac"
+    },
+    {
+      "name": "=>[0:1:1:22]_5",
+      "robot": false,
+      "bounds": [
+        118.5,
+        98.312,
+        -46.721,
+        168.5,
+        122.712,
+        5.279
+      ],
+      "vertexOffset": 11358156,
+      "vertexCount": 60,
+      "indexOffset": 11358876,
+      "indexCount": 108,
+      "color": "#e6e5df"
+    },
+    {
+      "name": "=>[0:1:1:22]_6",
+      "robot": false,
+      "bounds": [
+        118.5,
+        -122.712,
+        -46.721,
+        168.5,
+        -98.312,
+        5.279
+      ],
+      "vertexOffset": 11359308,
+      "vertexCount": 60,
+      "indexOffset": 11360028,
+      "indexCount": 108,
+      "color": "#e6e5df"
+    },
+    {
+      "name": "=>[0:1:1:22]_7",
+      "robot": false,
+      "bounds": [
+        -541.5,
+        98.312,
+        -46.721,
+        -491.5,
+        122.712,
+        5.279
+      ],
+      "vertexOffset": 11360460,
+      "vertexCount": 60,
+      "indexOffset": 11361180,
+      "indexCount": 108,
+      "color": "#e6e5df"
+    },
+    {
+      "name": "=>[0:1:1:22]_8",
+      "robot": false,
+      "bounds": [
+        -541.5,
+        -122.712,
+        -46.721,
+        -491.5,
+        -98.312,
+        5.279
+      ],
+      "vertexOffset": 11361612,
+      "vertexCount": 60,
+      "indexOffset": 11362332,
+      "indexCount": 108,
+      "color": "#e6e5df"
+    },
+    {
+      "name": "=>[0:1:1:22]_9",
+      "robot": false,
+      "bounds": [
+        -210.5,
+        -35.0,
+        -15.121,
+        -194.5,
+        35.0,
+        0.879
+      ],
+      "vertexOffset": 11362764,
+      "vertexCount": 282,
+      "indexOffset": 11366148,
+      "indexCount": 828,
+      "color": "#9da6ac"
+    },
+    {
+      "name": "=>[0:1:1:22]_10",
+      "robot": false,
+      "bounds": [
+        -357.5,
+        -35.0,
+        -15.121,
+        -341.5,
+        35.0,
+        0.879
+      ],
+      "vertexOffset": 11369460,
+      "vertexCount": 282,
+      "indexOffset": 11372844,
+      "indexCount": 828,
+      "color": "#9da6ac"
+    }
+  ],
+  "source": "MG 400 rakis.step"
+}

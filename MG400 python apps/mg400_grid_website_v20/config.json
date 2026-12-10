@@ -1,0 +1,198 @@
+{
+  "robot_ip": "192.168.1.6",
+  "dashboard_port": 29999.0,
+  "motion_port": 30003.0,
+  "speed_factor": 100.0,
+  "safe_z": -50.0,
+  "grid_pitch": 42.0,
+  "grid_x_row1": 401.19125,
+  "grid_y_colA": -191.1925,
+  "camera_stream_url": "http://192.168.4.1",
+  "camera_snapshot_url": "http://192.168.4.1/capture",
+  "suction_do": 2,
+  "blow_do": 1,
+  "blow_seconds": 0.5,
+  "pick_settle_seconds": 0.35,
+  "place_settle_seconds": 0.2,
+  "pose_tolerance_mm": 1.0,
+  "move_timeout_seconds": 20.0,
+  "usb_camera_index": 1.0,
+  "usb_camera_width": 1280.0,
+  "usb_camera_height": 720.0,
+  "usb_camera_fps": 15.0,
+  "assembly_z_glass": -151.1,
+  "assembly_z_atom_glass": -140.2,
+  "assembly_z_full": -122.92,
+  "assembly_r": -50.18,
+  "assembly_z_full_pick": -122.0,
+  "assembly_z_full_place": -124.15,
+  "feedback_port": 30004.0,
+  "press_speed_factor": 20.0,
+  "jog_speed_factor": 10.0,
+  "rotation_tolerance_deg": 2.0,
+  "stop_command": "ResetRobot()",
+  "grid_calibration": {
+    "origin": [
+      397.38525000000004,
+      -190.121
+    ],
+    "column": [
+      -0.0009444444444410591,
+      42.3138888888889
+    ],
+    "row": [
+      -41.8065,
+      -0.03800000000000144
+    ],
+    "points": {
+      "A2": [
+        355.698,
+        -189.459
+      ],
+      "J2": [
+        355.451,
+        189.966
+      ],
+      "A5": [
+        230.04,
+        -190.973
+      ],
+      "J5": [
+        230.27,
+        191.252
+      ]
+    },
+    "residual_mm": {
+      "A2": 0.71,
+      "J2": 0.71,
+      "A5": 0.71,
+      "J5": 0.71
+    },
+    "pitch_mm": [
+      42.31388889942888,
+      41.80651727003817
+    ]
+  },
+  "pickup_speed_factor": 100.0,
+  "placement_speed_factor": 100.0,
+  "tile_calibration": {
+    "tiles": {
+      "near_left": {
+        "origin": [
+          399.57864705882355,
+          -190.6885882352941
+        ],
+        "column": [
+          0.01764705882353008,
+          42.45341176470588
+        ],
+        "row": [
+          -42.45341176470588,
+          0.01764705882353008
+        ],
+        "pitch_mm": 42.453415432475545,
+        "angle_deg": 0.023816741485351005,
+        "references": [
+          "A5",
+          "E4"
+        ]
+      },
+      "near_right": {
+        "origin": [
+          400.35052941176474,
+          -189.8848823529412
+        ],
+        "column": [
+          -0.1053529411764704,
+          42.40058823529412
+        ],
+        "row": [
+          -42.40058823529412,
+          -0.1053529411764704
+        ],
+        "pitch_mm": 42.40071912056654,
+        "angle_deg": -0.1423628000884488,
+        "references": [
+          "J5",
+          "F4"
+        ]
+      },
+      "far_left": {
+        "origin": [
+          397.49976470588234,
+          -189.8989411764706
+        ],
+        "column": [
+          0.34394117647058536,
+          41.98576470588235
+        ],
+        "row": [
+          -41.98576470588235,
+          0.34394117647058536
+        ],
+        "pitch_mm": 41.98717343988028,
+        "angle_deg": 0.46934805546650366,
+        "references": [
+          "A2",
+          "E3"
+        ]
+      },
+      "far_right": {
+        "origin": [
+          401.16382352941184,
+          -188.06629411764703
+        ],
+        "column": [
+          -0.41429411764706586,
+          42.07917647058824
+        ],
+        "row": [
+          -42.07917647058824,
+          -0.41429411764706586
+        ],
+        "pitch_mm": 42.08121590518534,
+        "angle_deg": -0.5640922531662469,
+        "references": [
+          "J2",
+          "F3"
+        ]
+      }
+    },
+    "points": {
+      "A5": [
+        229.765,
+        -190.618
+      ],
+      "E4": [
+        272.289,
+        -20.822
+      ],
+      "J5": [
+        229.8,
+        191.299
+      ],
+      "F4": [
+        272.622,
+        21.802
+      ],
+      "A2": [
+        355.514,
+        -189.555
+      ],
+      "E3": [
+        314.904,
+        -21.268
+      ],
+      "J2": [
+        355.356,
+        190.232
+      ],
+      "F3": [
+        314.934,
+        21.501
+      ]
+    },
+    "method": "two_point_similarity"
+  },
+  "grid_calibration_mode": "tiles"
+}

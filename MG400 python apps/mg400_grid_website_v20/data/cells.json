@@ -1,0 +1,260 @@
+{
+  "A1": {
+    "blocked": true,
+    "label": "",
+    "pick_z": null,
+    "place_z": null
+  },
+  "B1": {
+    "blocked": true,
+    "label": "",
+    "pick_z": null,
+    "place_z": null
+  },
+  "I1": {
+    "blocked": true,
+    "label": "",
+    "pick_z": null,
+    "place_z": null
+  },
+  "J1": {
+    "blocked": true,
+    "label": "",
+    "pick_z": null,
+    "place_z": null
+  },
+  "H2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -140.59,
+    "place_z": -140.59,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "F2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "I2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -150.949,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "I3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -150.21,
+    "place_z": -150.21
+  },
+  "I4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": null,
+    "place_z": -150.21
+  },
+  "J2": {
+    "blocked": false,
+    "label": "",
+    "role": "Glass input",
+    "pick_z": -151.118,
+    "place_z": -150.21,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "A2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -150.21,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "A5": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -151.1,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "J5": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -150.21,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "G2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -140.59,
+    "place_z": null,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "E2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "D2": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -126.5,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "B4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "C4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "H3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -140.59,
+    "place_z": -140.59,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "G3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -140.59,
+    "place_z": -140.59,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "F3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -122.92,
+    "place_z": -125.52,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": true
+  },
+  "J3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -151.1,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "D4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -151.1,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "A4": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": null,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "E3": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": -151.1,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  },
+  "H1": {
+    "blocked": false,
+    "label": "",
+    "role": "",
+    "pick_z": null,
+    "place_z": -151.1,
+    "dx": 0.0,
+    "dy": 0.0,
+    "r": null,
+    "press": false
+  }
+}
