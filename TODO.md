@@ -62,8 +62,8 @@
 - [ ] Decide and justify whether the solenoid valve lives on the robot arm or on the table.
 
 ### 2. Valve Mount
-- [ ] Print and assemble `Solenoidklapi kinnitus.f3z` (bolts compressing layers, hose locked with toothpick + sealed with silicone, no kinks).
-- [ ] Mount to system (Gridfinity table holder or tool head) and measure valve coil temperature after 10 minutes powered on.
+- [x] Solenoid valve mount v4 (mount, washers, combined assembly) and 42 mm Gridfinity holder STL + G-code files uploaded to [`3d-printing/lab3/models/`](3d-printing/lab3/models/).
+- [ ] Assemble & seal valve mount (`Solenoidklapi kinnitus.f3z`, bolts compressing layers, hose locked + silicone-sealed, no kinks), export `.f3d`/`.f3z` + `.3mf`, and measure valve coil temperature after 10 minutes powered on.
 
 ### 3. Combined Tool Head (`docs/tool_offsets.md`)
 - [ ] Design parametric tool mount in Fusion holding suction cup, syringe, UV LED, and camera together; run joint motion study across all workstations/holders.
@@ -88,11 +88,11 @@
 ## D. Remaining for Data Acquisition Lab 3 (`data-acquisition-lab3`) — Drop & IRQ
 
 ### 1. Valve & Hardware-Timer Pulse
-- [ ] Wire 3/2 solenoid valve via M5Stack Mini 3A Relay Unit with **flyback diode** across coil; measure & verify unpowered state vents syringe to air and disconnects pump.
-- [ ] Capture oscilloscope plots of coil turn-off spike **without vs with flyback diode** (10× probe).
-- [ ] Verify hardware-timer pulse on Atom (`esp_timer`): compare commanded vs oscilloscope-measured pulse width on GPIO pin and valve coil across **5 pulse lengths**; measure relay on/off delay, bounce, and calculate contact lifetime in days from datasheet.
-- [ ] Verify UV LED switches on Atom command and **always turns off automatically** via hardware timer (test on oscilloscope pin if LED hasn't arrived yet).
-- [ ] Choose and justify pressure sensor placement in the pneumatic line.
+- [x] **Electrical dry test (`06.12.2026`):** Crouzet 81519 (`24 V / 1 W`, `37 mA` pulse, `0 mA` idle, flyback diode soldered) + M5Stack Mini 3A Relay Unit (`COM–NC` closed / `COM–NO` open unpowered) switched from AtomS3R `GPIO2` ([`Data-Aq/lab3/docs/session_2026-12-06.md`](Data-Aq/lab3/docs/session_2026-12-06.md)).
+- [x] **Hardware-timer pulse & relay timing (`06.12.2026`):** `50, 60, 70, 80, 100 ms × 10` (`50/50` nominal on FNIRSI-1013D scope), relay on/off delay **`2.6 ms / 2.6 ms`**, contact bounce **`508 µs`** ([`Data-Aq/lab3/docs/relay_pulse_test_2026-12-06.md`](Data-Aq/lab3/docs/relay_pulse_test_2026-12-06.md), [`relay_pulse_summary_2026-12-06.csv`](Data-Aq/lab3/data/relay_pulse_summary_2026-12-06.csv)).
+- [ ] Verify pneumatic 3/2 unpowered safe state (vents syringe to air, disconnects pump) and confirm pressure drop when valve closes; choose & justify pressure sensor placement.
+- [ ] Record individual oscilloscope pulse readings (mean & std), calculate relay contact lifetime from datasheet, and capture coil turn-off spike **without vs with flyback diode** (10× probe).
+- [ ] Verify UV LED driver switching & automatic hardware-timer shutoff (with eye protection & light shield).
 
 ### 2. Drop Size & Recipe (`data/drops.csv`, `data/placement.csv`, `docs/recipe.md`)
 - [ ] Print light-colored PLA drop plate with scale grid + glass spacers; dispense **≥ 5 pulse lengths × 10 drops each** (keep pulses > 100 ms), cure, photograph with tool camera, measure area/volume from pixels, and save each drop's 100 Hz pressure curve → `data/drops.csv`.
