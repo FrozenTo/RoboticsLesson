@@ -12,7 +12,9 @@
 - [x] Väljast test (VPN väljas + suletud pordid `8765/30003/8080` dropletil filtreeritud): [`docs/vpn_setup.md`](docs/vpn_setup.md).
 - [x] Üks marsruut meelega katki tehtud (ennustus vs tulemus — `narva3-wg` välja lülitatud `06.12.2026`, LAN ja internet töötasid, VPN tunnel langes `100%` kaoga ja taastus kohe): [`docs/routing.md`](docs/routing.md).
 - [x] Latentsus mõõdetud (`10.12.2026`): 30 päringut LAN-is (`min=3,2 / avg=10,5 / max=29,6 ms`, [`data/latency_lan.csv`](data/latency_lan.csv)) vs 30 läbi WireGuard VPN-i (`min=62,1 / avg=113,9 / max=1131,9 ms`, [`data/latency_vpn.csv`](data/latency_vpn.csv)).
-- [x] Kaamera läbi tunneli (`10.12.2026`): USB veebikaamera (`1280×720` MJPEG) LAN-is `6,54 FPS / 4879 kbps` vs läbi WireGuard VPN-i `6,47 FPS / 4846 kbps` ([`src/measure_cameras.py`](src/measure_cameras.py)). *(XIAO WiFi kaamera ei olnud 10.12.2026 laual ühendatud; mõõteskript toetab mõlemat voogu.)*
+- [x] Mõlemad kaamerad läbi tunneli (`10.12.2026`, [`src/measure_cameras.py`](src/measure_cameras.py)):
+  - **USB veebikaamera (`1280×720` MJPEG):** LAN `6,54 FPS / 4879 kbps` vs WireGuard VPN `6,47 FPS / 4846 kbps`, kaadri viide VPN-is `145,6 ms` (`85 KB`).
+  - **XIAO WiFi kaamera (`320×240` QVGA MJPEG, `asus_28`):** LAN `27,66 FPS / 1264 kbps` vs WireGuard VPN `27,09 FPS / 1618 kbps`, kaadri viide VPN-is `99,2 ms` (`7,4 KB`).
 - [x] Ühenduse katkemine keset liigutust (`10.12.2026`): [`src/disconnect_watchdog.py`](src/disconnect_watchdog.py) testitud **3/3 korda** päris MG400 `transfer`-liikumise ajal (`busy=True`), telefonist VPN välja → automaatne `POST /api/robot/stop` (`HTTP 200`): reaktsiooniajad **`1343 ms`**, **`1906 ms`**, **`1860 ms`** (keskmine `1703 ms`).
 - [x] Tunneli logi 48 tundi dropleti poolt: [`data/tunnel_48h.csv`](data/tunnel_48h.csv) (`35 482` näitu / `98,56 h` kokku; esimesed 48 h `2026-12-06T07:57Z` → `2026-12-08T07:57Z`: **`98,28%`** kättesaadavus, RTT `27,0 / 29,1 / 114,0 ms`, `36` katkestust, pikim `42,8 min` automaatse taastumisega).
 - [x] Labori 2 ohutuskokkulepe otsejuhtimise jaoks täiendatud: [`docs/safety_agreement.md`](docs/safety_agreement.md).

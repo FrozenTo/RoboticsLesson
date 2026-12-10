@@ -35,7 +35,8 @@
 |---|---|---|
 | **LAN latentsus (30× HTTP 200)** | `min=3,2 / avg=10,5 / max=29,6 ms` | [`data/latency_lan.csv`](data/latency_lan.csv) |
 | **VPN latentsus (30× HTTP 200)** | `min=62,1 / avg=113,9 / max=1131,9 ms` | [`data/latency_vpn.csv`](data/latency_vpn.csv) |
-| **USB kaamera (`1280×720` MJPEG)** | LAN `6,54 FPS / 4879 kbps` vs VPN `6,47 FPS / 4846 kbps` | [`src/measure_cameras.py`](src/measure_cameras.py) |
+| **USB kaamera (`1280×720` MJPEG)** | LAN `6,54 FPS / 4879 kbps` vs VPN `6,47 FPS / 4846 kbps` (viide `145,6 ms`) | [`src/measure_cameras.py`](src/measure_cameras.py) |
+| **XIAO kaamera (`320×240` MJPEG)** | LAN `27,66 FPS / 1264 kbps` vs VPN `27,09 FPS / 1618 kbps` (viide `99,2 ms`) | [`src/measure_cameras.py`](src/measure_cameras.py) |
 | **Katkemise ohutuspeatus (3/3)** | `1343 ms`, `1906 ms`, `1860 ms` (kõik `busy=True` → `HTTP 200 /api/robot/stop`) | [`src/disconnect_watchdog.py`](src/disconnect_watchdog.py) |
 | **Ruuteri taaskäivitus** | Automaatne WireGuard taastumine **`100 s`** | [`docs/vpn_setup.md`](docs/vpn_setup.md) |
 | **Katkise marsruudi test** | `narva3-wg` OFF → LAN & Internet töötasid, VPN `100%` kadu, ON → kohene taastumine | [`docs/routing.md`](docs/routing.md) |
