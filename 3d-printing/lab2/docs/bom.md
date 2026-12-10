@@ -14,7 +14,7 @@ Iga rea juures on üks lause, **milline osa seda küsib**.
 | 5 | 6 × 2 mm magnetid | | Hoidiku jalg | Kui jala lõtk on liiga suur ja hoidik loksub |
 | 6 | Seeed XIAO ESP32S3 Sense (113991115) | 1 | Tööriista kaamera | Kaameramoodul iminapa kõrvale |
 | 7 | USB-C–USB-C kaabel | 1 | Tööriista kaamera toide | Tööjaama monitori USB-C pesast |
-| 8 | USB veebikaamera (UHD) | 1 | Laua kohal olev kaamera | Teine kaamera, näeb kogu lauda |
+| 8 | Logitech C920 USB veebikaamera | 1 | Laua kohal olev kaamera | Teine kaamera, näeb kogu lauda |
 | 9 | USB pikenduskaabel | 1 | Veebikaamera | Peab ulatuma posti otsast jaamani |
 | 10 | Juhtme kinnitus / tõmbetõke | | Tööriista kaamera toide | Kinnitus on osa prindist, mitte kleeplint |
 
@@ -26,7 +26,7 @@ Vali üks kolmest (vt [`../Readme.md`](../Readme.md) osa 4) ja kirjuta, miks:
 - [ ] Aku kaamera juures — juhet ei ole, aga aku on kaal käe otsas ja saab tühjaks.
 - [ ] Roboti enda toide käe otsast — mõõda pinge enne ühendamist; vale pinge katkestab mooduli.
 
-**Valik ja põhjendus:** USB-C–USB-C kaabel monitori USB-C pesast; lihtne, sest monitoride juures olid USB-C–USB-C kaablid juba olemas ning eraldi kaablit ei olnud vaja otsida. Kaabli liikumisulatuse ja tõmbetõkke kontroll eraldi kinnitamata. Labori 2 kaamerate kood ja BOM on [Nutilahendused](../../../Nutilahendused/lab2/docs/bom.md).
+**Valik ja põhjendus:** USB-C–USB-C kaabel monitori USB-C pesast; lihtne, sest monitoride juures olid USB-C–USB-C kaablid juba olemas ning eraldi kaablit ei olnud vaja otsida. Labori 2 kaamerate kood ja BOM on [Nutilahendused](../../../Nutilahendused/lab2/docs/bom.md).
 
 ## Kasutatud vahendid (kinnituseks)
 

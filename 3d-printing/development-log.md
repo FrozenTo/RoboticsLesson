@@ -87,3 +87,8 @@ Ruudustik kalibreeriti nelja plaadi kaupa, kahe referentsiga plaadi kohta (8 pun
 
 
 **08.12.2026 — XIAO kaamera toide:** valiti USB-C–USB-C kaabel tööjaama monitori USB-C pesast. Lahendus on lihtne, sest kõigi labori monitoride juures oli USB-C–USB-C kaabel juba olemas ning eraldi kaablit ei olnud vaja otsida. Aku lisaks käe otsa massi ja vajaks laadimist; roboti tööriistapordist toitmine eeldaks pinge ja ühenduse sobivuse kontrolli ning vajadusel pingemuundurit. Need on alternatiivide tehnilised puudused, mitte eraldi tehtud võrdluskatsed. Kaamera töötab valitud toitega; kaabli kinnituse, tõmbetõkke, lõtku ja kogu liikumisulatuse kontrolli ei ole eraldi kinnitatud.
+
+
+## 10.12.2026 — esitamise eelkontroll
+
+Pastakahoidik pildistati MG400 küljes. Uus jaama v20 varukoopia sisaldab lõplikku kalibreerimist, hoidikuid ja jadasid. Labor 2 README koondab olemasolevad tulemused ühte tabelisse; varasemad päeviku sissekanded jäävad alles.
