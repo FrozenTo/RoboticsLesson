@@ -49,3 +49,11 @@ uses M5Unified instead. No firmware was uploaded.
 ## 05.12.2026 — Sergei / ChatGPT, Labor 1 Jupyter järelkontroll
 
 Käivitasime arhiivistatistika kahe CSV kontrollsummadega kinnitatud arvulistel veergudel, säilitasime notebooki väljundi (129 ja 983 rida, mediaan 740 ms, 1,351 Hz). Uusi mõõtmisi ei tehtud, toorandmeid ei muudetud. [Notebook](lab1/notebooks/legacy_review.ipynb), [analüüs](lab1/docs/legacy_analysis.md).
+
+## 10.12.2026 — 23.11 pumbakatsete tõendite taastamine
+
+- **Osalejad:** taastamine kasutaja ülesandel Codexiga; algse 23.11 katse täielik kohalolijate nimekiri ei ole logidest tuvastatav.
+- **Tegime:** kontrollisime `RoboticsLesson_final_recovery.zip` failid `MANIFEST.sha256` järgi ning taastasime viis imemise CSV-d, neli serial-logi ja kaks katseaegset tööriista. [Katseprotokoll ja algfailid](lab1/docs/pump_test_2026-11-23.md), [pumbajuhtimise piirangud](lab1/docs/pump_control.md).
+- **Arvutused varasematest andmetest:** kaks tarkvaraliselt kinnitatud väljalülitamise sündmust; CSV `elapsed_s` vahed 2,219 s ja 0,922 s. Need ei ole füüsilise seiskumise ajad ega kalibreeritud rõhulülituspunktid.
+- **Otsustasime:** säilitada toorandmed muutmata ja eristada ajaloolisi katsetööriistu valideeritud juhtimisest. Aktiivset püsivara ei asendatud, robotirakendusi ei käivitatud ega uusi riistvarakatseid tehtud.
+- **Lahti:** rõhu/pinge vastavus, tehase võrdlus, mõõdetud hüsterees, minimaalne seisuaeg, käivitused minutis, 10 haarde töötsükkel, USB eemaldamine / 500 ms ja automaatne puhumine.

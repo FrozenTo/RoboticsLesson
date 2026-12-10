@@ -169,3 +169,17 @@
 
 
 **10.12.2026 — kohaliku varukoopia taastamine:** 23.11 püsivara sissekanne ja latentsuse CSV taastati; 05.12 varasem märge mõõtmata latentsusest põhines tollal GitHubis nähtaval tühjal failil.
+
+## 10.12.2026 — latentsuse lähtekoodi taastamine (kasutaja ja Codex)
+
+### Tegime
+- Taastasime [23.11 latentsuskomplekti](../MG400%20python%20apps/Atom_MG400_Latency_Kit/README.md) taastepaketist ning kontrollisime failide SHA-256 väärtusi. Rakendus asub olemasoleva kirjutaja kõrval; katseaegne püsivara on eraldi arhiivis `firmware/main_2026-11-23.cpp`.
+
+### Juhtus
+- Taastati varasema katse lähtekood ja juhend, mitte uus mõõteseeria. [23.11 latentsuse CSV ja analüüs](lab1/docs/latency.md) ning varasemad novembri ja detsembri päevikukirjed säilitati.
+
+### Otsustasime, ja miks
+- Aktiivset püsivara ja olemasolevaid kirjutajamooduleid ei asendatud; robotirakendusi ei käivitatud ega püsivara üles laaditud. Algse juhendi teed ja COM6 seadistus on ajaloolised.
+
+### Lahti järgmiseks korraks
+- Enne võimalikku uut katset kontrollida tegelikku tööala, ühendusi ja püsivara ühilduvust. Taastamine ei kinnita uusi riistvaratulemusi; esitamise tage selles töös ei muudeta.

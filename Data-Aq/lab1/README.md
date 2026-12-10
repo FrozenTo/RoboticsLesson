@@ -62,6 +62,8 @@ toarõhk: 96 kPa
 
 **Täht:** originaalkoodis lühike vajutus vahetab märki, pikk saadab USB serial kaudu PRINT=; GET_CHAR olemas. See ei ole töölehe JSON ning robotiga täisdemot ei ole Lab 1 tõendusmaterjaliga kinnitatud.
 
+**10.12.2026 täiendus — 23.11 pilootkatsete taastamine:** [Pumba katseprotokoll](docs/pump_test_2026-11-23.md) seob viis muutmata CSV-d, neli serial-logi ja kaks ajaloolist tööriista. Kahes katses kinnitati tarkvaraliselt pumba väljalülitamise käsud; CSV sündmuste ajavahed on 2,219 s ja 0,922 s. Need ei mõõda füüsilist seiskumist ega kinnita kalibreeritud rõhupiiri. Tehase võrdlus, mõõdetud hüsterees ja töötsükkel, USB eemaldamise ohutus ning automaatne puhumine jäävad lahti. See on varasemate tõendite taastamine, mitte uus riistvarakatse; allolevaid lõpetamata nõudeid ei märgita täidetuks.
+
 **Mida muudaksime:** logiksime esimesest katsest tegeliku seadme ajatempli, järjestusnumbri, DO oleku ja katseolukorra; mõõdaksime multimeetri ja ADC üheaegselt; kontrolliksime 500 ms tõrkeohutust enne pumbakatseid. Järgmine labor peab teadma, et ajalooline 1,35 Hz logi ei tõenda 100 Hz spektrit ja 5,06 V on koodi eeldus, Lab 2 mõõdetud toide oli 5,01 V.
 
 ---

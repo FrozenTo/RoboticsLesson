@@ -1,0 +1,20 @@
+# timestamp	serial_output
+2026-11-23T14:59:24.530	ADC=377  Voltage=317 mV  P_abs=21.1 kPa  P_gauge=-74.3 kPa  Air=LOW
+2026-11-23T14:59:25.269	ADC=393  Voltage=331 mV  P_abs=19.8 kPa  P_gauge=-75.6 kPa  Air=LOW
+2026-11-23T14:59:26.010	ADC=380  Voltage=319 mV  P_abs=20.1 kPa  P_gauge=-75.3 kPa  Air=LOW
+2026-11-23T14:59:26.749	ADC=397  Voltage=342 mV  P_abs=69.5 kPa  P_gauge=-25.9 kPa  Air=LOW
+2026-11-23T14:59:27.490	ADC=925  Voltage=794 mV  P_abs=90.2 kPa  P_gauge=-5.2 kPa  Air=LOW
+2026-11-23T14:59:28.230	ADC=925  Voltage=770 mV  P_abs=78.8 kPa  P_gauge=-16.6 kPa  Air=LOW
+2026-11-23T14:59:28.970	ADC=399  Voltage=348 mV  P_abs=20.1 kPa  P_gauge=-75.3 kPa  Air=LOW
+2026-11-23T14:59:29.710	ADC=401  Voltage=336 mV  P_abs=20.2 kPa  P_gauge=-75.2 kPa  Air=LOW
+2026-11-23T14:59:30.450	ADC=391  Voltage=340 mV  P_abs=51.2 kPa  P_gauge=-44.1 kPa  Air=LOW
+2026-11-23T14:59:31.190	ADC=443  Voltage=373 mV  P_abs=24.3 kPa  P_gauge=-71.1 kPa  Air=LOW
+2026-11-23T14:59:31.930	ADC=396  Voltage=341 mV  P_abs=20.4 kPa  P_gauge=-75.0 kPa  Air=LOW
+2026-11-23T14:59:32.670	ADC=388  Voltage=351 mV  P_abs=21.0 kPa  P_gauge=-74.4 kPa  Air=LOW
+2026-11-23T14:59:33.410	ADC=389  Voltage=336 mV  P_abs=20.7 kPa  P_gauge=-74.7 kPa  Air=LOW
+2026-11-23T14:59:34.150	ADC=397  Voltage=343 mV  P_abs=20.9 kPa  P_gauge=-74.5 kPa  Air=LOW
+2026-11-23T14:59:34.890	ADC=403  Voltage=342 mV  P_abs=22.6 kPa  P_gauge=-72.8 kPa  Air=LOW
+2026-11-23T14:59:35.630	ADC=939  Voltage=787 mV  P_abs=89.0 kPa  P_gauge=-6.4 kPa  Air=LOW
+2026-11-23T14:59:36.370	ADC=926  Voltage=799 mV  P_abs=90.7 kPa  P_gauge=-4.7 kPa  Air=LOW
+2026-11-23T14:59:37.110	ADC=925  Voltage=786 mV  P_abs=89.9 kPa  P_gauge=-5.5 kPa  Air=LOW
+2026-11-23T14:59:37.850	ADC=935  Voltage=787 mV  P_abs=90.1 kPa  P_gauge=-5.3 kPa  Air=LOW

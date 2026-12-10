@@ -13,3 +13,7 @@ Katse: 23.11.2026 kell 14:36–14:37 (UTC+2), Atom valis R, USB-jadaühendus ja 
 Atomi saatmisaeg on teisendatud jaama ajabaasi CSV-s salvestatud nihkega 6848228605550 ns. Sünkroniseerimise RTT 1,312 ms; hinnanguline määramatus ±0,656 ms. Kõigi 32 vastuvõetud sündmuse Atom→jaam keskmine 4,547 ms. Tulemused mõõdavad sõnumi saatmisest esimese robotikäsu saatmiseni kulunud aega, mitte füüsilise liikumise algust ega tähe joonistamise kestust. Kaht esimest rida ei loeta täielikeks katseteks.
 
 [Võrdlus L2-ga](../../lab2/docs/latency_and_cameras.md).
+
+## Katse lähtekoodi taastamine — 10.12.2026
+
+[Taastatud latentsuskomplekt](../../../MG400%20python%20apps/Atom_MG400_Latency_Kit/README.md) sisaldab algset juhendit, ajatemplite lisamise skripti ja 23.11 püsivara arhiivikoopiat `firmware/main_2026-11-23.cpp`. Rakendus `atom_mg400_writer_app_latency.py` asub olemasolevate kirjutajamoodulite kõrval kaustas `MG400 python apps/mg400 writerapp/`; algse juhendi pesastatud koopiate teed on ajaloolised. Aktiivset püsivara ega olemasolevaid kirjutajamooduleid ei asendatud. Failid kontrolliti taastepaketi `MANIFEST.sha256` järgi; uusi riistvarakatseid ega püsivara üleslaadimist ei tehtud.

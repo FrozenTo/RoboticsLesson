@@ -30,6 +30,12 @@
 | Nutilahendused L1 | [README](Nutilahendused/lab1/README.md), [kanal](Nutilahendused/lab1/docs/letter_channel.md), [tähed](Nutilahendused/lab1/docs/letters.md), [pick](Nutilahendused/lab1/docs/pick_test.csv). USB, K/M, 10/10. [23.11 latentsus](Nutilahendused/lab1/docs/latency.md): 30 täielikku katset, keskmine 22,682 ms ja max 41,732 ms. |
 | Nutilahendused L2 | [README](Nutilahendused/lab2/README.md), [API](Nutilahendused/lab2/docs/server_api.md), [droplet](Nutilahendused/lab2/docs/droplet_setup.md), [kaamerad](Nutilahendused/lab2/docs/latency_and_cameras.md). HTTPS, pildikuvamine, mobiilne ligipääs, Atomi vaikuse tuvastus, kaks kaamerat. Kohalik ja kaugkäskude täitmine on eraldi. |
 
+## Taastatud lähtekood ja pilootkatsed — 10.12.2026
+
+23.11 [latentsuse lähtekood ja juhend](MG400%20python%20apps/Atom_MG400_Latency_Kit/README.md) on taastatud: püsivara on eraldi arhiivifailis ning rakendus olemasoleva kirjutaja kõrval. Aktiivset püsivara ega olemasolevat robotikoodi ei asendatud.
+
+Andmehõive L1 [taastatud pumbakatsetes](Data-Aq/lab1/docs/pump_test_2026-11-23.md) on kaks tarkvaraliselt kinnitatud imemise väljalülitamise sündmust; CSV sündmuste vahed on 2,219 s ja 0,922 s. Need on esialgsed tõendid, mitte kalibreeritud rõhupiiri või füüsilise seiskumisaja mõõtmised. [Pumba ülejäänud nõuded](Data-Aq/lab1/docs/pump_control.md) — tehase võrdlus, mõõdetud hüsterees, töötsükkel, USB eemaldamine ja automaatne puhumine — jäävad lahti. Taastepaketi kontrollsummad kontrolliti; uusi riistvarakatseid ei tehtud.
+
 ## Esitamine
 
 Iga labori README, päevik ja mõõtefailid sisaldavad mõõtmiste üksikasju ning vajaduse korral mõõtmata arvude põhjendusi. [TODO](TODO.md) on meeskonna tööjärg, [LAB12_MEASUREMENTS](LAB12_MEASUREMENTS.md) mõõteplaan. Kuue täiendava Fusioni arhiivi sihtteed ja kontrollsummad on [failiregistris](3d-printing/received_models_2026-12-05.md).

@@ -20,6 +20,7 @@
 
 ### Nutilahendused
 
+- [x] Recover the 23 November [latency source and instructions](MG400%20python%20apps/Atom_MG400_Latency_Kit/README.md), with historical firmware archived separately and the application beside the existing writer; verify package checksums. No new hardware test.
 - [x] L1 USB communication and two physical letters K/M; letter paths and channel documented; 10/10 glass transfers; 30 complete latency trials (22.682 ms average, 41.732 ms max). [Latency](Nutilahendused/lab1/docs/latency.md).
 - [x] L2 HTTPS Postkontor, mobile-data screenshot, image display, both camera views, Atom firmware and server validation; current bridge refuses unvalidated remote motion.
 - [ ] L1 third physical letter and measured dimensions, image upload timing.
@@ -27,6 +28,7 @@
 
 ### Andmehõive
 
+- [x] Recover [23 November preliminary suction-off evidence](Data-Aq/lab1/docs/pump_test_2026-11-23.md): two software-acknowledged off events, with CSV-derived intervals of 2.219 s and 0.922 s. These do not establish calibrated pressure thresholds or physical shutdown timing; remaining pump requirements below stay open.
 - [x] L1 historical data analysis and sensor/pump documentation; new 100 Hz raw voltage recordings available in Lab 3.
 - [x] L2 amplifier, Falstad, corrected theoretical gain, 05.12 oscilloscope measurements and six 100 Hz recordings (18 007 readings). [Actual data and analysis](Data-Aq/lab3/docs/session_2026-12-05.md).
 - [ ] L1 multimeter/ADC comparison, pump benchmark, measured hysteresis/duty cycle and USB-loss shutdown.

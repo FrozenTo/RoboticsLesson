@@ -15,6 +15,12 @@ Tegelik prototüüp: Atom loeb MPX5700AP rõhku, saadab USB serial teksti; Pytho
 
 Skript proovib vea, katkestuse või lõpu korral pumba välja lülitada (finally). Jadaport timeout=1 s, tühja rea puhul jätkab tsüklit kuni tähtajani: nõutud 500 ms watchdog puudub. USB eemaldamise ohutu seiskumise aega ei ole tõendatud. Ärge kasutage seda tõendamata turvafunktsioonina.
 
+## Taastatud pilootkatsed — 23.11.2026, taastatud 10.12.2026
+
+[Algsete CSV-de, serial-logide ja katsetööriistade ülevaade](pump_test_2026-11-23.md) lisab kaks tarkvaraliselt kinnitatud imemispumba väljalülitamise sündmust. CSV `elapsed_s` veerust arvutatud vahed `pump_on` → `target_reached_pump_off` on **22,063 − 19,844 = 2,219 s** ja **17,531 − 16,609 = 0,922 s**. Lõpusündmus salvestati pärast mõlema DO väljalülitamise käsu edukat tarkvaralist vastust.
+
+Need on logisündmuste ajavahed, mitte füüsilise pumba seiskumise mõõtmised ega kalibreeritud rõhupiiri tõend. Rõhu ja pinge vastavus vajab kontrolli; käivituse CLI argumendid ja katseolukord ei ole logitud. Taastatud `suck_until_pressure_fixed.py` vaikimisi lugemite aegumispiir on 3 s, mitte nõutud 500 ms. Ülejäänud kolm CSV-d sisaldavad ainult baaslugemeid. Tehase võrdlus, mõõdetud hüsterees, minimaalne seisuaeg, käivitused minutis, 10 haarde töötsükkel, USB eemaldamise katse ja automaatne puhumine jäävad tõendamata. Taastamisel uusi riistvarakatseid ei tehtud.
+
 ## Mõõtmata nõuded
 | Nõue | Miks mõõtmata / tõend puudub | Mida näitaks | Mida teame selle asemel |
 | --- | --- | --- | --- |

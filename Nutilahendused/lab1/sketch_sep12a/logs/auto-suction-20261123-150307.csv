@@ -1,0 +1,4 @@
+timestamp_local,elapsed_s,p_gauge_kpa,p_abs_kpa,voltage_mv,pump_state,event
+2026-11-23T15:03:07.672,0.656,-5.0,90.4,803,off,baseline
+2026-11-23T15:03:08.412,1.406,-4.9,90.5,785,off,baseline
+2026-11-23T15:03:09.152,2.14,-4.9,90.5,780,off,baseline
