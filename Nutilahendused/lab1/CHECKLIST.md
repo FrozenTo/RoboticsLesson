@@ -275,7 +275,7 @@ Jaam = sülearvuti, mis ühendab AtomS3 ja MG400.
 - [ ] Loo jaama kood kausta `src/`
 - [ ] Jaam saab AtomS3-st tähe
 - [ ] Jaam loeb JSON-ist välja `letter`
-- [ ] Jaam lisab vastuvõtmisele ajatempli
+- [x] Jaam lisab vastuvõtmisele ajatempli
 - [ ] Kontrolli, kas robot on ühendatud
 - [ ] Kontrolli, kas robot on lubatud
 - [ ] Kui robot ei ole valmis, ära liiguta robotit
@@ -393,11 +393,11 @@ Testid:
 - [ ] 29
 - [ ] 30
 
-- [ ] Salvesta tulemused faili `docs/latency.csv`
-- [ ] Arvuta Atom → jaam keskmine latentsus
-- [ ] Arvuta Atom → jaam maksimaalne latentsus
-- [ ] Arvuta jaam → robot keskmine latentsus
-- [ ] Arvuta jaam → robot maksimaalne latentsus
+- [x] Salvesta tulemused faili `docs/latency.csv`
+- [x] Arvuta Atom → jaam keskmine latentsus
+- [x] Arvuta Atom → jaam maksimaalne latentsus
+- [x] Arvuta jaam → robot keskmine latentsus
+- [x] Arvuta jaam → robot maksimaalne latentsus
 
 ---
 
@@ -436,7 +436,7 @@ Kontrolli, et repos on olemas:
 - [ ] `docs/letter_channel.md`
 - [ ] `docs/letters.md`
 - [x] `docs/pick_test.csv`
-- [ ] `docs/latency.csv`
+- [x] `docs/latency.csv`
 - [ ] draw.io skeem
 - [ ] skeemi pilt
 - [ ] vajalikud fotod
@@ -540,13 +540,13 @@ AtomS3:
 - [ ] Lühike AtomS3 nupuvajutus valib tähe
 - [ ] Pikk nupuvajutus saadab tähe
 - [ ] Jaam saab JSON-i kätte
-- [ ] Jaam lisab ajatempli
+- [x] Jaam lisab ajatempli
 - [ ] Jaam leiab õige tähe trajektoori
 - [ ] MG400 joonistab esimese tähe
 - [ ] MG400 joonistab teise tähe
 - [ ] MG400 joonistab kolmanda tähe
 - [ ] Tähed on mõõdetud
-- [ ] 30 latentsuse testi on tehtud
+- [x] 30 latentsuse testi on tehtud
 
 ---
 
@@ -609,5 +609,8 @@ git push origin smart-solutions-lab1
 - [x] [Tähe kanal](docs/letter_channel.md) ja [trajektoorid](docs/letters.md) dokumenteeritud.
 - [x] K ja M joonistatud 03.10 (päevik); kolmas füüsiline täht ja joonlaua mõõt lahti.
 - [x] [10/10 üleviimist](docs/pick_test.csv) 05.12; kiirust ei logitud.
-- [x] [Atomi lehe seis](docs/atom_page.md), [BOM](docs/bom.md) ja [latentsuse piirang](docs/latency.md) kirjas.
+- [x] [Atomi lehe seis](docs/atom_page.md), [BOM](docs/bom.md) ja [latentsuse mõõtmised](docs/latency.md) kirjas.
 Varasemad [O] ei tõenda iseenesest mõõtmist; kinnitamata punktid jäetud lahti.
+
+
+**23.11 katse (taastatud 10.12):** 23.11.2026: 32 vajutust, neist 30 täielikku kolme ajatempliga tõstetud pliiatsi katset. Atom→jaam keskmine 4,566 ms, max 5,118 ms; jaam→esimene robotikäsk 18,116 ms, max 37,342 ms; kokku 22,682 ms, max 41,732 ms. Kellade sünkroniseerimise hinnanguline määramatus ±0,656 ms. [Tulemused](docs/latency.md).

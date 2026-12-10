@@ -1,6 +1,6 @@
 # L2 latentsus ja kaamerad — seis 05.12.2026
 
-Arvutuslik postilkäigu ooteaeg ühtlaselt saabuvatel töödel: T/2, ülempiir T (ilma võrguta ja täitmiseta). 1 s → keskmine 0,5 s, max 1 s, 3600 poll/h; 5 s → 2,5 s / 5 s / 720 poll/h; 10 s → 5 s / 10 s / 360 poll/h. HTTPS RTT, töötlus, USB ja roboti reaktsioon lisanduvad. Need ei ole mõõdetud latentsused. L1 kolmkümmend vajutust pole mõõdetud.
+Arvutuslik postilkäigu ooteaeg ühtlaselt saabuvatel töödel: T/2, ülempiir T (ilma võrguta ja täitmiseta). 1 s → keskmine 0,5 s, max 1 s, 3600 poll/h; 5 s → 2,5 s / 5 s / 720 poll/h; 10 s → 5 s / 10 s / 360 poll/h. HTTPS RTT, töötlus, USB ja roboti reaktsioon lisanduvad. Need ei ole mõõdetud latentsused. L1 23.11 mõõdetud 30 täieliku katse keskmine 22,682 ms ja maksimum 41,732 ms; [tulemused](../../lab1/docs/latency.md). L2 arvutuslik polli viide ei ole otse sama mõõtmismeetod.
 
 - Miks mõõtmata: päris kaugjoonistaja ja preset pole sillaga valideeritud; 30+30, kaamera kombinatsioonid ja 3 katkestust puuduvad.
 - Mida näitaks: tegelik kasutaja→robot latentsus, keskmine/maksimum, kaamerate koormus ning taastumine.

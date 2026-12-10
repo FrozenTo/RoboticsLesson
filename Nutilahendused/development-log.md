@@ -100,6 +100,27 @@
 - Tööjuhendite ülesandeid selles töös ei täidetud; uusi riistvaramõõtmisi ei tehtud.
 
 
+## 23.11.26 — kasutaja ja Codex
+
+### Tegime
+- Ehitati `lab1/sketch_sep12a` olemasolev püsivara PlatformIO keskkonnas `m5stack-atoms3r` ja laaditi Atomile pordi COM6 kaudu.
+
+### Juhtus
+- Build õnnestus: RAM 22792 baiti, programm 525225 baiti.
+- PlatformIO esptool 4.5.1 upload ebaõnnestus kahel korral veaga `Unable to verify flash chip connection (No serial data received.)`.
+- Esptool 4.11.0 ja `--no-stub` abil õnnestus samade build-failide üleslaadimine; kõigi nelja flash-pildi hashid kontrolliti.
+- Pärast resetti saabus COM6 kaudu 115200 baud juures püsivara serial-väljund. Näidud sisaldasid `P_abs=-28.7..-28.2 kPa` ja `Air=LOW`; need ei kinnita rõhuanduri mõõtmise korrektsust.
+
+### Otsustasime, ja miks
+- Kasutati ROM-bootloaderit, sest flashi lugemine ilma upload-stubita õnnestus. Püsivara lähtekoodi ja projektiseadeid selles töös ei muudetud.
+
+### Lahti järgmiseks korraks
+- Kontrollida ekraani ja nupu tööd ning rõhuanduri ühendust ja näite. MG400 liikumist selles töös ei testitud.
+
+### Eraldi latentsuskatse 23.11 (taastatud 10.12)
+- 23.11.2026: 32 vajutust, neist 30 täielikku kolme ajatempliga tõstetud pliiatsi katset. Atom→jaam keskmine 4,566 ms, max 5,118 ms; jaam→esimene robotikäsk 18,116 ms, max 37,342 ms; kokku 22,682 ms, max 41,732 ms. Kellade sünkroniseerimise hinnanguline määramatus ±0,656 ms.
+- [Algne CSV](lab1/docs/latency.csv), [arvutused](lab1/docs/latency.md). Katse oli tõstetud pliiatsiga, mitte tähe joonistamise kestuse mõõtmine.
+
 ## 04.12.2026 — kohal: Daniel (ja Toomas kaugelt)
 
 ### Tegime
@@ -145,3 +166,6 @@
 - Säilitatud meeskonna uus 10/10 üleviimise katse ja 4 punkti kalibreerimine. L1 USB skeem parandatud; K/M tõendid, A koodipunktid, kanal, Atomi lehe piirang, pick ja latentsuse seis dokumenteeritud.
 - L2 lähtekood: TTL kontroll enne tööd, kaug PRINT eemaldatud, veebiparooli muutmine; serveris busy/JSON/terminalseisundi kontroll ja idempotentne tulemuse retry. Sild keeldub kaugliikumisest kuni kohapealne valideerimine; dry-run ei ole done.
 - Lisatud offline testid ja teoreetiline polli võrdlus. Flask puudub siin keskkonnas, testid käivitamata; ei ole kompileeritud, flashitud, deploy'tud ega robotit liigutatud. Päris latentsus, kaamerad, katkestused ja liikumise integratsioon lahti.
+
+
+**10.12.2026 — kohaliku varukoopia taastamine:** 23.11 püsivara sissekanne ja latentsuse CSV taastati; 05.12 varasem märge mõõtmata latentsusest põhines tollal GitHubis nähtaval tühjal failil.

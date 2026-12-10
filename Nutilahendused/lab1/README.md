@@ -265,9 +265,9 @@ Repos on kaustas `smart-solutions/lab1/`:
   * Atomi ja jaama kanal: USB CDC serial `COM4` kiirusel `115200 baud` (`First diagram.drawio` on 05.12 parandatud tegelikule USB serial ühendusele; varasem PNG kujutab esialgset WiFi-plaani).
   * **Mõõtmata / puuduvad (3-realised selgitused):**
     * *Captive portal:* **Miks tegemata:** L1 ajal jäi Atom USB seriali peale ja WiFi-seadete leht ehitati valmis alles Laboris 2 (`lab2/firmware/`). **Mida näitaks:** kas Atomit saab telefonist ilma kaablita seadistada. **Mida selle asemel teame:** sama ühtne Atomi seadete leht koos AP-ga (`AtomS3R-Setup`) on realiseeritud Laboris 2.
-    * *`latency.csv` (30 vajutust):* **Miks mõõtmata:** L1 tähekatsetel ei salvestatud ajatempleid CSV-sse. **Mida näitaks:** L1 baaslatentsust nupuvajutusest roboti liikumiseni (võrdluspunkt L2 Postkontori jaoks). **Mida selle asemel teame:** arvutuslikult on USB serial `115200 baud` + kohalik TCP käsk MG400-le suurusjärgus `~20–80 ms` (hinnang, mitte mõõtmine).
+    * **Latentsus:** 23.11.2026: 32 vajutust, neist 30 täielikku kolme ajatempliga tõstetud pliiatsi katset. Atom→jaam keskmine 4,566 ms, max 5,118 ms; jaam→esimene robotikäsk 18,116 ms, max 37,342 ms; kokku 22,682 ms, max 41,732 ms. Kellade sünkroniseerimise hinnanguline määramatus ±0,656 ms. [CSV](docs/latency.csv) ja [arvutused](docs/latency.md).
     * **Pick-and-place (05.12.2026):** 05.12.2026: pärast ruudustiku kalibreerimist ja klaasi Z muutmist väärtusele −151,1 mm õnnestus 10/10 klaasi üleviimist I3 ja J3 vahel (operaatori kinnitus): kõik 10 tõstmist ja asetust õnnestusid. Vt [pick_test.csv](docs/pick_test.csv) ja [kalibreerimine](../../3d-printing/lab2/docs/grid_reconciliation.md). Varasema malli neli absoluutset asendit (X=318, Y=234/−187, Z=−113/−118/−163, R=38) olid kavandatud, mitte selle katse mõõdetud asendid; need on säilinud varasemates commit'ides. Täpne üleviimissuund, lähenemis-Z, R ja katsekiirus ei ole kinnitatud (tööjuhendi 20% kiiruse nõuet ei loeta seetõttu tõendatuks).
-* **Mida me teeksime teisiti:** Salvestaksime latentsuse ja pick-testi CSV-d kohe katse ajal ning hoiaksime diagrammid ja IP-aadressid (`.50`) sünkroonis koodiga.
+* **Mida me teeksime teisiti:** Kontrolliksime kohe, et latentsuse ja pick-testi CSV-d oleksid ka GitHubis ning hoiaksime diagrammid ja IP-aadressid (`.50`) sünkroonis koodiga.
 * **Mida järgmine labor peaks enne alustamist teadma:** MG400 IP on `192.168.1.6`, jaam `192.168.1.50`, Atom räägib USB serialis `115200 baud` (`GET_CHAR`, `CHAR=`, `PRINT=`).
 
 ### Tagasiside
@@ -276,6 +276,6 @@ Repos on kaustas `smart-solutions/lab1/`:
 
 ![L1 tegelik süsteem](docs/system.svg)
 
-[Muudetav draw.io skeem](First%20diagram.drawio). Varasem PNG, kui see alles on, kirjeldab algset WiFi plaani. Tegelik L1 kanal oli USB CDC 115200 baud; COM4 oli 03.10 jaama port, mitte püsinõue. Jaama .50 aadress on töölehe plaan, robot .6. [Kanal](docs/letter_channel.md), [tähed K/M/A ja tõendid](docs/letters.md), [Atomi lehe seis](docs/atom_page.md), [latentsuse piirang](docs/latency.md), [10/10 üleviimist](docs/pick_test.md), [BOM](docs/bom.md).
+[Muudetav draw.io skeem](First%20diagram.drawio). Varasem PNG, kui see alles on, kirjeldab algset WiFi plaani. Tegelik L1 kanal oli USB CDC 115200 baud; COM4 oli 03.10 jaama port, mitte püsinõue. Jaama .50 aadress on töölehe plaan, robot .6. [Kanal](docs/letter_channel.md), [tähed K/M/A ja tõendid](docs/letters.md), [Atomi lehe seis](docs/atom_page.md), [latentsuse mõõtmised](docs/latency.md), [10/10 üleviimist](docs/pick_test.md), [BOM](docs/bom.md).
 
 KAARDISTA ISE kokkuvõte: kasutasime AtomS3R-i, USB-d, Pythonit, Etherneti kaudu MG400, pastakat/hoidikut ja pumpa; 03.10 K/M, 05.12 10/10 klaasi üleviimist. Töölehe plaanitud captive portal ja mõõtmata numbrid on ülal eristatud tegelikust tulemusest. [Päevik](../development-log.md).

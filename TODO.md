@@ -10,7 +10,7 @@
 
 - [x] L1 model inventory, clearance observations, pen-holder v2/v3 correction, K/M drawing, BOM and development log.
 - [x] Pen-holder mounting photographed on 10.12; see [description](3d-printing/lab1/docs/pen_holder.md).
-- [ ] Upload `pen_holder_mg400_2026-12-10.webp` to `3d-printing/lab1/docs/`.
+- [x] Pen-holder photograph uploaded and verified.
 - [ ] L1 flexible-piece and pen-holder deflection measurements, matching CAD/print files.
 - [x] L2 glass/Atom/battery measurements; 20/20 refit cycles (10 × 2 glasses); one-cell relocation; final eight-point calibration and five independent checks; grid-surface Z.
 - [x] L2 camera mounting, ten photographs, XIAO mass and USB-C power choice, C920 height and 100% speed stability video.
@@ -20,9 +20,9 @@
 
 ### Nutilahendused
 
-- [x] L1 USB communication and two physical letters K/M; letter paths and channel documented; 10/10 glass transfers.
+- [x] L1 USB communication and two physical letters K/M; letter paths and channel documented; 10/10 glass transfers; 30 complete latency trials (22.682 ms average, 41.732 ms max). [Latency](Nutilahendused/lab1/docs/latency.md).
 - [x] L2 HTTPS Postkontor, mobile-data screenshot, image display, both camera views, Atom firmware and server validation; current bridge refuses unvalidated remote motion.
-- [ ] L1 third physical letter and measured dimensions, image upload timing, 30 button-latency trials.
+- [ ] L1 third physical letter and measured dimensions, image upload timing.
 - [ ] L2 controlled integration of the letter/preset bridge and actual remote operation; latency and camera network measurements, disconnect behaviour.
 
 ### Andmehõive

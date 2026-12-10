@@ -26,7 +26,7 @@ Enne ühendamist mõõda multimeetriga toore ja võimendatud väljundi kogu kava
 ## 3. Nutikad lahendused
 
 - L1 [10/10 katse](Nutilahendused/lab1/docs/pick_test.csv) on tehtud, 20% kiirust ei saa tagantjärele kinnitada. Lisa mõõdetud R, Z ja kiirus järgmises kontrollitud katses, kui vajalik. Kolm tähe demot ja mõõtmed, captive portal, pildi saatmine ja üleslaadimisaeg.
-- [L1 latency.csv](Nutilahendused/lab1/docs/latency.csv): 30 nuppu; Atom saatis, jaam sai, esimene roboti käsk. Ühise kella puhul `clock_basis=common`, muidu `station_only` ning ainult jaama enda vahe usaldusväärne. Üks video annab eraldi vajutusest nähtava liikumiseni koguaja.
+- [L1 latency.csv](Nutilahendused/lab1/docs/latency.csv): 23.11 taastatud 32 rida, 30 täielikku katset; [arvutused](Nutilahendused/lab1/docs/latency.md). Seadme ajad teisendati jaama ajabaasi, sünkroniseerimise määramatus ±0,656 ms.
 - L2 kõigepealt serveri testid ja firmware compile/flash; kohalik operaator valideerib päris tähe/preset töö lõpetamise enne remote lubamist. Ärge tagastage done ilma kinnitatud tegevuseta. L2 veeb ja Atom eraldi, kaamerad labori kohalikul jaamal.
 - [L2 latency](Nutilahendused/lab2/docs/remote_latency.csv): 30 sõnumit 1 s ja 30 sõnumit 5 s küsimisvahega (õpetaja 04.12 täpsustus), fikseeri poll ja kaamerate olek (none/usb/tool/both); võrdle sama tööd eri kaamerakoormusega. Sama video SEND ja esimene nähtav liikumine; ms = (motion_frame − send_frame) × 1000 / tegelik FPS. Videokaader mõõdab kogu viidet, mitte eraldi võrguhüpet. Katse tulemus success/refused/failed; puuduvat liikumist ei loeta nullviiteks. Arvuta keskmine ja max, arvutuslik poll/h = 3600/T (päris poll count eraldi).
 - [Kaamera mõõtmised](Nutilahendused/lab2/docs/camera_measurements.csv): kummagi pildi resolutsioon, kaadrid ja vastuvõetud baidid tegeliku mõõteaja jooksul; FPS = frames / seconds, Mbit/s = bytes × 8 / seconds / 1e6. Viide sama video sündmuse ja kuvatud sündmuse kaadrivahega. Pane mõlema sama hetke pildid juurde.
@@ -45,7 +45,7 @@ python tools/lab12_metrics.py timing Data-Aq/lab2/data/raw_10s.csv
 python tools/lab12_metrics.py pulse Data-Aq/lab2/data/paired_pulses.csv --windows Data-Aq/lab2/data/pulse_windows.csv
 python tools/lab12_metrics.py resolution Data-Aq/lab2/data/resolution_5hz.csv --windows Data-Aq/lab2/data/resolution_windows.csv
 python tools/lab12_metrics.py pump Data-Aq/lab1/data/smart_box_01.csv
-python tools/lab12_metrics.py latency Nutilahendused/lab1/docs/latency.csv
+# L1 algne 23.11 CSV kasutab teist skeemi; vaata Nutilahendused/lab1/docs/latency.md
 python tools/lab12_metrics.py remote Nutilahendused/lab2/docs/remote_latency.csv
 python tools/lab12_metrics.py refit 3d-printing/lab2/docs/refit_test.csv --rounds 10 --glasses-per-round 2
 ```
