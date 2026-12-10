@@ -17,7 +17,10 @@ def main() -> None:
     ap.add_argument("--interval", type=float, default=0.5)
     ap.add_argument("--label", default="vpn", help="lan or vpn")
     ap.add_argument("--output", default="latency_vpn.csv")
+    ap.add_argument("--user", default="", help="Optional HTTP Basic Auth username")
+    ap.add_argument("--password", default="", help="Optional HTTP Basic Auth password")
     args = ap.parse_args()
+    auth = (args.user, args.password) if args.user else None
 
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -29,7 +32,7 @@ def main() -> None:
             ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
             t0 = time.perf_counter()
             try:
-                r = requests.get(args.url, timeout=5.0)
+                r = requests.get(args.url, auth=auth, timeout=5.0)
                 dt = (time.perf_counter() - t0) * 1000.0
                 w.writerow([i, ts, args.label, r.status_code, f"{dt:.2f}"])
                 if r.ok:

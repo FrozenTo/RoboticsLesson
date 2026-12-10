@@ -93,9 +93,21 @@ Measured from a laptop on the Narva College campus network (`172.26.4.x`, behind
    5     5 ms     4 ms     4 ms  1.1.1.1
   ```
 
-### Route C: Station (`NK-009`) → Robot (`192.168.1.6`) + Station Routing Table (Pending `NK-009` Access)
-- **Prediction for `NK-009` → `192.168.1.6`:** **1 hop** (`< 1 ms`), directly on the `192.168.1.0/24` Ethernet link without passing through any router.
-- [ ] Run `route print` and `tracert -d 192.168.1.6` on `NK-009` (see `docs/nk009_runbook.md`).
+### Route C: Station PC (`192.168.1.146`) → Robot (`192.168.1.6`) + Station Routing Table (`10.12.2026`)
+- **Prediction:** **1 hop** (`~1–2 ms`), directly on the `192.168.1.0/24` LAN without routing through any external gateway.
+- **Measured (`tracert -d -h 5 -w 1000 192.168.1.6`):** **1 hop, `2 ms`** (exact match):
+  ```text
+   1     2 ms     2 ms     2 ms  192.168.1.6
+  ```
+- **Station IPv4 Routing Table (`route print -4`, key active routes):**
+  ```text
+  Network Destination        Netmask          Gateway       Interface  Metric
+            0.0.0.0          0.0.0.0      192.168.1.1    192.168.1.146     35
+        192.168.1.0    255.255.255.0         On-link     192.168.1.146    291
+      192.168.1.146  255.255.255.255         On-link     192.168.1.146    291
+  ```
+  - `192.168.1.0/24 On-link` → MG400 (`192.168.1.6`) and AtomS3R (`192.168.1.20`) are reached directly on the ASUS RT-BE58U LAN segment (`1 hop`).
+  - `0.0.0.0/0 -> 192.168.1.1` → All non-LAN traffic (Internet / Droplet) exits via the ASUS RT-BE58U gateway (`192.168.1.1`).
 
 ---
 

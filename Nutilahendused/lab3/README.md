@@ -2,7 +2,7 @@
 
 **Meeskond:** Failed Cube  
 **Droplet:** `narva3.roboarena.org` (Reserved IP `143.198.250.135`, `eth0` IP `174.138.3.104`, hostname `Narva-VPN3`)  
-**Staatus:** WireGuard VPN tunnel (`Narva-VPN3` ↔ `NK-009` ↔ telefon) töötab ja testitud; 48 h tunneli logija käivitatud (`2026-12-05T09:05:31Z`).
+**Staatus:** Valmis (`10.12.2026`) — ASUS RT-BE58U ruuter + WireGuard VPN (`Narva-VPN3` ↔ ASUS ruuter ↔ jaamaarvuti ↔ telefon) töötab, 48 h tunneli logi (`98,28%` kättesaadavus), 30 LAN vs 30 VPN latentsus, USB kaamera voog üle VPN-i ja 3/3 ühenduse katkemise ohutuspeatused on mõõdetud ja dokumenteeritud.
 
 ---
 
@@ -25,10 +25,20 @@
   - [`docs/safety_agreement.md`](docs/safety_agreement.md) — Labor 3 otsejuhtimise ohutuskokkulepe.
   - [`docs/nk009_runbook.md`](docs/nk009_runbook.md) — samm-sammult juhend `NK-009` peal katsete tegemiseks.
 
-### 48-tunni tunneli logija (`src/tunnel_logger.py`, `src/summarize_tunnel.py`)
-- Teenus `tunnel-logger.service` jookseb dropletis `Narva-VPN3` ja pingib `10.66.66.2` iga **10 sekundi** tagant.
-- Puhas 48 h mõõtmine käivitati **`2026-12-05T09:05:31Z`**; vahekontroll `2026-12-05T10:00Z`: **`331/331` (`100,00 %` kättesaadavus), `0` katkestust, RTT `min=28,1 / avg=29,8 / max=116,0 ms`**.
-- Pärast 48 h täitumist (`2026-12-07T09:05Z`) kopeeritakse `/home/daniel/tunnel_logger/tunnel_48h.csv` failiks `data/tunnel_48h.csv`.
+### 48-tunni tunneli logi (`data/tunnel_48h.csv`, `src/tunnel_logger.py`, `src/summarize_tunnel.py`)
+- Teenus `tunnel-logger.service` jooksis dropletis `Narva-VPN3` ja pingis ASUS RT-BE58U tunneli IP-d (`10.66.66.2`) iga **10 sekundi** tagant.
+- **Esimesed 48 tundi (`2026-12-06T07:57:06Z` → `2026-12-08T07:56:58Z`):** `17 280` näitu, **`98,28%` kättesaadavus** (`16 982 / 17 280`), RTT `min=27,0 / avg=29,1 / max=114,0 ms`, `36` katkestust, pikim katkestus `2570 s` (`42,8 min`, automaatne taastumine).
+- **Kogu logi (`98,56 h`, `35 482` näitu kuni `2026-12-10T10:30:46Z`):** sisaldab ka hilisemat `47,99 h` ruuteri väljalülituse/teisalduse akent (`2026-12-08T10:19:58Z` → `2026-12-10T10:19:06Z`), mille järel tunnel taastus automaatselt (`10:19:16Z`).
+
+### Mõõtmistulemused (`10.12.2026`)
+| Katse | Tulemus | Tõend |
+|---|---|---|
+| **LAN latentsus (30× HTTP 200)** | `min=3,2 / avg=10,5 / max=29,6 ms` | [`data/latency_lan.csv`](data/latency_lan.csv) |
+| **VPN latentsus (30× HTTP 200)** | `min=62,1 / avg=113,9 / max=1131,9 ms` | [`data/latency_vpn.csv`](data/latency_vpn.csv) |
+| **USB kaamera (`1280×720` MJPEG)** | LAN `6,54 FPS / 4879 kbps` vs VPN `6,47 FPS / 4846 kbps` | [`src/measure_cameras.py`](src/measure_cameras.py) |
+| **Katkemise ohutuspeatus (3/3)** | `1343 ms`, `1906 ms`, `1860 ms` (kõik `busy=True` → `HTTP 200 /api/robot/stop`) | [`src/disconnect_watchdog.py`](src/disconnect_watchdog.py) |
+| **Ruuteri taaskäivitus** | Automaatne WireGuard taastumine **`100 s`** | [`docs/vpn_setup.md`](docs/vpn_setup.md) |
+| **Katkise marsruudi test** | `narva3-wg` OFF → LAN & Internet töötasid, VPN `100%` kadu, ON → kohene taastumine | [`docs/routing.md`](docs/routing.md) |
 
 ### Labor 3 tööriistad ja püsivara (valmis ja kompileeritud)
 - **AtomS3R Labor 3 püsivara (`firmware/`, [`docs/atom_page.md`](docs/atom_page.md)):**
@@ -40,18 +50,8 @@
 
 ---
 
-## 2. Veel teha (Labor 3 kontrollnimekiri)
-
-- [ ] Aadressiplaan tabelina ja `draw.io` skeemina + ruuteri seadistus (kui tunnel liigutatakse jaamalt ruuterisse)
-- [ ] `docs/routing.md`: jaama ja ruuteri ruutimistabelid, 3 teekonna ennustused vs `traceroute` tulemused, NAT selgitus (`193.40.211.66`)
-- [ ] Ruuteri/jaama taaskäivituse automaatse taastumise aja mõõtmine + ühe marsruudi meelega katki tegemine
-- [ ] Latentsuse mõõtmine: 30 vajutust labori võrgus vs 30 läbi VPN-i (`data/`)
-- [ ] Mõlema kaamera viide, FPS ja ribalaius läbi VPN-i (mobiilse andmesidega)
-- [ ] Ühenduse katkemise ohutuspeatus keset liigutust (implementeeritud ja 3 korda testitud)
-- [ ] 48 h logi eksport `data/tunnel_48h.csv` + kättesaadavus % ja pikim katkestus
-- [ ] Ohutuskokkuleppe täiendamine otsejuhtimise jaoks
-- [ ] AtomS3R lehe täiendamine: solenoidklapi ja UV LED-i seaded ja testinupud (`docs/atom_page.md`, `firmware/`)
-- [ ] `docs/bom.md` + `AGENTS.md` + tag `smart-solutions-lab3`
+## 2. Kontrollnimekiri
+Vt detailset tõenditega kontrollnimekirja failis [`CHECKLIST.md`](CHECKLIST.md) (kõik põhinõuded täidetud, tag `smart-solutions-lab3`).
 
 ---
 
@@ -62,3 +62,12 @@
 * **Juhtus (numbrid):** Mõlemad peer'id tegid handshake'i. `NK-009` paistab dropletile labori NAT aadressilt `193.40.211.66`, telefon mobiili IP-lt `46.131.66.120`. Tunneli RTT `Narva-VPN3` → `10.66.66.2` oli `28.1–31.3 ms`. Telefonis (4G+, WiFi väljas, VPN sees) avanes `http://10.66.66.2:8765` (`MG400 Studio v1.9.4`); VPN-i väljalülitamisel leht enam ei avanenud. Puhas 48 h logi algas `2026-12-05T09:05:31Z`.
 * **Otsustasime, ja miks:** Kasutasime `download.wireguard.com` ülikooli võrgu bloki tõttu dropleti kaudu alla laetud ametlikku offline MSI paigaldajat (`wireguard-amd64-1.1.1.msi`). Privaatvõtmeid ei kopeeritud kordagi ühestki seadmest välja.
 * **Lahti järgmiseks korraks:** Lisada `MG400_LAN_PASSWORD` parool `NK-009` serverile, mõõta latentsused ja kaamerad üle VPN-i, teha ruutimistabeli/traceroute analüüs (`docs/routing.md`), testida ühenduse katkemist keset liigutust, lisada Atomile klapi ja UV LED-i juhtimine ning eksportida 48 h `tunnel_48h.csv`.
+
+**06.12.2026 — kohal: Daniel**
+* **Tegime:** Seadistasime labori ruuteri **ASUS RT-BE58U** (`192.168.1.1/24`, DHCP `100–200`, AtomS3R staatiline broneering `192.168.1.20`), ühendasime ruuteri WireGuard VPN Fusion profiiliga (`narva3-wg` → `10.66.66.2`), tegime taaskäivituse taastumise katse, ruutimistabeli analüüsi ja tahtliku katkise marsruudi katse, ning kinnitasime AtomS3R Lab 3 püsivara + HTTPS Postkontori töö uues võrgus.
+* **Juhtus (numbrid):** Ruuteri taaskäivituse automaatne WireGuard taastumine kestis **`100 s`** (RTT `27,5 ms`). Katkise marsruudi testis (`narva3-wg` OFF) töötasid LAN (`192.168.1.20`) ja internet (`1.1.1.1`, `4 ms`) edasi, VPN langes `100%` kaoga ja taastus kohe sisselülitamisel. Käivitati puhas 48 h logi ruuteri vastu (`2026-12-06T07:57:06Z`).
+
+**10.12.2026 — kohal: Daniel**
+* **Tegime:** Ühendasime MG400 (`192.168.1.6`) ASUS RT-BE58U LAN1 porti ja USB veebikaamera jaamaarvutisse, käivitasime `mg400_grid_website_v20` (`MG400_LAN_PASSWORD` autentimisega pordil `8765`), lisasime jaamaarvuti WireGuard peer'iks (`10.66.66.4`), eksportisime 48 h tunneli logi ning tegime LAN vs VPN latentsuse, USB kaamera ja 3× ühenduse katkemise ohutuspeatuse katsed.
+* **Juhtus (numbrid):** `tracert 192.168.1.6` = 1 hop (`2 ms`), MG400 pordid `29999/30003/30005` töötasid (`online: true`). LAN latentsus (`30/30`): `min=3,2 / avg=10,5 / max=29,6 ms`; VPN latentsus (`30/30`): `min=62,1 / avg=113,9 / max=1131,9 ms`. USB kaamera (`1280×720`): LAN `6,54 FPS / 4879 kbps`, VPN `6,47 FPS / 4846 kbps`. Telefonist (4G+ + WireGuard) tehtud `transfer`-liikumiste keskel peatas `disconnect_watchdog.py` roboti **3/3 korda** (`1343 ms`, `1906 ms`, `1860 ms`, `HTTP 200 /api/robot/stop`). Esimese 48 h tunneli kättesaadavus oli **`98,28%`** (`16 982 / 17 280`, RTT avg `29,1 ms`).
+* **Otsustasime, ja miks:** Kasutasime MG400 tagasisideks porti `30005` (`200 ms`, `1440 B` kaadrid), kuna port `30004` ei saatnud aktiivses olekus kaadreid. Kõik testid on tõendatud CSV-de ja logidega; loome tag'i `smart-solutions-lab3`.
