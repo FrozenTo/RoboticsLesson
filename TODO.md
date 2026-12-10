@@ -116,3 +116,18 @@
 ### CAD files received 2026-12-05
 - [x] Six Fusion archives received from team; correct repository paths and exact blob hashes recorded in [received_models_2026-12-05.md](3d-printing/received_models_2026-12-05.md).
 - [ ] Copy six binary files from prepared archive into repo, commit and verify hashes; do not overwrite existing versions.
+
+---
+
+## E. Remaining for Smart Solutions Lab 4 (`smart-solutions-lab4`) — Shared DB, Workflow Recorder & Read-Only MCP
+
+Full checklist: [`Nutilahendused/lab4/CHECKLIST.md`](Nutilahendused/lab4/CHECKLIST.md)
+
+- [x] **Safety agreement updated (`10.12.2026`):** Extended Lab 3 safety rules for remote workflow playback, operator lock, UV LED in-room rule, and read-only MCP door ([`Nutilahendused/lab4/docs/safety_agreement.md`](Nutilahendused/lab4/docs/safety_agreement.md)).
+- [ ] **1. Record schema (`docs/record.md`):** Agree with Data Acquisition L4 & other teams on locked JSON record format (fields, units, origins, tag vs field, curve/image storage, lock date & sign-off).
+- [ ] **2. MQTT → Database on `Narva-VPN3` (`server/`):** MQTT broker + DB listener bound **only** to WireGuard `10.66.66.1`, per-team credentials/topic ACL, QoS justification, `draw.io` diagram, and **500-record count test** (0 lost, 0 duplicates).
+- [ ] **3. Offline buffering (`src/` + `firmware/`):** Station queue until droplet ACK + DB dedup by `cycle` + AtomS3R flash buffer before send; pass **10-min VPN outage** test and **mid-cycle Atom power-cut** test (0 lost, 0 duplicates).
+- [ ] **4. Workflow recorder (`src/` + `workflows/` + `docs/workflow.md`):** Save poses + actions (`move`, `suction_on/off`, `dispense`, `cure`, `blow`, `wait`) to JSON, pre-flight reach & safety-limit validation, first play at 20% speed, and **20× repeat test**.
+- [ ] **5. Operator lock & 5-min acceptance test:** Single-operator lock ("Take control" / "Release" + idle timeout) + unassisted **< 5 min** pick-and-place workflow test by another team.
+- [ ] **6. Read-only MCP door (`src/` + `docs/mcp.md`):** Single Flask JSON-RPC route (`guide`, `status`, `look`, allowlisted `api`), closed by default, rotating secret link (VPN-only), auto-close, call log, plain-language replies on closed/forbidden calls, and **3-question agent test**.
+- [ ] **Deliverables & Tag:** `docs/bom.md`, `README.md` + development log, updated `Nutilahendused/AGENTS.md`, and Git tag `smart-solutions-lab4`.
