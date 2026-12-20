@@ -78,3 +78,11 @@ Päeva kogu tööjärjekord, tõrked, mõõtmised, piirangud ning jätkamise pun
 - **Otsus:** üks Atom ja kaks releed. UV draiveri toite lülitamine COM–NO kaudu on kavandatud, sest DIM lahtiselt aktiveerub ja 3,3 V HIGH ei ole garanteeritud. UV ja klapi impulsid testis vastastikku välistatud. Uued UV / STATUS vastused ja STOP mõlemale, väiketähed lubatud; UV 50–1000 ms kuivkatse piir. GPIO7 ühenduse ning relee boot/reset käitumise kontroll enne koormust.
 - **Tarkvarakatse:** hosti C++11 imitatsiooni testid läbitud; PlatformIO build ja upload ning riistvaraline test kinnitamata. Uusi mõõteandmeid ei lisatud. [Püsivara ja katsejuhis](../src/relay_timer_test/README.md).
 - **Edasi:** koormuseta pulse/UV/STOP test, COM–NO ja alglaadimise kontroll, UV LED nimivool ja kaitsekate, ajamõõtmine, silikooni sobivus ja pneumaatika.
+
+### 20.12.2026 — solenoidi ja UV ühine kohalik juhtimisrakendus
+
+- **Osalejad:** Toomas (riistvara kokkuvõte); tarkvaramuudatus tehtud ChatGPT abil. Füüsilise katse täpne osalejate nimekiri kinnitamata.
+- **Teatatud riistvara seis:** üks AtomS3R, kaks M5Stack U023 releed, Crouzet 24 V klapp, Mean Well LDD-350LW (350 mA nimivool), 405 nm LED ja 24 V toide. Toomase kinnitusel mõlemad releed ja lamp töötasid. Püsivara laaditi PlatformIO kaudu lipuga `--no-stub`. Tihendamine, UV ajamõõtmine ja kaitsekatte kontroll on veel lahti. Uusi mõõteväärtusi ei esitatud.
+- **Tarkvara:** `src/solenoid_control.py` toetab eraldi klapi- ja UV-impulsse, eelseadeid, mõlema väljundi tagasisidet, ühist STOP-i, jadaühenduse logi ning aja- ja ühendusevigade käsitlemist. Üle 1000 ms klapi test ja iga UV impulss vajavad ühekordset 15 s kinnitust. Firmware'i piirid 50–3000 / 50–1000 ms säilisid, automaatne väljalülitus jääb Atomile. Ei muudetud püsivara, MG400 ühendust ega serverit.
+- **Tarkvaratest:** 23/23 hosti protokolli-, transpordi- ja juhtnuppude olekutesti (testandmed/imiteeritud jadaühendus), Python süntaks korras. Windowsi GUI ning füüsilise COM-pordi ja releede kooskatse kinnitamata; uusi füüsilisi mõõtmisi ei tehtud.
+- **Edasi:** testida mõlema kanali vastuseid, STOP-i ja USB eemaldamist esmalt koormuseta ning UV-toide isoleeritud; pärast kaitsekatte ja kaitsemeetmete kontrolli UV ajamõõtmine. Pneumaatiline lekkekontroll ja ohutu vooluta olek jätkuvalt vajalikud.
