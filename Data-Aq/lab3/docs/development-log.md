@@ -93,3 +93,10 @@ Päeva kogu tööjärjekord, tõrked, mõõtmised, piirangud ning jätkamise pun
 - **Tähelepanek** — esialgse STATUS-käsu järel saabunud READY käivitas eksliku STOP-i. Jõudeoleku päringud blokeerisid ajutiselt nupud. Logis olid PULSE 100 ja UV 200 algus- ja lõputeated. Uusi füüsilisi mõõtmisi ei tehtud.
 - **Muudatus** — ühendamisel aktsepteeritakse READY teadet kuni esimese olekukontrolli lõpuni. Pärast seda jääb taaskäivituse kaitse alles. Jõudeolekus päringuid ei saadeta. Kinnituskastid eemaldati, klapi jaoks piisab ühest klõpsust. UV impulss käivitub nupu vabastamisel pärast vähemalt 0,6 s allhoidmist. Impulsi lõpetab endiselt Atomi taimer.
 - **Testid** — 30 hostitesti läbitud, sh COM6 sündmuste järjekord ja üks minut imiteeritud jõudeolekut. Järgmiseks kontrollida uut versiooni Windowsis koormuseta ja UV toide eraldatud. UV kaitsekatte kontroll ja ajamõõtmine on veel tegemata.
+
+### 20.12.2026 — kohaliku juhtimisrakenduse v1.2
+
+- **Osalejad** — Toomas täpsustas kasutusviisi. Muudatus tehti ChatGPT abil.
+- **Juhtimine** — UV nupu allhoidmise nõue eemaldati. Üks klõps saadab ühe UV käsu. Lilla nupp näitab valitud kestust. Kestuse muutmine ei käivita lampi. Impulsi ajal on mõlemad käivitusnupud lukus. Atomi taimer ja ühine STOP jäid muutmata.
+- **Kontroll** — 30 hostitesti läbitud, sh ühe klõpsu käsk, korduskäsu tõkestamine ja STOP. Uusi riistvaramõõtmisi ei tehtud.
+- **Edasi** — kontrollida Windowsi rakendust esmalt eraldatud UV toitega. Enne lambi kasutamist kontrollida kaitsekatet ja kaitsevahendeid.

@@ -12,7 +12,6 @@ BAUD = 230400
 POLL_MS = 40
 BOOT_WAIT = 0.5
 REPLY_TIMEOUT = 1.5
-UV_HOLD_SECONDS = 0.6
 MAX_RX_LINE = 512
 MIN_MS = 50
 LIMITS = {"PULSE": 3000, "UV": 1000}
@@ -103,12 +102,10 @@ class RelaySession:
         if self.can_check:
             self._check()
 
-    def start(self, channel, value, *, authorized=False):
+    def start(self, channel, value):
         ms = duration_ms(channel, value)
         if not self.ready:
             return False
-        if channel == "UV" and not authorized:
-            raise ValueError("Hold the UV button, then release to send one pulse.")
         self.phase = "await_start"
         self.message = f"{LABELS[channel]} requested — waiting for firmware"
         self.outputs[channel] = None
@@ -242,8 +239,6 @@ class App:
         self.connection = tk.StringVar(value="Disconnected")
         self.status = tk.StringVar(value="Disconnected — outputs not confirmed")
         self.ms = {"PULSE": tk.StringVar(value="200"), "UV": tk.StringVar(value="100")}
-        self.uv_press = None
-        self.uv_hint_timer = None
         self.pending_disconnect = False
         self.pending_close = False
         self.session = RelaySession(self.write, self.note)
@@ -252,7 +247,7 @@ class App:
         self.duration_widgets = {}
         self.range_labels = {}
 
-        root.title("Lab 3 | Solenoid & UV control · v1.1")
+        root.title("Lab 3 | Solenoid & UV control · v1.2")
         root.geometry("820x660")
         root.minsize(760, 600)
         panel = ttk.Frame(root, padding=16)
@@ -309,14 +304,7 @@ class App:
             else:
                 ttk.Label(frame, text="Local use only. Check enclosure and eye/skin protection.",
                           wraplength=290).pack(anchor="w", pady=(0, 8))
-                # No command binding: a keyboard shortcut or a quick click
-                # must never trigger the lamp. Only a deliberate release can.
-                button = ttk.Button(frame, text="Hold UV for 0.6 s, then release", takefocus=False)
-                button.bind("<ButtonPress-1>", self.press_uv)
-                button.bind("<ButtonRelease-1>", self.release_uv)
-                button.bind("<Leave>", self.cancel_uv)
-                root.bind("<FocusOut>", self.on_focus_out, add="+")
-                root.bind("<Unmap>", self.on_focus_out, add="+")
+                button = self.make_uv_button(frame)
             self.activation[channel] = button
             button.pack(fill="x", side="bottom", ipady=4)
             self.ms[channel].trace_add("write", self.duration_changed)
@@ -362,52 +350,21 @@ class App:
         self.log.see("end")
         self.log.configure(state="disabled")
 
+    def make_uv_button(self, parent):
+        # Use a normal single click, without focus traversal or a keyboard shortcut.
+        button = tk.Button(parent, text="Pulse UV lamp", takefocus=False, state="disabled",
+                           bg="#62389b", fg="white", activebackground="#492276",
+                           activeforeground="white", disabledforeground="#cec1df",
+                           command=lambda: self.activate("UV"))
+        button.bind("<KeyPress>", lambda event: "break")
+        return button
+
     def duration_changed(self, *_):
-        self.cancel_uv()
         self.render()
-
-    def on_focus_out(self, event):
-        if event.widget is self.root:
-            self.cancel_uv()
-
-    def cancel_uv(self, event=None):
-        if self.uv_hint_timer is not None:
-            self.root.after_cancel(self.uv_hint_timer)
-            self.uv_hint_timer = None
-        if self.uv_press is not None:
-            self.uv_press = None
-            self.activation["UV"].configure(text="Hold UV for 0.6 s, then release")
-
-    def press_uv(self, event):
-        self.cancel_uv()
-        if (self.ser is not None and self.session.ready and not self.pending_disconnect
-                and not self.activation["UV"].instate(["disabled"])):
-            self.uv_press = (self.session.clock(), self.ms["UV"].get())
-            self.activation["UV"].configure(text="Keep holding…")
-            self.uv_hint_timer = self.root.after(int(UV_HOLD_SECONDS * 1000), self.uv_hint)
-        return "break"
-
-    def uv_hint(self):
-        self.uv_hint_timer = None
-        if self.uv_press is not None:
-            self.activation["UV"].configure(text=f"Release for one {self.uv_press[1]} ms UV pulse")
-
-    def release_uv(self, event):
-        press = self.uv_press
-        self.cancel_uv()
-        button = self.activation["UV"]
-        if (press is not None and self.session.clock() >= press[0] + UV_HOLD_SECONDS
-                and 0 <= event.x < button.winfo_width() and 0 <= event.y < button.winfo_height()
-                and press[1] == self.ms["UV"].get() and self.session.ready
-                and not button.instate(["disabled"])):
-            self.activate("UV", authorized=True)
-        return "break"
 
     def render(self):
         connected = self.ser is not None
         ready = connected and self.session.ready and not self.pending_disconnect
-        if not ready:
-            self.cancel_uv()
         self.connection.set(f"Connected · {self.ser.port}" if connected else "Disconnected")
         self.status.set(self.session.message)
         self.conn.configure(text="Disconnecting…" if self.pending_disconnect else ("Disconnect" if connected else "Connect"),
@@ -424,6 +381,9 @@ class App:
                 ms = duration_ms(channel, self.ms[channel].get())
             except ValueError:
                 ms = None
+            if channel == "UV":
+                self.activation[channel].configure(
+                    text=f"Pulse UV lamp · {ms} ms" if ms is not None else "Pulse UV lamp")
             self.range_labels[channel].configure(
                 text=f"{MIN_MS}–{LIMITS[channel]} ms" + (" required" if ms is None else ""),
                 foreground="#a62828" if ms is None else "")
@@ -453,11 +413,11 @@ class App:
             raise OSError("Serial write incomplete")
         self.note("> " + command)
 
-    def activate(self, channel, *, authorized=False):
+    def activate(self, channel):
         if self.ser is None or self.pending_disconnect:
             return
         try:
-            self.session.start(channel, self.ms[channel].get(), authorized=authorized)
+            self.session.start(channel, self.ms[channel].get())
         except ValueError as exc:
             messagebox.showwarning("Pulse", str(exc))
         except OSError as exc:

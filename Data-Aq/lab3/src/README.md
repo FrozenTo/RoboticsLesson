@@ -34,7 +34,7 @@ python src/solenoid_control.py
 230400 baud, COM-port valitav. Solenoid (GPIO2, GPIO6 võrdlussignaal) ja UV lamp (GPIO7) on GUI-s eraldi. GPIO5 on rõhuanduri jaoks reserveeritud.
 
 - Solenoid: `PULSE <50–3000>` ms, käivita ühe klõpsuga. 3000 ms on ette nähtud ainult koormuseta katseks.
-- UV: `UV <50–1000>` ms, ajutine katsepiir, mitte kõvendusretsept. Käivita ainult kohapeal, kui kaitsekate ja sobivad kaitsevahendid on kontrollitud. Hoia UV nuppu vähemalt 0,6 s all ja vabasta nupul. Lühike klõps või kursori nupult eemaldamine tühistab toimingu. Valitud impulsi kestus ei sõltu nupu allhoidmise ajast. Tarkvara ei kontrolli füüsilist kaitsekatet.
+- UV: `UV <50–1000>` ms, ajutine katsepiir, mitte kõvendusretsept. Käivita ainult kohapeal, kui kaitsekate ja sobivad kaitsevahendid on kontrollitud. Üks klõps lillal UV nupul käivitab ühe valitud kestusega impulsi. Kestuse valimine ei käivita lampi. Tarkvara ei kontrolli füüsilist kaitsekatet.
 - Mõlemad aktiveerimisnupud lukustuvad kuni impulsi lõpu ja mõlema OFF-oleku kinnituseni. Atomi riistvarataimer lõpetab impulsi; Python ei määra tegelikku väljalülitamishetke ega korda automaatselt käsku.
 - `STATUS` kontrollib mõlemat väljundit ühendamisel, pärast impulsi lõppu ja nupu „Check status“ vajutamisel. Jõudeolekus ei saadeta päringuid. Kui püsivara vaikib ja operatsioonisüsteem ühenduse katkemist ei tuvasta, ilmneb see alles järgmise päringu või käsu ajal. ON / OFF tähendab püsivara teatatud juhtolekut, mitte mõõdetud õhuvoolu, releekontakte ega valgust. Teadmata olek kuvatakse UNKNOWN.
 - Ühine `STOP` lülitab mõlemad väljundid välja. Vastuse ajalõpu või vea korral üritab GUI saata STOP-i; enne uut impulssi on vajalik kinnitatud olek. Ühenduse sulgemisel oodatakse STOPPED-vastust või ajalõppu. Ühenduse kadumisel ei eeldata OFF-olekut. STOP ei asenda füüsilist hädaseiskamist ega toite eraldamist.
@@ -46,4 +46,4 @@ Hosti automaattestid (ilma riistvarata, Lab 3 juurekaustast):
 python -m unittest discover -s src -p "test_solenoid_control.py" -v
 ```
 
-Versiooni 1.1 kõik 30 hostitesti on läbitud. Uuendatud rakenduse katse Windowsis füüsilise Atomiga on veel tegemata. Den1ko MG400 ühendus, server ja Atomi püsivara jäävad muutmata.
+Versiooni 1.2 kõik 30 hostitesti on läbitud. Uuendatud rakenduse katse Windowsis füüsilise Atomiga on veel tegemata. Den1ko MG400 ühendus, server ja Atomi püsivara jäävad muutmata.
