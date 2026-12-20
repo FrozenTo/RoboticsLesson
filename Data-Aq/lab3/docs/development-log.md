@@ -70,3 +70,11 @@ Päeva kogu tööjärjekord, tõrked, mõõtmised, piirangud ning jätkamise pun
 - **Mõõtmine:** `PULSE 1000` ajal mähisel 23,98 V. Kasutaja kinnitusel suunati aktiveerimisel õhk süstlasse. Rõhku, õhuvoolu ja korduste arvu ei mõõdetud. Tihendus on puudu.
 - **Otsustasime:** statsionaarne Gridfinity paigutus vähendab robotile lisatavat massi; täpne paigutus pärast katseid. Loodud Minitermi asemel eraldi GUI, mille riistvaraline test pole kinnitatud; MG400/jaama veebiliides ja ühendus den1ko vastutusel.
 - **Lahti:** silikoon ja lekkekontroll, pumba eraldamine ning süstla atmosfääri ventimine vooluta olekus, rõhuanduri taastamine, UV ja järgmised mõõtmised. [Vahekatsete protokoll](solenoid-progress-2026-12-20.md).
+
+### 20.12.2026 — UV draiver ja kahe relee kuivkatse püsivara
+
+- **Osalejad:** Toomas ja meeskonnakaaslane (täpne nimekiri kinnitamata).
+- **Tegime:** fotolt tuvastati Mean Well LDD-350LW (350 mA nimivool); Toomas teatas, et eraldiseisvas katses LED süttis. Tegelikku LED-i voolu ega pinget selles katses ei ole dokumenteeritud, täpne LED-i mudel kinnitamata. Teine M5Stack U023 olemas; GPIO7 valitud tagumise viigupesa kaudu, GPIO2/6 ja GPIO5 otstarve säilib. 
+- **Otsus:** üks Atom ja kaks releed. UV draiveri toite lülitamine COM–NO kaudu on kavandatud, sest DIM lahtiselt aktiveerub ja 3,3 V HIGH ei ole garanteeritud. UV ja klapi impulsid testis vastastikku välistatud. Uued UV / STATUS vastused ja STOP mõlemale, väiketähed lubatud; UV 50–1000 ms kuivkatse piir. GPIO7 ühenduse ning relee boot/reset käitumise kontroll enne koormust.
+- **Tarkvarakatse:** hosti C++11 imitatsiooni testid läbitud; PlatformIO build ja upload ning riistvaraline test kinnitamata. Uusi mõõteandmeid ei lisatud. [Püsivara ja katsejuhis](../src/relay_timer_test/README.md).
+- **Edasi:** koormuseta pulse/UV/STOP test, COM–NO ja alglaadimise kontroll, UV LED nimivool ja kaitsekate, ajamõõtmine, silikooni sobivus ja pneumaatika.
