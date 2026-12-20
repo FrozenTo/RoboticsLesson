@@ -62,3 +62,11 @@ Sergei kinnitas, et FNIRSI-1013D CH2 näitas klapi impulssi. Täpne amplituud ja
 ### 06.12.2026 — päeva lõpetamine
 
 Päeva kogu tööjärjekord, tõrked, mõõtmised, piirangud ning jätkamise punkt on [koondprotokollis](session_2026-12-06.md). Fotode üleslaadimise kaust ja register: [images/2026-12-06](images/2026-12-06/README.md). Järgmisel korral alustame ohutu pneumaatilise vooluta oleku kontrollist. Uusi mõõtmisi selle dokumenteerimise ajal ei tehtud.
+
+## 20.12.2026 — varasemate detsembri klapikatsete koond
+
+- **Osalejad:** Toomas ja meeskonnakaaslane; täpne osalejate nimekiri ning üksikkatsete kuupäevad kinnitamata. Toomase edastatud tähelepanekud ja fotod.
+- **Tegime:** prinditud v5 `seib` ja `mount` kokku pandud kolme poldiga; õhuühendusi proovitud, voolikud hambaorkudega fikseeritud. Jadaühendus COM6, 230400 baud, `PULSE 200` kaks klõpsu.
+- **Mõõtmine:** `PULSE 1000` ajal mähisel 23,98 V. Kasutaja kinnitusel suunati aktiveerimisel õhk süstlasse. Rõhku, õhuvoolu ja korduste arvu ei mõõdetud. Tihendus on puudu.
+- **Otsustasime:** statsionaarne Gridfinity paigutus vähendab robotile lisatavat massi; täpne paigutus pärast katseid. Loodud Minitermi asemel eraldi GUI, mille riistvaraline test pole kinnitatud; MG400/jaama veebiliides ja ühendus den1ko vastutusel.
+- **Lahti:** silikoon ja lekkekontroll, pumba eraldamine ning süstla atmosfääri ventimine vooluta olekus, rõhuanduri taastamine, UV ja järgmised mõõtmised. [Vahekatsete protokoll](solenoid-progress-2026-12-20.md).

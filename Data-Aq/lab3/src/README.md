@@ -21,3 +21,14 @@ python ../lab2/src/capture_100hz.py --port COM4 --expect-config opamp --trial-id
 ```
 
 See on rõhusignaali logija, mitte Lab 3 klapi/IRQ püsivara. Kontrolli cal_ok=1.
+
+## Jadaühenduse GUI — `solenoid_control.py`
+
+Minitermi asemel saab kasutada Python/Tkinteri abivahendit olemasoleva `relay_timer_test` püsivara jaoks. Sulge enne ühendamist muu jadamonitor. COM6 on viimati kasutatud port, vali tegelik port GUI-s. Käivitamine Lab 3 juurekaustast:
+
+```powershell
+python -m pip install pyserial
+python src/solenoid_control.py
+```
+
+230400 baud, `STATUS`, `STOP` ja 50–1000 ms üksikimpulsid. Näidatakse püsivara teatatud olekut, mitte mõõdetud õhuvoolu. Süntaks kontrollitud, GUI füüsiline katse kinnitamata. STOP ei asenda hädaseiskamist; kasutada ainult juhendatud testseadistuses. Ei muuda den1ko MG400 veebiliidese ega Atomi veebipüsivara funktsionaalsust.

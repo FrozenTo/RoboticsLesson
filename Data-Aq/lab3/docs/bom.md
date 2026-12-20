@@ -24,3 +24,5 @@
 **Enne ühendamist kontrolli:** päris solenoidklapi toitespetsifikatsioon, relee kontaktide DC induktiivkoormus, kaitsedioodi sobivus, GPIO lubatud pinge 3,3 V, LED draiveri ühendus ja ühenduste vooluta asend. Ära asenda neid mõõdetud väärtustega oletusi.
 
 Ühine tellimistabel: https://moodle.ut.ee/mod/url/view.php?id=1535601
+
+**20.12.2026 täpsustus:** Crouzet mähise klemmidel mõõdeti 23,98 V käsu `PULSE 1000` ajal. V5 PLA klapikinnitus ja kolm kinnituspolti, voolikud ning hambaorgid on prototüübis kasutatud; silikoontihendus veel puudu. Tihendusmaterjali täpne toode, vooluta klapiasend ja rõhukindlus kinnitamata. [Vahekatse](solenoid-progress-2026-12-20.md) ja [3D prototüüp](../../../3d-printing/lab3/README.md).

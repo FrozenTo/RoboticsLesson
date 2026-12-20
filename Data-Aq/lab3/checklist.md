@@ -1,7 +1,7 @@
 # Andmehõive — Labor 3 kontrollnimekiri
 
 **Alus:** [õppejõu originaalne laboriülesanne](docs/assignment_original.md).  
-**Seisuga 06.12.2026:** ruudud tähistavad ainult kinnitatud osatulemusi; täielik ülevaade [päeva koondprotokollis](docs/session_2026-12-06.md). Valmis mall või kood **ei ole mõõdetud tulemus**.
+**Seisuga 20.12.2026:** ruudud tähistavad ainult kinnitatud osatulemusi; [06.12 koondprotokoll](docs/session_2026-12-06.md) ja [uuem vahekatse](docs/solenoid-progress-2026-12-20.md). Valmis mall või kood **ei ole mõõdetud tulemus**.
 
 ## 1. Klapp, taimer, UV LED
 
@@ -11,6 +11,9 @@
 
 - [x] Crouzet 81519 olemas, märgistus DC 24 V / 1 W / 24/44/MM; Sergei kinnitas varasemat klapi kontrolli ja enda joodetud kaitsedioodi. M5Stack Mini 3A Relay Unit olemas. Vt [arenduspäevikut](docs/development-log.md). Varasema kontrolli mõõtenumbrid puuduvad; 06.12 elektrilised näidud on ülal.
 
+- [x] V5 klapikinnitus prinditud ja kokku pandud; voolikud hambaorkudega fikseeritud. [3D printimise prototüüp](../../3d-printing/lab3/README.md).
+- [x] `PULSE 1000` ajal mähise klemmidel 23,98 V; impulsi ajal õhk liikus süstla suunas (kvalitatiivne kasutaja kinnitus). [Vahekatse](docs/solenoid-progress-2026-12-20.md).
+- [ ] Voolikute silikoontihendus, lekkekatse ja rõhukindluse kontroll.
 - [ ] Klapi 3/2 asend on multimeetriga ja pneumaatiliselt kontrollitud: vooluta süstal õhku, pump eraldatud.
 - [ ] Klapi mähise pinge/vool, relee kontaktide lubatud DC koormus ning kaitsediood kontrollitud; skeem olemas.
 - [x] Riistvarataimeri elektriline kuivkatse: 50, 60, 70, 80, 100 ms × 10; kasutaja kinnitas 50/50 nominaalile vastavat katset. [Koondtulemus](docs/relay_pulse_test_2026-12-06.md).
