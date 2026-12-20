@@ -78,3 +78,25 @@ Päeva kogu tööjärjekord, tõrked, mõõtmised, piirangud ning jätkamise pun
 - **Otsus:** üks Atom ja kaks releed. UV draiveri toite lülitamine COM–NO kaudu on kavandatud, sest DIM lahtiselt aktiveerub ja 3,3 V HIGH ei ole garanteeritud. UV ja klapi impulsid testis vastastikku välistatud. Uued UV / STATUS vastused ja STOP mõlemale, väiketähed lubatud; UV 50–1000 ms kuivkatse piir. GPIO7 ühenduse ning relee boot/reset käitumise kontroll enne koormust.
 - **Tarkvarakatse:** hosti C++11 imitatsiooni testid läbitud; PlatformIO build ja upload ning riistvaraline test kinnitamata. Uusi mõõteandmeid ei lisatud. [Püsivara ja katsejuhis](../src/relay_timer_test/README.md).
 - **Edasi:** koormuseta pulse/UV/STOP test, COM–NO ja alglaadimise kontroll, UV LED nimivool ja kaitsekate, ajamõõtmine, silikooni sobivus ja pneumaatika.
+
+### 20.12.2026 — solenoidi ja UV ühine kohalik juhtimisrakendus
+
+- **Osalejad:** Toomas (riistvara kokkuvõte); tarkvaramuudatus tehtud ChatGPT abil. Füüsilise katse täpne osalejate nimekiri kinnitamata.
+- **Teatatud riistvara seis:** üks AtomS3R, kaks M5Stack U023 releed, Crouzet 24 V klapp, Mean Well LDD-350LW (350 mA nimivool), 405 nm LED ja 24 V toide. Toomase kinnitusel mõlemad releed ja lamp töötasid. Püsivara laaditi PlatformIO kaudu lipuga `--no-stub`. Tihendamine, UV ajamõõtmine ja kaitsekatte kontroll on veel lahti. Uusi mõõteväärtusi ei esitatud.
+- **Tarkvara:** `src/solenoid_control.py` toetab eraldi klapi- ja UV-impulsse, eelseadeid, mõlema väljundi tagasisidet, ühist STOP-i, jadaühenduse logi ning aja- ja ühendusevigade käsitlemist. Üle 1000 ms klapi test ja iga UV impulss vajavad ühekordset 15 s kinnitust. Firmware'i piirid 50–3000 / 50–1000 ms säilisid, automaatne väljalülitus jääb Atomile. Ei muudetud püsivara, MG400 ühendust ega serverit.
+- **Tarkvaratest:** 23/23 hosti protokolli-, transpordi- ja juhtnuppude olekutesti (testandmed/imiteeritud jadaühendus), Python süntaks korras. Windowsi GUI ning füüsilise COM-pordi ja releede kooskatse kinnitamata; uusi füüsilisi mõõtmisi ei tehtud.
+- **Edasi:** testida mõlema kanali vastuseid, STOP-i ja USB eemaldamist esmalt koormuseta ning UV-toide isoleeritud; pärast kaitsekatte ja kaitsemeetmete kontrolli UV ajamõõtmine. Pneumaatiline lekkekontroll ja ohutu vooluta olek jätkuvalt vajalikud.
+
+### 20.12.2026 — kohaliku juhtimisrakenduse v1.1 parandus
+
+- **Osalejad** — Toomas esitas COM6 logi. Tarkvaraparandus tehti ChatGPT abil.
+- **Tähelepanek** — esialgse STATUS-käsu järel saabunud READY käivitas eksliku STOP-i. Jõudeoleku päringud blokeerisid ajutiselt nupud. Logis olid PULSE 100 ja UV 200 algus- ja lõputeated. Uusi füüsilisi mõõtmisi ei tehtud.
+- **Muudatus** — ühendamisel aktsepteeritakse READY teadet kuni esimese olekukontrolli lõpuni. Pärast seda jääb taaskäivituse kaitse alles. Jõudeolekus päringuid ei saadeta. Kinnituskastid eemaldati, klapi jaoks piisab ühest klõpsust. UV impulss käivitub nupu vabastamisel pärast vähemalt 0,6 s allhoidmist. Impulsi lõpetab endiselt Atomi taimer.
+- **Testid** — 30 hostitesti läbitud, sh COM6 sündmuste järjekord ja üks minut imiteeritud jõudeolekut. Järgmiseks kontrollida uut versiooni Windowsis koormuseta ja UV toide eraldatud. UV kaitsekatte kontroll ja ajamõõtmine on veel tegemata.
+
+### 20.12.2026 — kohaliku juhtimisrakenduse v1.2
+
+- **Osalejad** — Toomas täpsustas kasutusviisi. Muudatus tehti ChatGPT abil.
+- **Juhtimine** — UV nupu allhoidmise nõue eemaldati. Üks klõps saadab ühe UV käsu. Lilla nupp näitab valitud kestust. Kestuse muutmine ei käivita lampi. Impulsi ajal on mõlemad käivitusnupud lukus. Atomi taimer ja ühine STOP jäid muutmata.
+- **Kontroll** — 30 hostitesti läbitud, sh ühe klõpsu käsk, korduskäsu tõkestamine ja STOP. Uusi riistvaramõõtmisi ei tehtud.
+- **Edasi** — kontrollida Windowsi rakendust esmalt eraldatud UV toitega. Enne lambi kasutamist kontrollida kaitsekatet ja kaitsevahendeid.
