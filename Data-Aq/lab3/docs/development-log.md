@@ -86,3 +86,10 @@ Päeva kogu tööjärjekord, tõrked, mõõtmised, piirangud ning jätkamise pun
 - **Tarkvara:** `src/solenoid_control.py` toetab eraldi klapi- ja UV-impulsse, eelseadeid, mõlema väljundi tagasisidet, ühist STOP-i, jadaühenduse logi ning aja- ja ühendusevigade käsitlemist. Üle 1000 ms klapi test ja iga UV impulss vajavad ühekordset 15 s kinnitust. Firmware'i piirid 50–3000 / 50–1000 ms säilisid, automaatne väljalülitus jääb Atomile. Ei muudetud püsivara, MG400 ühendust ega serverit.
 - **Tarkvaratest:** 23/23 hosti protokolli-, transpordi- ja juhtnuppude olekutesti (testandmed/imiteeritud jadaühendus), Python süntaks korras. Windowsi GUI ning füüsilise COM-pordi ja releede kooskatse kinnitamata; uusi füüsilisi mõõtmisi ei tehtud.
 - **Edasi:** testida mõlema kanali vastuseid, STOP-i ja USB eemaldamist esmalt koormuseta ning UV-toide isoleeritud; pärast kaitsekatte ja kaitsemeetmete kontrolli UV ajamõõtmine. Pneumaatiline lekkekontroll ja ohutu vooluta olek jätkuvalt vajalikud.
+
+### 20.12.2026 — kohaliku juhtimisrakenduse v1.1 parandus
+
+- **Osalejad** — Toomas esitas COM6 logi. Tarkvaraparandus tehti ChatGPT abil.
+- **Tähelepanek** — esialgse STATUS-käsu järel saabunud READY käivitas eksliku STOP-i. Jõudeoleku päringud blokeerisid ajutiselt nupud. Logis olid PULSE 100 ja UV 200 algus- ja lõputeated. Uusi füüsilisi mõõtmisi ei tehtud.
+- **Muudatus** — ühendamisel aktsepteeritakse READY teadet kuni esimese olekukontrolli lõpuni. Pärast seda jääb taaskäivituse kaitse alles. Jõudeolekus päringuid ei saadeta. Kinnituskastid eemaldati, klapi jaoks piisab ühest klõpsust. UV impulss käivitub nupu vabastamisel pärast vähemalt 0,6 s allhoidmist. Impulsi lõpetab endiselt Atomi taimer.
+- **Testid** — 30 hostitesti läbitud, sh COM6 sündmuste järjekord ja üks minut imiteeritud jõudeolekut. Järgmiseks kontrollida uut versiooni Windowsis koormuseta ja UV toide eraldatud. UV kaitsekatte kontroll ja ajamõõtmine on veel tegemata.

@@ -1,6 +1,7 @@
 """Host-side protocol tests. No serial port or connected hardware required."""
 import unittest
-from solenoid_control import App, RelaySession, duration_ms, REPLY_TIMEOUT, STATUS_INTERVAL, BOOT_WAIT, ARM_WINDOW
+from types import SimpleNamespace
+from solenoid_control import App, RelaySession, duration_ms, REPLY_TIMEOUT, BOOT_WAIT, UV_HOLD_SECONDS
 
 
 class Clock:
@@ -66,9 +67,7 @@ class ProtocolTests(unittest.TestCase):
         self.sync()
         with self.assertRaises(ValueError):
             self.session.start("UV", 1000)
-        epoch = self.session.authorization_epoch
         self.assertTrue(self.session.start("UV", 1000, authorized=True))
-        self.assertGreater(self.session.authorization_epoch, epoch)
         self.session.handle("UV_START,1000")
         self.assertEqual(self.session.outputs, {"UV": True, "PULSE": False})
         self.assertFalse(self.session.start("PULSE", 200))
@@ -79,11 +78,9 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.session.start("UV", 1000)
 
-    def test_extended_unloaded_test_requires_confirmation(self):
+    def test_unloaded_pulse_needs_no_checkbox(self):
         self.sync()
-        with self.assertRaises(ValueError):
-            self.session.start("PULSE", 3000)
-        self.assertTrue(self.session.start("PULSE", 3000, authorized=True))
+        self.assertTrue(self.session.start("PULSE", 3000))
         self.assertEqual(self.sent[-1], "PULSE 3000")
 
     def test_duration_boundaries(self):
@@ -174,22 +171,51 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(self.sent[-1], "STOP")
         self.assertFalse(self.session.ready)
 
-    def test_idle_heartbeat_detects_silent_connection(self):
+    def test_idle_is_silent_and_stays_ready(self):
         self.sync()
-        self.clock.advance(STATUS_INTERVAL)
+        for _ in range(1500):
+            self.clock.advance(.04)
+            self.session.tick()
+            self.assertTrue(self.session.ready)
+        self.assertEqual(self.sent, ["STATUS"])
+        self.assertTrue(self.session.start("PULSE", 100))
+
+    def test_initial_query_lost_has_one_bounded_retry(self):
+        self.clock.advance(BOOT_WAIT)
         self.session.tick()
-        self.assertEqual(self.sent[-1], "STATUS")
+        self.session.handle("READY: Atom")
+        self.clock.advance(REPLY_TIMEOUT)
+        self.session.tick()
+        self.assertEqual(self.sent, ["STATUS", "STATUS"])
+        self.clock.advance(REPLY_TIMEOUT)
+        self.session.tick()
+        self.assertEqual(self.sent, ["STATUS", "STATUS", "STOP"])
         self.assertFalse(self.session.ready)
+
+    def test_banner_before_first_query_is_normal(self):
+        self.session.handle("READY: Atom")
+        self.sync()
+        self.assertEqual(self.sent, ["STATUS"])
+
+    def test_restart_during_pulse_stops_without_retry(self):
+        self.sync()
+        self.session.start("PULSE", 100)
+        self.session.handle("PULSE_START,100")
+        self.session.handle("READY: Atom")
+        self.assertEqual(self.sent, ["STATUS", "PULSE 100", "STOP"])
+        self.assertFalse(self.session.ready)
+
+    def test_manual_check_timeout(self):
+        self.sync()
+        self.session.check_status()
         self.clock.advance(REPLY_TIMEOUT + .01)
         self.session.tick()
-        self.assertEqual(self.sent[-1], "STOP")
+        self.assertEqual(self.sent, ["STATUS", "STATUS", "STOP"])
 
-    def test_atom_reset_invalidates_authorization(self):
+    def test_atom_reset_after_initial_sync(self):
         self.sync()
-        epoch = self.session.authorization_epoch
         self.session.handle("READY: GPIO2 valve + GPIO6 scope; GPIO7 UV; PULSE / UV / STATUS / STOP")
         self.assertEqual(self.sent[-1], "STOP")
-        self.assertGreater(self.session.authorization_epoch, epoch)
         self.assertFalse(self.session.ready)
 
     def test_disconnect_and_reconnect_need_new_status(self):
@@ -252,6 +278,28 @@ class TransportTests(unittest.TestCase):
     def deliver(self, payload):
         self.serial.incoming.extend(payload)
         self.app.poll()
+
+    def test_com6_startup_and_two_pulses(self):
+        # Observed order on COM6: banner arrives ~45 ms after STATUS.
+        self.clock.advance(.045)
+        self.deliver(b"READY: GPIO2 valve + GPIO6 scope; GPIO7 UV; PULSE / UV / STATUS / STOP\r\n"
+                     b"RELAY OFF\r\nUV OFF\r\n")
+        self.assertTrue(self.app.session.ready)
+        self.assertEqual(self.serial.writes, [b"STATUS\n"])
+        for channel, ms, idle, start, end in [
+                ("PULSE", 100, 24.296, .041, .094), ("UV", 200, 21.445, .022, .188)]:
+            self.clock.advance(idle)
+            self.app.poll()
+            self.assertTrue(self.app.session.start(channel, ms, authorized=channel == "UV"))
+            self.clock.advance(start)
+            self.deliver(f"{channel}_START,{ms}\n".encode())
+            self.clock.advance(end)
+            self.deliver(f"{channel}_END\n".encode())
+            self.clock.advance(.047)
+            self.deliver(b"RELAY OFF\nUV OFF\n")
+            self.assertTrue(self.app.session.ready)
+        self.assertEqual(self.serial.writes, [b"STATUS\n", b"PULSE 100\n", b"STATUS\n",
+                                              b"UV 200\n", b"STATUS\n"])
 
     def test_fragmented_crlf_and_multiple_lines(self):
         self.deliver(b"RELAY O")
@@ -317,22 +365,34 @@ class Widget:
         self.options.update(kwargs)
 
 
+    def instate(self, states):
+        return self.options.get("state") in states
+
+    def winfo_width(self):
+        return 200
+
+    def winfo_height(self):
+        return 40
+
+
 class ControlInterlockTests(unittest.TestCase):
     """Exercise real render logic with stand-ins for Tk widgets, no display."""
     def setUp(self):
         self.app = App.__new__(App)
         self.clock = Clock()
         self.app.ser = FakeSerial()
-        self.app.session = RelaySession(lambda _cmd: None, lambda _msg: None, self.clock)
+        self.sent = []
+        self.app.session = RelaySession(self.sent.append, lambda _msg: None, self.clock)
         self.app.session.opened()
-        self.app.last_epoch = self.app.session.authorization_epoch
         self.app.pending_disconnect = False
         self.app.connection = Value()
         self.app.status = Value()
         self.app.ms = {"PULSE": Value(200), "UV": Value(100)}
-        self.app.arm = {key: Value(False) for key in self.app.ms}
-        self.app.arm_until = dict.fromkeys(self.app.ms)
-        for name in ("indicators", "range_labels", "arm_buttons", "activation"):
+        self.app.uv_press = None
+        self.app.uv_hint_timer = None
+        self.app.root = SimpleNamespace(after=lambda *_: "hint", after_cancel=lambda *_: None)
+        self.event = SimpleNamespace(x=50, y=20)
+        for name in ("indicators", "range_labels", "activation"):
             setattr(self.app, name, {key: Widget() for key in self.app.ms})
         self.app.duration_widgets = {key: [Widget()] for key in self.app.ms}
         for name in ("conn", "combo", "refresh_btn", "stop_btn", "status_btn"):
@@ -346,45 +406,65 @@ class ControlInterlockTests(unittest.TestCase):
         self.app.render()
         return self.app.activation[channel].options["state"] == "normal"
 
-    def test_uv_arm_is_single_use_and_buttons_interlock(self):
+    def test_deliberate_release_sends_one_uv_pulse(self):
         self.assertTrue(self.enabled("PULSE"))
-        self.assertFalse(self.enabled("UV"))
-        self.app.arm["UV"].set(True)
-        self.app.arm_changed("UV")
         self.assertTrue(self.enabled("UV"))
-        self.app.session.start("UV", 100, authorized=True)
+        self.app.press_uv(self.event)
+        self.clock.advance(UV_HOLD_SECONDS)
+        self.app.uv_hint()
+        self.assertEqual(self.sent, ["STATUS"])
+        self.app.release_uv(self.event)
+        self.app.release_uv(self.event)
+        self.assertEqual(self.sent, ["STATUS", "UV 100"])
         self.assertFalse(self.enabled("PULSE"))
         self.assertFalse(self.enabled("UV"))
-        self.assertFalse(self.app.arm["UV"].get())
         self.app.session.handle("UV_START,100")
         self.app.session.handle("UV_END")
         self.app.session.handle("RELAY OFF")
         self.app.session.handle("UV OFF")
         self.assertTrue(self.enabled("PULSE"))
-        self.assertFalse(self.enabled("UV"))
-
-    def test_invalid_duration_and_changed_duration_disarm(self):
-        self.app.ms["PULSE"].set(3000)
-        self.assertFalse(self.enabled("PULSE"))
-        self.app.arm["PULSE"].set(True)
-        self.app.arm_changed("PULSE")
-        self.assertTrue(self.enabled("PULSE"))
-        self.app.ms["PULSE"].set(2000)
-        self.app.duration_changed("PULSE")
-        self.assertFalse(self.enabled("PULSE"))
-        self.app.ms["UV"].set(1001)
-        self.app.arm["UV"].set(True)
-        self.app.arm_changed("UV")
-        self.assertFalse(self.enabled("UV"))
-
-
-    def test_arm_expires(self):
-        self.app.arm["UV"].set(True)
-        self.app.arm_changed("UV")
         self.assertTrue(self.enabled("UV"))
-        self.clock.advance(ARM_WINDOW)
+
+    def test_uv_quick_click_and_release_outside_cancel(self):
+        self.app.render()
+        self.app.press_uv(self.event)
+        self.clock.advance(.1)
+        self.app.release_uv(self.event)
+        self.app.press_uv(self.event)
+        self.clock.advance(1)
+        self.app.release_uv(SimpleNamespace(x=-1, y=0))
+        self.assertEqual(self.sent, ["STATUS"])
+
+    def test_uv_leave_focus_change_and_edits_cancel(self):
+        self.app.render()
+        for cancel in (self.app.cancel_uv, self.app.duration_changed,
+                       lambda: self.app.on_focus_out(SimpleNamespace(widget=self.app.root))):
+            self.app.press_uv(self.event)
+            self.clock.advance(1)
+            cancel()
+            self.app.release_uv(self.event)
+        self.assertEqual(self.sent, ["STATUS"])
+
+    def test_stop_cancels_pending_uv_gesture(self):
+        self.app.render()
+        self.app.press_uv(self.event)
+        self.app.stop()
+        self.app.session.handle("STOPPED")
+        self.clock.advance(1)
+        self.app.render()
+        self.app.release_uv(self.event)
+        self.assertEqual(self.sent, ["STATUS", "STOP"])
+
+    def test_one_click_solenoid_and_duration_validation(self):
+        self.app.ms["PULSE"].set(3000)
+        self.assertTrue(self.enabled("PULSE"))
+        self.app.ms["UV"].set(1001)
         self.assertFalse(self.enabled("UV"))
-        self.assertFalse(self.app.arm["UV"].get())
+        self.app.ms["PULSE"].set(49)
+        self.assertFalse(self.enabled("PULSE"))
+        self.app.ms["PULSE"].set(100)
+        self.app.activate("PULSE")
+        self.assertEqual(self.sent, ["STATUS", "PULSE 100"])
 
 
 if __name__ == "__main__":

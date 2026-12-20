@@ -12,12 +12,10 @@ BAUD = 230400
 POLL_MS = 40
 BOOT_WAIT = 0.5
 REPLY_TIMEOUT = 1.5
-STATUS_INTERVAL = 2.0
-ARM_WINDOW = 15.0  # Confirmation expires if the operator walks away.
+UV_HOLD_SECONDS = 0.6
 MAX_RX_LINE = 512
 MIN_MS = 50
 LIMITS = {"PULSE": 3000, "UV": 1000}
-LOADED_VALVE_LIMIT = 1000  # Longer commands are reserved for unloaded tests.
 LABELS = {"PULSE": "Solenoid", "UV": "UV lamp"}
 PRESETS = {"PULSE": (50, 100, 200, 500, 1000, 3000),
            "UV": (50, 100, 200, 500, 1000)}
@@ -49,12 +47,12 @@ class RelaySession:
         self.message = "Disconnected — outputs not confirmed"
         self.outputs = dict.fromkeys(LIMITS)
         self.deadline = None
-        self.next_status = None
         self.expected = None
         self.status_pair = {}
         self.stop_error = None
         self.stop_confirmed = False
-        self.authorization_epoch = 0
+        self.late_banner = False
+        self.retried = False
 
     @property
     def ready(self):
@@ -67,16 +65,12 @@ class RelaySession:
     def _unknown(self):
         self.outputs = dict.fromkeys(LIMITS)
 
-    def _invalidate_authorization(self):
-        self.authorization_epoch += 1
-
     def opened(self):
         self._unknown()
-        self._invalidate_authorization()
+        self.retried = False
         self.phase = "boot"
         self.message = "Connected — waiting for Atom"
         self.deadline = self.clock() + BOOT_WAIT
-        self.next_status = None
         self.expected = None
         self.stop_confirmed = False
         self.stop_error = None
@@ -84,10 +78,9 @@ class RelaySession:
 
     def disconnected(self, message="Disconnected — outputs not confirmed"):
         self._unknown()
-        self._invalidate_authorization()
         self.phase = "disconnected"
         self.message = message
-        self.deadline = self.next_status = self.expected = None
+        self.deadline = self.expected = None
         self.stop_confirmed = False
         self.stop_error = None
         self.status_pair.clear()
@@ -96,12 +89,11 @@ class RelaySession:
         self.phase = "ready"
         self.message = "Ready — both outputs reported OFF"
         self.deadline = self.expected = None
-        self.next_status = self.clock() + STATUS_INTERVAL
         self.stop_confirmed = False
         self.stop_error = None
 
-    def _check(self):
-        self.phase = "checking"
+    def _check(self, *, initial=False):
+        self.phase = "initial_status" if initial else "checking"
         self.message = "Checking both outputs…"
         self.status_pair.clear()
         self.deadline = self.clock() + REPLY_TIMEOUT
@@ -115,9 +107,8 @@ class RelaySession:
         ms = duration_ms(channel, value)
         if not self.ready:
             return False
-        if (channel == "UV" or (channel == "PULSE" and ms > LOADED_VALVE_LIMIT)) and not authorized:
-            raise ValueError("Local safety confirmation required for this pulse.")
-        self._invalidate_authorization()
+        if channel == "UV" and not authorized:
+            raise ValueError("Hold the UV button, then release to send one pulse.")
         self.phase = "await_start"
         self.message = f"{LABELS[channel]} requested — waiting for firmware"
         self.outputs[channel] = None
@@ -129,7 +120,6 @@ class RelaySession:
     def stop(self, reason=None):
         if self.phase in ("disconnected", "stopping"):
             return
-        self._invalidate_authorization()
         self._unknown()
         self.phase = "stopping"
         self.expected = None
@@ -160,7 +150,12 @@ class RelaySession:
                     self._idle()
             return
         if line.startswith("READY:"):
-            if self.phase != "boot":
+            # Opening USB can reset the board. The banner may arrive in the
+            # same read as the first STATUS replies, even after BOOT_WAIT.
+            if self.phase == "initial_status":
+                self.late_banner = not self.retried
+                self.status_pair.clear()
+            elif self.phase != "boot":
                 self.stop("Atom restarted")
             return
         if line.startswith("ERR:"):
@@ -174,7 +169,7 @@ class RelaySession:
         status_lines = {"RELAY ON": ("PULSE", True), "RELAY OFF": ("PULSE", False),
                         "UV ON": ("UV", True), "UV OFF": ("UV", False)}
         if line in status_lines:
-            if self.phase != "checking":
+            if self.phase not in ("initial_status", "checking"):
                 return
             channel, on = status_lines[line]
             # STATUS is a pair in a known order. Never use a single OFF to unlock.
@@ -213,7 +208,14 @@ class RelaySession:
         now = self.clock()
         if self.deadline is not None and now >= self.deadline:
             if self.phase == "boot":
-                self._check()
+                self.late_banner = False
+                self._check(initial=True)
+            elif self.phase == "initial_status" and self.late_banner and not self.status_pair:
+                # The first query may have arrived before serial was ready.
+                # Only retry this read-only query, once, and never a pulse.
+                self.retried = True
+                self.late_banner = False
+                self._check(initial=True)
             elif self.phase == "stopping":
                 self._unknown()
                 self.deadline = None
@@ -221,11 +223,10 @@ class RelaySession:
                 self.stop_confirmed = False
                 self.message = "STOP unconfirmed — isolate power if necessary; retry STOP"
                 self.note(self.message)
-            elif self.phase in ("checking", "await_start", "running"):
-                self.stop({"checking": "STATUS timed out", "await_start": "START reply timed out",
-                           "running": "END reply timed out"}[self.phase])
-        elif self.ready and now >= self.next_status:
-            self._check()
+            elif self.phase in ("initial_status", "checking"):
+                self.stop("STATUS timed out")
+            elif self.phase in ("await_start", "running"):
+                self.stop("START reply timed out" if self.phase == "await_start" else "END reply timed out")
 
 
 class App:
@@ -241,19 +242,17 @@ class App:
         self.connection = tk.StringVar(value="Disconnected")
         self.status = tk.StringVar(value="Disconnected — outputs not confirmed")
         self.ms = {"PULSE": tk.StringVar(value="200"), "UV": tk.StringVar(value="100")}
-        self.arm = {key: tk.BooleanVar(value=False) for key in LIMITS}
-        self.arm_until = dict.fromkeys(LIMITS)
+        self.uv_press = None
+        self.uv_hint_timer = None
         self.pending_disconnect = False
         self.pending_close = False
         self.session = RelaySession(self.write, self.note)
-        self.last_epoch = self.session.authorization_epoch
         self.indicators = {}
         self.activation = {}
-        self.arm_buttons = {}
         self.duration_widgets = {}
         self.range_labels = {}
 
-        root.title("Lab 3 | Solenoid & UV control")
+        root.title("Lab 3 | Solenoid & UV control · v1.1")
         root.geometry("820x660")
         root.minsize(760, 600)
         panel = ttk.Frame(root, padding=16)
@@ -304,19 +303,23 @@ class App:
                 widgets.append(button)
             self.duration_widgets[channel] = widgets
             if channel == "PULSE":
-                ttk.Label(frame, text="Above 1000 ms: unloaded tests only.", wraplength=290).pack(anchor="w")
-                arm_text = "Confirm unloaded test (15 s)"
+                ttk.Label(frame, text="3000 ms is for unloaded tests only.",
+                          wraplength=290).pack(anchor="w", pady=(0, 8))
+                button = ttk.Button(frame, text="Pulse solenoid", command=lambda: self.activate("PULSE"))
             else:
-                ttk.Label(frame, text="Local only. Verify enclosure & eye/skin protection before use.",
-                          wraplength=290).pack(anchor="w")
-                arm_text = "Confirm local protected setup (15 s)"
-            self.arm_buttons[channel] = ttk.Checkbutton(frame, text=arm_text, variable=self.arm[channel],
-                                                        command=lambda c=channel: self.arm_changed(c))
-            self.arm_buttons[channel].pack(anchor="w", pady=(6, 8))
-            self.activation[channel] = ttk.Button(frame, text="Pulse solenoid" if col == 0 else "Activate UV",
-                                                   command=lambda c=channel: self.activate(c))
-            self.activation[channel].pack(fill="x", side="bottom", ipady=4)
-            self.ms[channel].trace_add("write", lambda *_args, c=channel: self.duration_changed(c))
+                ttk.Label(frame, text="Local use only. Check enclosure and eye/skin protection.",
+                          wraplength=290).pack(anchor="w", pady=(0, 8))
+                # No command binding: a keyboard shortcut or a quick click
+                # must never trigger the lamp. Only a deliberate release can.
+                button = ttk.Button(frame, text="Hold UV for 0.6 s, then release", takefocus=False)
+                button.bind("<ButtonPress-1>", self.press_uv)
+                button.bind("<ButtonRelease-1>", self.release_uv)
+                button.bind("<Leave>", self.cancel_uv)
+                root.bind("<FocusOut>", self.on_focus_out, add="+")
+                root.bind("<Unmap>", self.on_focus_out, add="+")
+            self.activation[channel] = button
+            button.pack(fill="x", side="bottom", ipady=4)
+            self.ms[channel].trace_add("write", self.duration_changed)
 
         row = ttk.Frame(panel)
         row.pack(fill="x", pady=12)
@@ -359,28 +362,52 @@ class App:
         self.log.see("end")
         self.log.configure(state="disabled")
 
-    def duration_changed(self, channel):
-        self.arm[channel].set(False)
-        self.arm_until[channel] = None
+    def duration_changed(self, *_):
+        self.cancel_uv()
         self.render()
 
-    def arm_changed(self, channel):
-        self.arm_until[channel] = (self.session.clock() + ARM_WINDOW
-                                   if self.arm[channel].get() and self.session.ready else None)
-        self.render()
+    def on_focus_out(self, event):
+        if event.widget is self.root:
+            self.cancel_uv()
 
-    def authorized(self, channel):
-        until = self.arm_until[channel]
-        return self.arm[channel].get() and until is not None and self.session.clock() < until
+    def cancel_uv(self, event=None):
+        if self.uv_hint_timer is not None:
+            self.root.after_cancel(self.uv_hint_timer)
+            self.uv_hint_timer = None
+        if self.uv_press is not None:
+            self.uv_press = None
+            self.activation["UV"].configure(text="Hold UV for 0.6 s, then release")
+
+    def press_uv(self, event):
+        self.cancel_uv()
+        if (self.ser is not None and self.session.ready and not self.pending_disconnect
+                and not self.activation["UV"].instate(["disabled"])):
+            self.uv_press = (self.session.clock(), self.ms["UV"].get())
+            self.activation["UV"].configure(text="Keep holding…")
+            self.uv_hint_timer = self.root.after(int(UV_HOLD_SECONDS * 1000), self.uv_hint)
+        return "break"
+
+    def uv_hint(self):
+        self.uv_hint_timer = None
+        if self.uv_press is not None:
+            self.activation["UV"].configure(text=f"Release for one {self.uv_press[1]} ms UV pulse")
+
+    def release_uv(self, event):
+        press = self.uv_press
+        self.cancel_uv()
+        button = self.activation["UV"]
+        if (press is not None and self.session.clock() >= press[0] + UV_HOLD_SECONDS
+                and 0 <= event.x < button.winfo_width() and 0 <= event.y < button.winfo_height()
+                and press[1] == self.ms["UV"].get() and self.session.ready
+                and not button.instate(["disabled"])):
+            self.activate("UV", authorized=True)
+        return "break"
 
     def render(self):
-        if self.last_epoch != self.session.authorization_epoch:
-            for channel, arm in self.arm.items():
-                arm.set(False)
-                self.arm_until[channel] = None
-            self.last_epoch = self.session.authorization_epoch
         connected = self.ser is not None
         ready = connected and self.session.ready and not self.pending_disconnect
+        if not ready:
+            self.cancel_uv()
         self.connection.set(f"Connected · {self.ser.port}" if connected else "Disconnected")
         self.status.set(self.session.message)
         self.conn.configure(text="Disconnecting…" if self.pending_disconnect else ("Disconnect" if connected else "Connect"),
@@ -390,9 +417,6 @@ class App:
         self.stop_btn.configure(state="normal" if connected and self.session.phase != "stopping" else "disabled")
         self.status_btn.configure(state="normal" if connected and self.session.can_check and not self.pending_disconnect else "disabled")
         for channel, indicator in self.indicators.items():
-            if self.arm[channel].get() and not self.authorized(channel):
-                self.arm[channel].set(False)
-                self.arm_until[channel] = None
             value = self.session.outputs[channel]
             text, color = ("UNKNOWN", "#616a73") if value is None else (("ON", "#b54708") if value else ("OFF", "#28734c"))
             indicator.configure(text=text, bg=color, fg="white")
@@ -403,15 +427,10 @@ class App:
             self.range_labels[channel].configure(
                 text=f"{MIN_MS}–{LIMITS[channel]} ms" + (" required" if ms is None else ""),
                 foreground="#a62828" if ms is None else "")
-            needs_arm = channel == "UV" or (ms is not None and ms > LOADED_VALVE_LIMIT)
-            # Idle STATUS polling temporarily interlocks activation, but durations
-            # can still be edited while checking. Never preserve an arm on edit.
             editable = not connected or self.session.phase in ("ready", "checking", "fault")
             for widget in self.duration_widgets[channel]:
                 widget.configure(state="normal" if editable else "disabled")
-            self.arm_buttons[channel].configure(state="normal" if ready and ms is not None and needs_arm else "disabled")
-            self.activation[channel].configure(state="normal" if ready and ms is not None and
-                                               (not needs_arm or self.authorized(channel)) else "disabled")
+            self.activation[channel].configure(state="normal" if ready and ms is not None else "disabled")
 
     def toggle(self):
         if self.ser is not None:
@@ -434,13 +453,13 @@ class App:
             raise OSError("Serial write incomplete")
         self.note("> " + command)
 
-    def activate(self, channel):
-        if self.pending_disconnect:
+    def activate(self, channel, *, authorized=False):
+        if self.ser is None or self.pending_disconnect:
             return
         try:
-            self.session.start(channel, self.ms[channel].get(), authorized=self.authorized(channel))
+            self.session.start(channel, self.ms[channel].get(), authorized=authorized)
         except ValueError as exc:
-            messagebox.showwarning("Pulse duration / confirmation", str(exc))
+            messagebox.showwarning("Pulse", str(exc))
         except OSError as exc:
             self.fail(exc)
         self.render()
@@ -460,6 +479,9 @@ class App:
         self.render()
 
     def poll(self):
+        # Read USB without sending idle commands or reconfiguring widgets on
+        # every tick. STOP and deadlines remain active throughout a pulse.
+        before = (self.session.phase, self.session.message, self.ser)
         if self.ser is not None:
             try:
                 self.rx.extend(self.ser.read(min(self.ser.in_waiting, 8192)))
@@ -484,7 +506,8 @@ class App:
         if self.pending_close and self.ser is None:
             self.root.destroy()
             return
-        self.render()
+        if before != (self.session.phase, self.session.message, self.ser):
+            self.render()
         self.root.after(POLL_MS, self.poll)
 
     def fail(self, exc):
